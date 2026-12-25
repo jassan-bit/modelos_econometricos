@@ -1,31 +1,31 @@
 {
  "E0": {
   "model": "E0",
-  "n_train": 14250,
+  "n_train": 2004,
   "converged": true,
   "params": {
-   "nu": 3.051649283864485,
-   "omega": 0.0021729883830777356,
-   "alpha": 0.05215607195096604,
-   "beta": 0.947743928049034
+   "nu": 2.415149925957964,
+   "omega": 0.2203254243062503,
+   "alpha": 0.31167058731542335,
+   "beta": 0.6842940117749763
   },
-  "train_rms_bp": 159.73237534563717,
-  "mean_nll": 1.069146359593061,
+  "train_rms_bp": 88.23847617893746,
+  "mean_nll": 1.1717814015696115,
   "diagnostics": {
    "bounded_coordinates": [
-    2
+    1
    ],
-   "persistence": 0.9999
+   "persistence": 0.9959645990903996
   },
-  "iterations": 47,
+  "iterations": 65,
   "attempts": [
    {
     "start": 1,
     "converged": true,
-    "iterations": 47,
-    "evaluations": 480,
+    "iterations": 62,
+    "evaluations": 445,
     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 1.069146359593061,
+    "mean_nll": 1.1717814024645705,
     "initial": {
      "nu": 5.0,
      "omega": 0.040000000000000036,
@@ -36,10 +36,10 @@
    {
     "start": 2,
     "converged": true,
-    "iterations": 53,
-    "evaluations": 410,
-    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0691463595998105,
+    "iterations": 59,
+    "evaluations": 435,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "mean_nll": 1.1717814028109232,
     "initial": {
      "nu": 9.0,
      "omega": 0.10976232721880526,
@@ -50,10 +50,10 @@
    {
     "start": 3,
     "converged": true,
-    "iterations": 51,
-    "evaluations": 335,
-    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0691463595953077,
+    "iterations": 65,
+    "evaluations": 510,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "mean_nll": 1.1717814015696115,
     "initial": {
      "nu": 3.5,
      "omega": 0.013498588075760045,
@@ -62,44 +62,44 @@
     }
    }
   ],
-  "chosen_start": 1,
-  "seconds": 1.5354281150000588,
-  "wall_s": 1.5355122180001217
+  "chosen_start": 3,
+  "seconds": 1.1805088289997911,
+  "wall_s": 1.1805972080001084
  },
  "E1": {
   "converged": true,
   "params": {
-   "window": 2190,
+   "window": 2004,
    "interpolation": "linear"
   },
   "attempts": 1,
   "iterations": 0,
-  "wall_s": 0.06135856299988518
+  "wall_s": 0.004831750999983342
  },
  "E2": {
   "model": "E2",
-  "n_train": 14250,
+  "n_train": 2004,
   "converged": true,
   "params": {
-   "nu": 3.0806934882235684,
-   "decay": 0.9532759123589095,
-   "eta": -0.15568371612485746
+   "nu": 2.4915567142409243,
+   "decay": 0.9604915087955117,
+   "eta": -0.5780188319528328
   },
-  "train_rms_bp": 159.73237534563717,
-  "mean_nll": 1.0695786967238308,
+  "train_rms_bp": 88.23847617893746,
+  "mean_nll": 1.1788945094394991,
   "diagnostics": {
    "bounded_coordinates": [],
-   "eta_bp": -24.867729779259356
+   "eta_bp": -51.00350093424729
   },
-  "iterations": 12,
+  "iterations": 14,
   "attempts": [
    {
     "start": 1,
     "converged": true,
-    "iterations": 12,
-    "evaluations": 52,
+    "iterations": 14,
+    "evaluations": 64,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0695786967238308,
+    "mean_nll": 1.1788945094394991,
     "initial": {
      "nu": 5.0,
      "decay": 0.94,
@@ -109,10 +109,10 @@
    {
     "start": 2,
     "converged": true,
-    "iterations": 18,
-    "evaluations": 88,
+    "iterations": 29,
+    "evaluations": 172,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0705270291155708,
+    "mean_nll": 1.2059102199299476,
     "initial": {
      "nu": 9.0,
      "decay": 0.85,
@@ -122,10 +122,10 @@
    {
     "start": 3,
     "converged": true,
-    "iterations": 20,
-    "evaluations": 104,
+    "iterations": 16,
+    "evaluations": 92,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0695786967330694,
+    "mean_nll": 1.1788945094399397,
     "initial": {
      "nu": 3.5,
      "decay": 0.98,
@@ -134,37 +134,37 @@
    }
   ],
   "chosen_start": 1,
-  "seconds": 0.19413435800015577,
-  "wall_s": 0.19418150999990758
+  "seconds": 0.03463505300032921,
+  "wall_s": 0.03467845800014402
  },
  "E3": {
   "model": "E3",
-  "n_train": 14250,
+  "n_train": 2004,
   "converged": true,
   "params": {
-   "nu": 3.0506861417438627,
-   "omega": 0.0022786884837733656,
-   "alpha": 0.04626516665449391,
-   "beta": 0.947553358624679,
-   "gamma": 0.01216294944165413
+   "nu": 2.4306358440671882,
+   "omega": 0.20729071230443835,
+   "alpha": 0.38599402039662567,
+   "beta": 0.6895486593639143,
+   "gamma": -0.15867868318419304
   },
-  "train_rms_bp": 159.73237534563717,
-  "mean_nll": 1.0689169923559259,
+  "train_rms_bp": 88.23847617893746,
+  "mean_nll": 1.1709003342872313,
   "diagnostics": {
    "bounded_coordinates": [
-    2
+    1
    ],
-   "persistence": 0.9999
+   "persistence": 0.9962033381684433
   },
-  "iterations": 61,
+  "iterations": 82,
   "attempts": [
    {
     "start": 1,
     "converged": true,
-    "iterations": 66,
-    "evaluations": 546,
+    "iterations": 82,
+    "evaluations": 612,
     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 1.0689169924429245,
+    "mean_nll": 1.1709003342872313,
     "initial": {
      "nu": 5.0,
      "omega": 0.040000000000000036,
@@ -176,10 +176,10 @@
    {
     "start": 2,
     "converged": true,
-    "iterations": 45,
-    "evaluations": 360,
+    "iterations": 69,
+    "evaluations": 528,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.068916992357313,
+    "mean_nll": 1.1709003352196647,
     "initial": {
      "nu": 9.0,
      "omega": 0.10976232721880526,
@@ -191,10 +191,10 @@
    {
     "start": 3,
     "converged": true,
-    "iterations": 61,
-    "evaluations": 486,
-    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0689169923559259,
+    "iterations": 71,
+    "evaluations": 582,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "mean_nll": 1.170900335218803,
     "initial": {
      "nu": 3.5,
      "omega": 0.013498588075760045,
@@ -204,35 +204,35 @@
     }
    }
   ],
-  "chosen_start": 3,
-  "seconds": 1.4377170760001263,
-  "wall_s": 1.4377610500000628
+  "chosen_start": 1,
+  "seconds": 0.254764423999859,
+  "wall_s": 0.25483374600025854
  },
  "E4": {
   "model": "E4",
-  "n_train": 14250,
+  "n_train": 2004,
   "converged": true,
   "params": {
-   "nu": 2.4681404025956173,
-   "omega": 0.0025246768071896823,
-   "alpha": 0.19571003430172124,
-   "beta": 0.9971607479530024,
-   "gamma": -0.013017871172137492
+   "nu": 2.21595592118629,
+   "omega": 0.11481708080547462,
+   "alpha": 0.6499376385723098,
+   "beta": 0.8703596310766627,
+   "gamma": 0.0846872214078051
   },
-  "train_rms_bp": 159.73237534563717,
-  "mean_nll": 1.0587481367696874,
+  "train_rms_bp": 88.23847617893746,
+  "mean_nll": 1.1628293946861046,
   "diagnostics": {
    "bounded_coordinates": []
   },
-  "iterations": 38,
+  "iterations": 23,
   "attempts": [
    {
     "start": 1,
     "converged": true,
-    "iterations": 47,
-    "evaluations": 492,
-    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 1.058748136775896,
+    "iterations": 23,
+    "evaluations": 156,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "mean_nll": 1.1628293947096413,
     "initial": {
      "nu": 5.0,
      "omega": -0.020000000000000018,
@@ -244,10 +244,10 @@
    {
     "start": 2,
     "converged": true,
-    "iterations": 38,
-    "evaluations": 282,
-    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 1.0587481367696874,
+    "iterations": 23,
+    "evaluations": 156,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "mean_nll": 1.1628293946861046,
     "initial": {
      "nu": 9.0,
      "omega": 0.0,
@@ -259,10 +259,10 @@
    {
     "start": 3,
     "converged": true,
-    "iterations": 40,
-    "evaluations": 282,
-    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 1.0587481367815614,
+    "iterations": 19,
+    "evaluations": 126,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "mean_nll": 1.1628293947247765,
     "initial": {
      "nu": 3.5,
      "omega": -0.175,
@@ -273,41 +273,42 @@
    }
   ],
   "chosen_start": 2,
-  "seconds": 1.6919141949999812,
-  "wall_s": 1.691962354999987
+  "seconds": 0.10340752000001885,
+  "wall_s": 0.10346245499977158
  },
  "E5": {
   "model": "E5",
-  "n_train": 14250,
+  "n_train": 2004,
   "converged": true,
   "params": {
-   "nu": 3.1298850941273657,
-   "omega": 0.004884203003748889,
-   "d": 0.4233469908474411,
-   "phi": 0.28829767192582184,
-   "beta": 0.5938808869612295,
-   "delta": 2.098798008368091,
-   "gamma": 0.06405792941764726
+   "nu": 2.3512120968248658,
+   "omega": 0.2180254842869538,
+   "d": 0.5632311451216812,
+   "phi": 0.2183625889964155,
+   "beta": 0.5194690708942276,
+   "delta": 0.5,
+   "gamma": -0.17389810041068035
   },
-  "train_rms_bp": 159.73237534563717,
-  "mean_nll": 1.067476977270074,
+  "train_rms_bp": 88.23847617893746,
+  "mean_nll": 1.1556569513171646,
   "diagnostics": {
    "bounded_coordinates": [
-    3
+    3,
+    5
    ],
    "truncation": 1000,
-   "sum_weights": 0.9390836122292873,
-   "min_weight": 2.5827121188159228e-05
+   "sum_weights": 0.9836086311185905,
+   "min_weight": 9.244775130083808e-06
   },
-  "iterations": 27,
+  "iterations": 62,
   "attempts": [
    {
     "start": 1,
     "converged": true,
-    "iterations": 27,
-    "evaluations": 224,
+    "iterations": 42,
+    "evaluations": 480,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.067476977270074,
+    "mean_nll": 1.1556569514567556,
     "initial": {
      "nu": 5.0,
      "omega": 0.0393076244809409,
@@ -321,10 +322,10 @@
    {
     "start": 2,
     "converged": true,
-    "iterations": 38,
-    "evaluations": 376,
+    "iterations": 21,
+    "evaluations": 200,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0674769772903578,
+    "mean_nll": 1.1556569513176334,
     "initial": {
      "nu": 9.0,
      "omega": 0.13209305480787048,
@@ -338,10 +339,10 @@
    {
     "start": 3,
     "converged": true,
-    "iterations": 27,
-    "evaluations": 248,
+    "iterations": 62,
+    "evaluations": 712,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0674769772787867,
+    "mean_nll": 1.1556569513171646,
     "initial": {
      "nu": 3.5,
      "omega": 0.010594797551080027,
@@ -353,44 +354,44 @@
     }
    }
   ],
-  "chosen_start": 1,
-  "seconds": 3.4139987229998496,
-  "wall_s": 3.414256441999896
+  "chosen_start": 3,
+  "seconds": 0.6731659439997202,
+  "wall_s": 0.6732077980000213
  },
  "E6": {
   "model": "E6",
-  "n_train": 14250,
+  "n_train": 2004,
   "converged": true,
   "params": {
-   "nu": 2.6900811657552657,
-   "omega1": 0.00024257253982267436,
-   "alpha1": 0.02434368004707018,
-   "beta1": 0.9755563199529299,
-   "omega2": 0.26823447545368656,
-   "alpha2": 0.17245188137706977,
-   "beta2": 0.8253602501443216,
-   "p11": 0.9864894598286537,
-   "p22": 0.9584382136230102
+   "nu": 2.555418130775815,
+   "omega1": 0.10028079214169787,
+   "alpha1": 0.9634921730429036,
+   "beta1": 9.635885318959871e-05,
+   "omega2": 0.24450278834455177,
+   "alpha2": 0.1434329441967275,
+   "beta2": 0.7726432302603652,
+   "p11": 0.8735445233552978,
+   "p22": 0.9685597034062018
   },
-  "train_rms_bp": 159.73237534563717,
-  "mean_nll": 1.0593125609327123,
+  "train_rms_bp": 88.23847617893746,
+  "mean_nll": 1.1488064662943087,
   "diagnostics": {
    "bounded_coordinates": [
-    2
+    3
    ],
-   "train_mean_prob1": 0.7571820852232906,
-   "duration1": 74.01628560498546,
-   "duration2": 24.06056349285405
+   "train_mean_prob1": 0.2032372455447782,
+   "duration1": 7.90792163798225,
+   "duration2": 31.806315726590697
   },
-  "iterations": 115,
+  "iterations": 148,
   "attempts": [
    {
     "start": 1,
     "converged": true,
-    "iterations": 115,
-    "evaluations": 1610,
+    "iterations": 116,
+    "evaluations": 1370,
     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 1.0593125609327123,
+    "mean_nll": 1.1488072603504043,
     "initial": {
      "nu": 5.0,
      "omega1": 0.03328710836980795,
@@ -406,10 +407,10 @@
    {
     "start": 2,
     "converged": true,
-    "iterations": 131,
-    "evaluations": 1720,
+    "iterations": 118,
+    "evaluations": 1590,
     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 1.0613908893120192,
+    "mean_nll": 1.1488064665351194,
     "initial": {
      "nu": 9.0,
      "omega1": 0.044870585766790524,
@@ -425,10 +426,10 @@
    {
     "start": 3,
     "converged": true,
-    "iterations": 147,
-    "evaluations": 1950,
+    "iterations": 148,
+    "evaluations": 1810,
     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 1.0593125966800159,
+    "mean_nll": 1.1488064662943087,
     "initial": {
      "nu": 3.5,
      "omega1": 0.0201096013810692,
@@ -442,34 +443,34 @@
     }
    }
   ],
-  "chosen_start": 1,
-  "seconds": 14.012433886000053,
-  "wall_s": 14.0126038840001
+  "chosen_start": 3,
+  "seconds": 1.6902009950003958,
+  "wall_s": 1.6902721020001081
  },
  "E7": {
   "model": "E7",
-  "n_train": 14250,
+  "n_train": 2004,
   "converged": true,
   "params": {
-   "nu": 2.493419862434635,
-   "omega": 0.0007276268412376635,
-   "alpha": 0.06221487617926989,
-   "beta": 0.991923334710686
+   "nu": 2.1886145072134404,
+   "omega": 0.12178942635640422,
+   "alpha": 0.15593840221643185,
+   "beta": 0.8676054153510315
   },
-  "train_rms_bp": 159.73237534563717,
-  "mean_nll": 1.0587527593645993,
+  "train_rms_bp": 88.23847617893746,
+  "mean_nll": 1.1592457159969403,
   "diagnostics": {
    "bounded_coordinates": []
   },
-  "iterations": 30,
+  "iterations": 17,
   "attempts": [
    {
     "start": 1,
     "converged": true,
-    "iterations": 30,
-    "evaluations": 205,
+    "iterations": 18,
+    "evaluations": 95,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0587527593645993,
+    "mean_nll": 1.159245715998724,
     "initial": {
      "nu": 5.0,
      "omega": -0.020000000000000018,
@@ -480,10 +481,10 @@
    {
     "start": 2,
     "converged": true,
-    "iterations": 31,
-    "evaluations": 205,
+    "iterations": 22,
+    "evaluations": 140,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0587527593661414,
+    "mean_nll": 1.1592457159993934,
     "initial": {
      "nu": 9.0,
      "omega": 0.0,
@@ -494,10 +495,10 @@
    {
     "start": 3,
     "converged": true,
-    "iterations": 29,
-    "evaluations": 185,
+    "iterations": 17,
+    "evaluations": 105,
     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-    "mean_nll": 1.0587527593654549,
+    "mean_nll": 1.1592457159969403,
     "initial": {
      "nu": 3.5,
      "omega": -0.175,
@@ -506,280 +507,993 @@
     }
    }
   ],
-  "chosen_start": 1,
-  "seconds": 0.8658196270000644,
-  "wall_s": 0.8659686210000928
+  "chosen_start": 3,
+  "seconds": 0.08236357400028282,
+  "wall_s": 0.08241972200039527
  },
  "E8": {
   "converged": true,
   "params": {
    "0.95": {
-    "intercept_bp": 2.1975487664342284,
-    "persistence": 0.9343597280610956,
-    "absolute": 0.12458325151435712
+    "intercept_bp": 0.00019928576488900275,
+    "persistence": 0.994102137992911,
+    "absolute": 0.012778721769732167
    },
    "0.99": {
-    "intercept_bp": 10.072000216200877,
-    "persistence": 0.9149587355726894,
-    "absolute": 0.25517224507229486
+    "intercept_bp": 30.84759454051167,
+    "persistence": 0.8535442173758421,
+    "absolute": 0.09285314794552843
    }
   },
-  "iterations": 1056,
+  "iterations": 1169,
   "attempts": 6,
   "by_level": {
    "0.95": {
     "converged": true,
     "attempts": 3,
-    "selected_start": 0,
-    "iterations": 491,
-    "objective": 0.18014620925447491,
+    "selected_start": 2,
+    "iterations": 599,
+    "objective": 0.18962350869546124,
     "trials": [
      {
       "start": [
-       0.5367266642390752,
+       0.499989576043899,
        0.45,
-       0.8050899963586128
+       0.7499843640658485
       ],
       "success": true,
-      "iterations": 168,
-      "evaluations": 297,
-      "objective": 0.18014620925447491,
+      "iterations": 218,
+      "evaluations": 395,
+      "objective": 0.1896660725067493,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
-       0.14637999933792964,
+       0.13636079346651792,
        0.85,
-       0.21956999900689442
+       0.20454119019977685
       ],
       "success": true,
-      "iterations": 162,
-      "evaluations": 294,
-      "objective": 0.18014620925557537,
+      "iterations": 224,
+      "evaluations": 396,
+      "objective": 0.1896660725067493,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
-       0.029275999867585945,
+       0.0272721586933036,
        0.97,
-       0.04391399980137892
+       0.0409082380399554
       ],
       "success": true,
-      "iterations": 161,
-      "evaluations": 290,
-      "objective": 0.18014627944297643,
+      "iterations": 157,
+      "evaluations": 278,
+      "objective": 0.18962350869546124,
       "message": "Optimization terminated successfully."
      }
     ],
     "params": {
-     "intercept_bp": 2.1975487664342284,
-     "persistence": 0.9343597280610956,
-     "absolute": 0.12458325151435712
+     "intercept_bp": 0.00019928576488900275,
+     "persistence": 0.994102137992911,
+     "absolute": 0.012778721769732167
     },
-    "init_bp": 241.12085179697735,
-    "pinball_train_bp": 17.398544698363374,
-    "scale_bp": 96.58013216246006
+    "init_bp": 132.30334401750034,
+    "pinball_train_bp": 10.393900830891736,
+    "scale_bp": 54.8133556983408
    },
    "0.99": {
     "converged": true,
     "attempts": 3,
-    "selected_start": 1,
-    "iterations": 565,
-    "objective": 0.060256356996207905,
+    "selected_start": 0,
+    "iterations": 570,
+    "objective": 0.06493322604747573,
     "trials": [
      {
       "start": [
-       1.091835576833651,
+       0.9948241272328305,
        0.45,
-       1.6377533652504763
+       1.4922361908492456
       ],
       "success": true,
-      "iterations": 180,
-      "evaluations": 327,
-      "objective": 0.060256446853304134,
+      "iterations": 210,
+      "evaluations": 371,
+      "objective": 0.06493322604747573,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
-       0.29777333913645027,
+       0.2713156710634993,
        0.85,
-       0.4466600087046754
+       0.4069735065952489
       ],
       "success": true,
-      "iterations": 199,
-      "evaluations": 358,
-      "objective": 0.060256356996207905,
+      "iterations": 145,
+      "evaluations": 259,
+      "objective": 0.06494604584337797,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
-       0.0595546678272901,
+       0.0542631342126999,
        0.97,
-       0.08933200174093514
+       0.08139470131904984
       ],
       "success": true,
-      "iterations": 186,
-      "evaluations": 332,
-      "objective": 0.06025644708210176,
+      "iterations": 215,
+      "evaluations": 397,
+      "objective": 0.0649734597222096,
       "message": "Optimization terminated successfully."
      }
     ],
     "params": {
-     "intercept_bp": 10.072000216200877,
-     "persistence": 0.9149587355726894,
-     "absolute": 0.25517224507229486
+     "intercept_bp": 30.84759454051167,
+     "persistence": 0.8535442173758421,
+     "absolute": 0.09285314794552843
     },
-    "init_bp": 335.5468881254326,
-    "pinball_train_bp": 5.819566922322134,
-    "scale_bp": 96.58013216246006
+    "init_bp": 213.02321740204079,
+    "pinball_train_bp": 3.559208015981055,
+    "scale_bp": 54.8133556983408
    }
   },
-  "wall_s": 0.7014827099999366
+  "wall_s": 0.33490558499988765
  },
  "E9": {
   "converged": true,
   "params": {
    "0.95": {
-    "intercept_bp": 2.8548900165382456,
-    "persistence": 0.9307108396696566,
-    "up": 0.0673145842583866,
-    "down": 0.1854801631930436
+    "intercept_bp": 0.0020252679170642465,
+    "persistence": 0.9959500311214051,
+    "up": 0.016621470411035795,
+    "down": 0.0005970367121261622
    },
    "0.99": {
-    "intercept_bp": 10.07376532901655,
-    "persistence": 0.9175166513121946,
-    "up": 0.1563676433422927,
-    "down": 0.3301153732217081
+    "intercept_bp": 36.3652368132105,
+    "persistence": 0.7381168612640594,
+    "up": 0.1593442658629446,
+    "down": 0.7704786903993375
    }
   },
-  "iterations": 2264,
+  "iterations": 2402,
   "attempts": 6,
   "by_level": {
    "0.95": {
     "converged": true,
     "attempts": 3,
-    "selected_start": 1,
-    "iterations": 876,
-    "objective": 0.17860634858504768,
+    "selected_start": 2,
+    "iterations": 1305,
+    "objective": 0.18932214746101927,
     "trials": [
      {
       "start": [
-       0.5367266642390752,
+       0.499989576043899,
        0.45,
-       0.8050899963586128,
-       0.8050899963586128
+       0.7499843640658485,
+       0.7499843640658485
       ],
       "success": true,
-      "iterations": 304,
-      "evaluations": 515,
-      "objective": 0.178606355438136,
+      "iterations": 500,
+      "evaluations": 829,
+      "objective": 0.18955452385874916,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
-       0.14637999933792964,
+       0.13636079346651792,
        0.85,
-       0.21956999900689442,
-       0.21956999900689442
+       0.20454119019977685,
+       0.20454119019977685
       ],
       "success": true,
-      "iterations": 309,
-      "evaluations": 513,
-      "objective": 0.17860634858504768,
+      "iterations": 379,
+      "evaluations": 638,
+      "objective": 0.18955452385935656,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
-       0.029275999867585945,
+       0.0272721586933036,
        0.97,
-       0.04391399980137892,
-       0.04391399980137892
+       0.0409082380399554,
+       0.0409082380399554
       ],
       "success": true,
-      "iterations": 263,
-      "evaluations": 457,
-      "objective": 0.1786063485852156,
+      "iterations": 426,
+      "evaluations": 734,
+      "objective": 0.18932214746101927,
       "message": "Optimization terminated successfully."
      }
     ],
     "params": {
-     "intercept_bp": 2.8548900165382456,
-     "persistence": 0.9307108396696566,
-     "up": 0.0673145842583866,
-     "down": 0.1854801631930436
+     "intercept_bp": 0.0020252679170642465,
+     "persistence": 0.9959500311214051,
+     "up": 0.016621470411035795,
+     "down": 0.0005970367121261622
     },
-    "init_bp": 241.12085179697735,
-    "pinball_train_bp": 17.249824751398315,
-    "scale_bp": 96.58013216246006
+    "init_bp": 132.30334401750034,
+    "pinball_train_bp": 10.377382210354577,
+    "scale_bp": 54.8133556983408
    },
    "0.99": {
     "converged": true,
     "attempts": 3,
-    "selected_start": 2,
-    "iterations": 1388,
-    "objective": 0.05974215421479294,
+    "selected_start": 0,
+    "iterations": 1097,
+    "objective": 0.06478955599575817,
     "trials": [
      {
       "start": [
-       1.091835576833651,
+       0.9948241272328305,
        0.45,
-       1.6377533652504763,
-       1.6377533652504763
+       1.4922361908492456,
+       1.4922361908492456
       ],
       "success": true,
-      "iterations": 465,
-      "evaluations": 805,
-      "objective": 0.05974218002140181,
+      "iterations": 433,
+      "evaluations": 735,
+      "objective": 0.06478955599575817,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
-       0.29777333913645027,
+       0.2713156710634993,
        0.85,
-       0.4466600087046754,
-       0.4466600087046754
+       0.4069735065952489,
+       0.4069735065952489
       ],
       "success": true,
-      "iterations": 551,
-      "evaluations": 926,
-      "objective": 0.059747387471196074,
+      "iterations": 448,
+      "evaluations": 771,
+      "objective": 0.06487204836678537,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
-       0.0595546678272901,
+       0.0542631342126999,
        0.97,
-       0.08933200174093514,
-       0.08933200174093514
+       0.08139470131904984,
+       0.08139470131904984
       ],
       "success": true,
-      "iterations": 372,
-      "evaluations": 620,
-      "objective": 0.05974215421479294,
+      "iterations": 216,
+      "evaluations": 368,
+      "objective": 0.06495557044753247,
       "message": "Optimization terminated successfully."
      }
     ],
     "params": {
-     "intercept_bp": 10.07376532901655,
-     "persistence": 0.9175166513121946,
-     "up": 0.1563676433422927,
-     "down": 0.3301153732217081
+     "intercept_bp": 36.3652368132105,
+     "persistence": 0.7381168612640594,
+     "up": 0.1593442658629446,
+     "down": 0.7704786903993375
     },
-    "init_bp": 335.5468881254326,
-    "pinball_train_bp": 5.769905149734773,
-    "scale_bp": 96.58013216246006
+    "init_bp": 213.02321740204079,
+    "pinball_train_bp": 3.551332978333061,
+    "scale_bp": 54.8133556983408
    }
   },
-  "wall_s": 1.8349004100000457
+  "wall_s": 0.6114288550002129
  },
  "E10": {
   "thresholds": {
    "0.9": {
     "converged": true,
     "attempts": 3,
-    "selected_start": 2,
-    "iterations": 192,
-    "objective": 0.8447266133431848,
+    "selected_start": 0,
+    "iterations": 196,
+    "objective": 0.6733397944154857,
+    "trials": [
+     {
+      "start": [
+       0.01,
+       -0.010050335853501442
+      ],
+      "success": true,
+      "iterations": 73,
+      "evaluations": 140,
+      "objective": 0.6733397944154857,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       0.2,
+       -0.22314355131420976
+      ],
+      "success": true,
+      "iterations": 57,
+      "evaluations": 113,
+      "objective": 0.6733397944154857,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       0.5,
+       -0.6931471805599453
+      ],
+      "success": true,
+      "iterations": 66,
+      "evaluations": 132,
+      "objective": 0.6733397944154857,
+      "message": "Optimization terminated successfully."
+     }
+    ],
+    "params": {
+     "xi": 0.11447515517327977,
+     "beta": 0.6433056210812499,
+     "u_standardized": 0.7296190229299161
+    },
+    "boundary": false,
+    "threshold_probability": 0.9,
+    "kappa": 0.10029940119760479,
+    "n_train": 2004,
+    "n_post": 528,
+    "excess_train": 201,
+    "excess_post": 66,
+    "xi": 0.11447515517327977,
+    "xi_post": 0.11447515517327977,
+    "min_support_train": 1.0004437820201653,
+    "min_support_post": 1.0023065971491611,
+    "outside_support_post": 0
+   },
+   "0.875": {
+    "converged": true,
+    "attempts": 3,
+    "selected_start": 0,
+    "iterations": 196,
+    "objective": 0.5945569458982226,
+    "trials": [
+     {
+      "start": [
+       0.01,
+       -0.010050335853501442
+      ],
+      "success": true,
+      "iterations": 74,
+      "evaluations": 146,
+      "objective": 0.5945569458982226,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       0.2,
+       -0.22314355131420976
+      ],
+      "success": true,
+      "iterations": 53,
+      "evaluations": 107,
+      "objective": 0.5945569458982226,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       0.5,
+       -0.6931471805599453
+      ],
+      "success": true,
+      "iterations": 69,
+      "evaluations": 136,
+      "objective": 0.5945569458982226,
+      "message": "Optimization terminated successfully."
+     }
+    ],
+    "params": {
+     "xi": 0.1831444921677924,
+     "beta": 0.5551108047269423,
+     "u_standardized": 0.6213857188276597
+    },
+    "boundary": false,
+    "threshold_probability": 0.875,
+    "kappa": 0.125249500998004,
+    "n_train": 2004,
+    "n_post": 528,
+    "excess_train": 251,
+    "excess_post": 80,
+    "xi": 0.1831444921677924,
+    "xi_post": 0.1831444921677924,
+    "min_support_train": 1.0000787818967465,
+    "min_support_post": 1.000387384687078,
+    "outside_support_post": 0
+   },
+   "0.925": {
+    "converged": true,
+    "attempts": 3,
+    "selected_start": 0,
+    "iterations": 188,
+    "objective": 0.6998300826261201,
+    "trials": [
+     {
+      "start": [
+       0.01,
+       -0.010050335853501442
+      ],
+      "success": true,
+      "iterations": 66,
+      "evaluations": 131,
+      "objective": 0.6998300826261201,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       0.2,
+       -0.22314355131420976
+      ],
+      "success": true,
+      "iterations": 56,
+      "evaluations": 107,
+      "objective": 0.6998300826261201,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       0.5,
+       -0.6931471805599453
+      ],
+      "success": true,
+      "iterations": 66,
+      "evaluations": 134,
+      "objective": 0.6998300826261201,
+      "message": "Optimization terminated successfully."
+     }
+    ],
+    "params": {
+     "xi": 0.12508091097371637,
+     "beta": 0.6536058193987339,
+     "u_standardized": 0.9197892930991347
+    },
+    "boundary": false,
+    "threshold_probability": 0.925,
+    "kappa": 0.0753493013972056,
+    "n_train": 2004,
+    "n_post": 528,
+    "excess_train": 151,
+    "excess_post": 49,
+    "xi": 0.12508091097371637,
+    "xi_post": 0.12508091097371637,
+    "min_support_train": 1.0001294079287852,
+    "min_support_post": 1.0024895107326801,
+    "outside_support_post": 0
+   }
+  },
+  "params": {
+   "xi": 0.11447515517327977,
+   "beta": 0.6433056210812499,
+   "u_standardized": 0.7296190229299161
+  },
+  "converged": true,
+  "attempts": 3,
+  "iterations": 196,
+  "xi_range_by_threshold": [
+   0.11447515517327977,
+   0.1831444921677924
+  ],
+  "wall_s": 0.06376850599963291
+ },
+ "E11": {
+  "thresholds": {
+   "0.9": {
+    "converged": true,
+    "attempts": 6,
+    "selected_start": 0,
+    "iterations": 575,
+    "objective": 0.9803433316268176,
+    "trials": [
+     {
+      "start": [
+       -11.512925464970229,
+       0.005
+      ],
+      "success": true,
+      "iterations": 8,
+      "evaluations": 16,
+      "objective": 0.9803433316268176,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       -9.210340371976182,
+       0.04
+      ],
+      "success": true,
+      "iterations": 12,
+      "evaluations": 23,
+      "objective": 0.9803433316268176,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       -6.907755278982137,
+       0.2
+      ],
+      "success": true,
+      "iterations": 13,
+      "evaluations": 25,
+      "objective": 0.9803433316268176,
+      "message": "Optimization terminated successfully."
+     }
+    ],
+    "params": {
+     "omega": 1.0000000000000007e-09,
+     "alpha": 1e-06,
+     "f0": 0.5600579734022836,
+     "sav": {
+      "intercept_bp": 0.023070756911681537,
+      "persistence": 0.9908134316183485,
+      "absolute": 0.012654802478885112
+     }
+    },
+    "boundary": true,
+    "xi_train_range": [
+     0.5600572297306295,
+     0.5600625486155262
+    ],
+    "xi_post_range": [
+     0.5600568624755092,
+     0.5600601979425417
+    ],
+    "xi_train_last": 0.5600581731044615,
+    "xi_post_first": 0.5600581731044615,
+    "threshold_fit": {
+     "converged": true,
+     "attempts": 3,
+     "selected_start": 2,
+     "iterations": 542,
+     "objective": 0.28001599640483316,
+     "trials": [
+      {
+       "start": [
+        0.31746428212696726,
+        0.45,
+        0.4761964231904508
+       ],
+       "success": true,
+       "iterations": 172,
+       "evaluations": 302,
+       "objective": 0.28041060887532915,
+       "message": "Optimization terminated successfully."
+      },
+      {
+       "start": [
+        0.08658116785280925,
+        0.85,
+        0.12987175177921387
+       ],
+       "success": true,
+       "iterations": 189,
+       "evaluations": 332,
+       "objective": 0.2804106087387552,
+       "message": "Optimization terminated successfully."
+      },
+      {
+       "start": [
+        0.017316233570561862,
+        0.97,
+        0.025974350355842793
+       ],
+       "success": true,
+       "iterations": 181,
+       "evaluations": 322,
+       "objective": 0.28001599640483316,
+       "message": "Optimization terminated successfully."
+      }
+     ],
+     "params": {
+      "intercept_bp": 0.023070756911681537,
+      "persistence": 0.9908134316183485,
+      "absolute": 0.012654802478885112
+     },
+     "init_bp": 63.68981625859336,
+     "pinball_train_bp": 15.34861641216344,
+     "scale_bp": 54.8133556983408
+    },
+    "threshold_probability": 0.9,
+    "kappa": 0.09999999999999998,
+    "n_train": 1962,
+    "n_post": 528,
+    "excess_train": 200,
+    "excess_post": 52,
+    "xi": 0.5600595349920082,
+    "xi_post": 0.5600581222649462,
+    "min_support_train": 1.00000007342288,
+    "min_support_post": 1.0024008223536263,
+    "outside_support_post": 0
+   },
+   "0.875": {
+    "converged": true,
+    "attempts": 6,
+    "selected_start": 0,
+    "iterations": 618,
+    "objective": 1.11400715906392,
+    "trials": [
+     {
+      "start": [
+       -11.512925464970229,
+       0.005
+      ],
+      "success": true,
+      "iterations": 8,
+      "evaluations": 16,
+      "objective": 1.11400715906392,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       -9.210340371976182,
+       0.04
+      ],
+      "success": true,
+      "iterations": 12,
+      "evaluations": 23,
+      "objective": 1.11400715906392,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       -6.907755278982137,
+       0.2
+      ],
+      "success": true,
+      "iterations": 13,
+      "evaluations": 25,
+      "objective": 1.11400715906392,
+      "message": "Optimization terminated successfully."
+     }
+    ],
+    "params": {
+     "omega": 1.0000000000000007e-09,
+     "alpha": 1e-06,
+     "f0": 0.609357314339676,
+     "sav": {
+      "intercept_bp": 12.37979684542821,
+      "persistence": 0.7056812694881478,
+      "absolute": 0.1236871509078564
+     }
+    },
+    "boundary": true,
+    "xi_train_range": [
+     0.6093533848001336,
+     0.6093639011117445
+    ],
+    "xi_post_range": [
+     0.6093539994976503,
+     0.6093633980121421
+    ],
+    "xi_train_last": 0.6093575577276973,
+    "xi_post_first": 0.6093575577276973,
+    "threshold_fit": {
+     "converged": true,
+     "attempts": 3,
+     "selected_start": 0,
+     "iterations": 585,
+     "objective": 0.3139133983451869,
+     "trials": [
+      {
+       "start": [
+        0.264585684459689,
+        0.45,
+        0.3968785266895335
+       ],
+       "success": true,
+       "iterations": 226,
+       "evaluations": 402,
+       "objective": 0.3139133983451869,
+       "message": "Optimization terminated successfully."
+      },
+      {
+       "start": [
+        0.07215973212536973,
+        0.85,
+        0.10823959818805458
+       ],
+       "success": true,
+       "iterations": 219,
+       "evaluations": 389,
+       "objective": 0.31391339834525117,
+       "message": "Optimization terminated successfully."
+      },
+      {
+       "start": [
+        0.014431946425073956,
+        0.97,
+        0.02164791963761093
+       ],
+       "success": true,
+       "iterations": 140,
+       "evaluations": 245,
+       "objective": 0.3141317119158853,
+       "message": "Optimization terminated successfully."
+      }
+     ],
+     "params": {
+      "intercept_bp": 12.37979684542821,
+      "persistence": 0.7056812694881478,
+      "absolute": 0.1236871509078564
+     },
+     "init_bp": 48.37135973924678,
+     "pinball_train_bp": 17.206646761969676,
+     "scale_bp": 54.8133556983408
+    },
+    "threshold_probability": 0.875,
+    "kappa": 0.125,
+    "n_train": 1962,
+    "n_post": 528,
+    "excess_train": 244,
+    "excess_post": 82,
+    "xi": 0.6093600335146815,
+    "xi_post": 0.6093580336756094,
+    "min_support_train": 1.0005434396691653,
+    "min_support_post": 1.0018001274400212,
+    "outside_support_post": 0
+   },
+   "0.925": {
+    "converged": true,
+    "attempts": 6,
+    "selected_start": 0,
+    "iterations": 583,
+    "objective": 0.8296232157153599,
+    "trials": [
+     {
+      "start": [
+       -11.512925464970229,
+       0.005
+      ],
+      "success": true,
+      "iterations": 8,
+      "evaluations": 16,
+      "objective": 0.8296232157153599,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       -9.210340371976182,
+       0.04
+      ],
+      "success": true,
+      "iterations": 12,
+      "evaluations": 23,
+      "objective": 0.8296232157153599,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       -6.907755278982137,
+       0.2
+      ],
+      "success": true,
+      "iterations": 13,
+      "evaluations": 25,
+      "objective": 0.8296232157153599,
+      "message": "Optimization terminated successfully."
+     }
+    ],
+    "params": {
+     "omega": 1.0000000000000007e-09,
+     "alpha": 1e-06,
+     "f0": 0.5076284279594464,
+     "sav": {
+      "intercept_bp": 0.00846239993370967,
+      "persistence": 0.9949647718839614,
+      "absolute": 0.008433023942803744
+     }
+    },
+    "boundary": true,
+    "xi_train_range": [
+     0.5076265930919671,
+     0.5076313660552804
+    ],
+    "xi_post_range": [
+     0.5076268175941185,
+     0.507630242557099
+    ],
+    "xi_train_last": 0.5076285758852126,
+    "xi_post_first": 0.5076285758852126,
+    "threshold_fit": {
+     "converged": true,
+     "attempts": 3,
+     "selected_start": 2,
+     "iterations": 550,
+     "objective": 0.2391599424578269,
+     "trials": [
+      {
+       "start": [
+        0.38542491319172933,
+        0.45,
+        0.578137369787594
+       ],
+       "success": true,
+       "iterations": 177,
+       "evaluations": 323,
+       "objective": 0.23985996767798384,
+       "message": "Optimization terminated successfully."
+      },
+      {
+       "start": [
+        0.10511588541592619,
+        0.85,
+        0.15767382812388928
+       ],
+       "success": true,
+       "iterations": 143,
+       "evaluations": 261,
+       "objective": 0.2398599677097548,
+       "message": "Optimization terminated successfully."
+      },
+      {
+       "start": [
+        0.021023177083185254,
+        0.97,
+        0.031534765624777875
+       ],
+       "success": true,
+       "iterations": 230,
+       "evaluations": 423,
+       "objective": 0.2391599424578269,
+       "message": "Optimization terminated successfully."
+      }
+     ],
+     "params": {
+      "intercept_bp": 0.00846239993370967,
+      "persistence": 0.9949647718839614,
+      "absolute": 0.008433023942803744
+     },
+     "init_bp": 121.38126262526515,
+     "pinball_train_bp": 13.109158994735584,
+     "scale_bp": 54.8133556983408
+    },
+    "threshold_probability": 0.925,
+    "kappa": 0.07499999999999996,
+    "n_train": 1962,
+    "n_post": 528,
+    "excess_train": 148,
+    "excess_post": 42,
+    "xi": 0.5076289472577561,
+    "xi_post": 0.5076287598547744,
+    "min_support_train": 1.0000000440922638,
+    "min_support_post": 1.0003895207428175,
+    "outside_support_post": 0
+   }
+  },
+  "params": {
+   "omega": 1.0000000000000007e-09,
+   "alpha": 1e-06,
+   "f0": 0.5600579734022836,
+   "sav": {
+    "intercept_bp": 0.023070756911681537,
+    "persistence": 0.9908134316183485,
+    "absolute": 0.012654802478885112
+   }
+  },
+  "converged": true,
+  "attempts": 6,
+  "iterations": 575,
+  "xi_range_by_threshold": [
+   0.5076289472577561,
+   0.6093600335146815
+  ],
+  "wall_s": 0.28046764300006544
+ },
+ "E12": {
+  "thresholds": {
+   "0.9": {
+    "converged": true,
+    "attempts": 6,
+    "selected_start": 1,
+    "iterations": 729,
+    "objective": 0.9549389131375938,
+    "trials": [
+     {
+      "start": [
+       0.01,
+       -0.010050335853501442
+      ],
+      "success": true,
+      "iterations": 76,
+      "evaluations": 156,
+      "objective": 0.954938913137594,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       0.2,
+       -0.22314355131420976
+      ],
+      "success": true,
+      "iterations": 48,
+      "evaluations": 95,
+      "objective": 0.9549389131375938,
+      "message": "Optimization terminated successfully."
+     },
+     {
+      "start": [
+       0.5,
+       -0.6931471805599453
+      ],
+      "success": true,
+      "iterations": 63,
+      "evaluations": 124,
+      "objective": 0.9549389131375938,
+      "message": "Optimization terminated successfully."
+     }
+    ],
+    "params": {
+     "xi": 0.20283455003491785,
+     "beta": 0.780441380996195,
+     "sav": {
+      "intercept_bp": 0.023070756911681537,
+      "persistence": 0.9908134316183485,
+      "absolute": 0.012654802478885112
+     }
+    },
+    "boundary": false,
+    "threshold_fit": {
+     "converged": true,
+     "attempts": 3,
+     "selected_start": 2,
+     "iterations": 542,
+     "objective": 0.28001599640483316,
+     "trials": [
+      {
+       "start": [
+        0.31746428212696726,
+        0.45,
+        0.4761964231904508
+       ],
+       "success": true,
+       "iterations": 172,
+       "evaluations": 302,
+       "objective": 0.28041060887532915,
+       "message": "Optimization terminated successfully."
+      },
+      {
+       "start": [
+        0.08658116785280925,
+        0.85,
+        0.12987175177921387
+       ],
+       "success": true,
+       "iterations": 189,
+       "evaluations": 332,
+       "objective": 0.2804106087387552,
+       "message": "Optimization terminated successfully."
+      },
+      {
+       "start": [
+        0.017316233570561862,
+        0.97,
+        0.025974350355842793
+       ],
+       "success": true,
+       "iterations": 181,
+       "evaluations": 322,
+       "objective": 0.28001599640483316,
+       "message": "Optimization terminated successfully."
+      }
+     ],
+     "params": {
+      "intercept_bp": 0.023070756911681537,
+      "persistence": 0.9908134316183485,
+      "absolute": 0.012654802478885112
+     },
+     "init_bp": 63.68981625859336,
+     "pinball_train_bp": 15.34861641216344,
+     "scale_bp": 54.8133556983408
+    },
+    "threshold_probability": 0.9,
+    "kappa": 0.09999999999999998,
+    "n_train": 1962,
+    "n_post": 528,
+    "excess_train": 200,
+    "excess_post": 52,
+    "xi": 0.20283455003491785,
+    "xi_post": 0.20283455003491785,
+    "min_support_train": 1.0000000190824028,
+    "min_support_post": 1.000623967070006,
+    "outside_support_post": 0
+   },
+   "0.875": {
+    "converged": true,
+    "attempts": 6,
+    "selected_start": 1,
+    "iterations": 779,
+    "objective": 1.0729860782911216,
     "trials": [
      {
       "start": [
@@ -788,8 +1502,8 @@
       ],
       "success": true,
       "iterations": 72,
-      "evaluations": 144,
-      "objective": 0.844726613343185,
+      "evaluations": 142,
+      "objective": 1.0729860782911218,
       "message": "Optimization terminated successfully."
      },
      {
@@ -799,816 +1513,103 @@
       ],
       "success": true,
       "iterations": 54,
-      "evaluations": 108,
-      "objective": 0.844726613343185,
+      "evaluations": 105,
+      "objective": 1.0729860782911216,
       "message": "Optimization terminated successfully."
      },
      {
       "start": [
        0.5,
        -0.6931471805599453
-      ],
-      "success": true,
-      "iterations": 66,
-      "evaluations": 127,
-      "objective": 0.8447266133431848,
-      "message": "Optimization terminated successfully."
-     }
-    ],
-    "params": {
-     "xi": 0.17652674074743957,
-     "beta": 0.7176307399316749,
-     "u_standardized": 1.009704296151181
-    },
-    "boundary": false,
-    "threshold_probability": 0.9,
-    "kappa": 0.1,
-    "n_train": 14250,
-    "n_post": 552,
-    "excess_train": 1425,
-    "excess_post": 54,
-    "xi": 0.17652674074743957,
-    "xi_post": 0.17652674074743957,
-    "min_support_train": 1.000229946730831,
-    "min_support_post": 1.0034660110456166,
-    "outside_support_post": 0
-   },
-   "0.875": {
-    "converged": true,
-    "attempts": 3,
-    "selected_start": 1,
-    "iterations": 189,
-    "objective": 0.8012952376649471,
-    "trials": [
-     {
-      "start": [
-       0.01,
-       -0.010050335853501442
-      ],
-      "success": true,
-      "iterations": 72,
-      "evaluations": 143,
-      "objective": 0.8012952376649473,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       0.2,
-       -0.22314355131420976
-      ],
-      "success": true,
-      "iterations": 52,
-      "evaluations": 103,
-      "objective": 0.8012952376649471,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       0.5,
-       -0.6931471805599453
-      ],
-      "success": true,
-      "iterations": 65,
-      "evaluations": 124,
-      "objective": 0.8012952376649473,
-      "message": "Optimization terminated successfully."
-     }
-    ],
-    "params": {
-     "xi": 0.17957895051415212,
-     "beta": 0.6850361170213141,
-     "u_standardized": 0.8560417688101023
-    },
-    "boundary": false,
-    "threshold_probability": 0.875,
-    "kappa": 0.12505263157894736,
-    "n_train": 14250,
-    "n_post": 552,
-    "excess_train": 1782,
-    "excess_post": 68,
-    "xi": 0.17957895051415212,
-    "xi_post": 0.17957895051415212,
-    "min_support_train": 1.0000377576696984,
-    "min_support_post": 1.000227285359176,
-    "outside_support_post": 0
-   },
-   "0.925": {
-    "converged": true,
-    "attempts": 3,
-    "selected_start": 1,
-    "iterations": 190,
-    "objective": 0.8893059176003935,
-    "trials": [
-     {
-      "start": [
-       0.01,
-       -0.010050335853501442
-      ],
-      "success": true,
-      "iterations": 77,
-      "evaluations": 155,
-      "objective": 0.8893059176003937,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       0.2,
-       -0.22314355131420976
-      ],
-      "success": true,
-      "iterations": 50,
-      "evaluations": 101,
-      "objective": 0.8893059176003935,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       0.5,
-       -0.6931471805599453
-      ],
-      "success": true,
-      "iterations": 63,
-      "evaluations": 125,
-      "objective": 0.8893059176003939,
-      "message": "Optimization terminated successfully."
-     }
-    ],
-    "params": {
-     "xi": 0.18447515166069117,
-     "beta": 0.7444055987920519,
-     "u_standardized": 1.225185397280722
-    },
-    "boundary": false,
-    "threshold_probability": 0.925,
-    "kappa": 0.07501754385964912,
-    "n_train": 14250,
-    "n_post": 552,
-    "excess_train": 1069,
-    "excess_post": 39,
-    "xi": 0.18447515166069117,
-    "xi_post": 0.18447515166069117,
-    "min_support_train": 1.0007586152641763,
-    "min_support_post": 1.0010237448126886,
-    "outside_support_post": 0
-   }
-  },
-  "params": {
-   "xi": 0.17652674074743957,
-   "beta": 0.7176307399316749,
-   "u_standardized": 1.009704296151181
-  },
-  "converged": true,
-  "attempts": 3,
-  "iterations": 192,
-  "xi_range_by_threshold": [
-   0.17652674074743957,
-   0.18447515166069117
-  ],
-  "wall_s": 0.08981255699995927
- },
- "E11": {
-  "thresholds": {
-   "0.9": {
-    "converged": true,
-    "attempts": 6,
-    "selected_start": 1,
-    "iterations": 708,
-    "objective": 0.874093283358622,
-    "trials": [
-     {
-      "start": [
-       -11.512925464970229,
-       0.005
-      ],
-      "success": true,
-      "iterations": 63,
-      "evaluations": 131,
-      "objective": 0.8743651008657608,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       -9.210340371976182,
-       0.04
-      ],
-      "success": true,
-      "iterations": 51,
-      "evaluations": 117,
-      "objective": 0.874093283358622,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       -6.907755278982137,
-       0.2
-      ],
-      "success": true,
-      "iterations": 75,
-      "evaluations": 159,
-      "objective": 0.8743651008657608,
-      "message": "Optimization terminated successfully."
-     }
-    ],
-    "params": {
-     "omega": 7.524009130825952e-07,
-     "alpha": 1.0000000000000002e-06,
-     "f0": 0.5227484851358546,
-     "sav": {
-      "intercept_bp": 0.43541681805305527,
-      "persistence": 0.9368687213666469,
-      "absolute": 0.09102862161780688
-     }
-    },
-    "boundary": true,
-    "xi_train_range": [
-     0.5227484851358546,
-     0.5238168888007319
-    ],
-    "xi_post_range": [
-     0.5238168888007319,
-     0.5238597229741851
-    ],
-    "xi_train_last": 0.5238168888007319,
-    "xi_post_first": 0.5238168888007319,
-    "threshold_fit": {
-     "converged": true,
-     "attempts": 3,
-     "selected_start": 1,
-     "iterations": 519,
-     "objective": 0.2727895864958771,
-     "trials": [
-      {
-       "start": [
-        0.33324408842357534,
-        0.45,
-        0.49986613263536295
-       ],
-       "success": true,
-       "iterations": 196,
-       "evaluations": 359,
-       "objective": 0.272789588248088,
-       "message": "Optimization terminated successfully."
-      },
-      {
-       "start": [
-        0.09088475138824782,
-        0.85,
-        0.1363271270823717
-       ],
-       "success": true,
-       "iterations": 182,
-       "evaluations": 323,
-       "objective": 0.2727895864958771,
-       "message": "Optimization terminated successfully."
-      },
-      {
-       "start": [
-        0.018176950277649578,
-        0.97,
-        0.02726542541647436
-       ],
-       "success": true,
-       "iterations": 141,
-       "evaluations": 243,
-       "objective": 0.2727895864983473,
-       "message": "Optimization terminated successfully."
-      }
-     ],
-     "params": {
-      "intercept_bp": 0.43541681805305527,
-      "persistence": 0.9368687213666469,
-      "absolute": 0.09102862161780688
-     },
-     "init_bp": 192.15063685791617,
-     "pinball_train_bp": 26.34605431631464,
-     "scale_bp": 96.58013216246006
-    },
-    "threshold_probability": 0.9,
-    "kappa": 0.09999999999999998,
-    "n_train": 14208,
-    "n_post": 552,
-    "excess_train": 1421,
-    "excess_post": 54,
-    "xi": 0.5232934337634237,
-    "xi_post": 0.5238389669119541,
-    "min_support_train": 1.000000004314909,
-    "min_support_post": 1.016271276876831,
-    "outside_support_post": 0
-   },
-   "0.875": {
-    "converged": true,
-    "attempts": 6,
-    "selected_start": 0,
-    "iterations": 807,
-    "objective": 0.99469940681882,
-    "trials": [
-     {
-      "start": [
-       -11.512925464970229,
-       0.005
-      ],
-      "success": true,
-      "iterations": 66,
-      "evaluations": 140,
-      "objective": 0.99469940681882,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       -9.210340371976182,
-       0.04
-      ],
-      "success": true,
-      "iterations": 70,
-      "evaluations": 152,
-      "objective": 0.99469940681882,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       -6.907755278982137,
-       0.2
-      ],
-      "success": true,
-      "iterations": 77,
-      "evaluations": 156,
-      "objective": 0.99469940681882,
-      "message": "Optimization terminated successfully."
-     }
-    ],
-    "params": {
-     "omega": 4.228286476718264e-05,
-     "alpha": 0.008071007570759278,
-     "f0": 0.565347823535131,
-     "sav": {
-      "intercept_bp": 0.15083222271237026,
-      "persistence": 0.9332712391298592,
-      "absolute": 0.0852632958705461
-     }
-    },
-    "boundary": false,
-    "xi_train_range": [
-     0.49390214602399335,
-     0.6602785904686589
-    ],
-    "xi_post_range": [
-     0.5709079431298716,
-     0.6032857627121105
-    ],
-    "xi_train_last": 0.5709079431298716,
-    "xi_post_first": 0.5709079431298716,
-    "threshold_fit": {
-     "converged": true,
-     "attempts": 3,
-     "selected_start": 1,
-     "iterations": 594,
-     "objective": 0.30828709593347564,
-     "trials": [
-      {
-       "start": [
-        0.2684956213411827,
-        0.45,
-        0.40274343201177404
-       ],
-       "success": true,
-       "iterations": 200,
-       "evaluations": 362,
-       "objective": 0.30828709597059845,
-       "message": "Optimization terminated successfully."
-      },
-      {
-       "start": [
-        0.07322607854759529,
-        0.85,
-        0.10983911782139293
-       ],
-       "success": true,
-       "iterations": 146,
-       "evaluations": 258,
-       "objective": 0.30828709593347564,
-       "message": "Optimization terminated successfully."
-      },
-      {
-       "start": [
-        0.01464521570951907,
-        0.97,
-        0.021967823564278604
-       ],
-       "success": true,
-       "iterations": 248,
-       "evaluations": 444,
-       "objective": 0.3082902778245186,
-       "message": "Optimization terminated successfully."
-      }
-     ],
-     "params": {
-      "intercept_bp": 0.15083222271237026,
-      "persistence": 0.9332712391298592,
-      "absolute": 0.0852632958705461
-     },
-     "init_bp": 189.88453967949982,
-     "pinball_train_bp": 29.774408469236082,
-     "scale_bp": 96.58013216246006
-    },
-    "threshold_probability": 0.875,
-    "kappa": 0.125,
-    "n_train": 14208,
-    "n_post": 552,
-    "excess_train": 1776,
-    "excess_post": 67,
-    "xi": 0.5743180085857992,
-    "xi_post": 0.5871778497679359,
-    "min_support_train": 1.0000000003373195,
-    "min_support_post": 1.0140178587081958,
-    "outside_support_post": 0
-   },
-   "0.925": {
-    "converged": true,
-    "attempts": 6,
-    "selected_start": 0,
-    "iterations": 642,
-    "objective": 0.7158277758889755,
-    "trials": [
-     {
-      "start": [
-       -11.512925464970229,
-       0.005
       ],
       "success": true,
       "iterations": 68,
-      "evaluations": 148,
-      "objective": 0.7158277758889755,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       -9.210340371976182,
-       0.04
-      ],
-      "success": true,
-      "iterations": 62,
-      "evaluations": 133,
-      "objective": 0.7158277758889756,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       -6.907755278982137,
-       0.2
-      ],
-      "success": true,
-      "iterations": 70,
-      "evaluations": 146,
-      "objective": 0.7158277758889756,
+      "evaluations": 131,
+      "objective": 1.0729860782911218,
       "message": "Optimization terminated successfully."
      }
     ],
     "params": {
-     "omega": 0.0001294164983981183,
-     "alpha": 0.015695785999330636,
-     "f0": 0.4705859021185897,
+     "xi": 0.1615127327546539,
+     "beta": 0.9152787106997993,
      "sav": {
-      "intercept_bp": 0.5056463519970361,
-      "persistence": 0.9486038021782619,
-      "absolute": 0.08833663728716185
-     }
-    },
-    "boundary": false,
-    "xi_train_range": [
-     0.3655739727071305,
-     0.6104159982869201
-    ],
-    "xi_post_range": [
-     0.48635511555540134,
-     0.5210877572301595
-    ],
-    "xi_train_last": 0.48635511555540134,
-    "xi_post_first": 0.48635511555540134,
-    "threshold_fit": {
-     "converged": true,
-     "attempts": 3,
-     "selected_start": 1,
-     "iterations": 442,
-     "objective": 0.23094946802090566,
-     "trials": [
-      {
-       "start": [
-        0.4132648149919005,
-        0.45,
-        0.6198972224878507
-       ],
-       "success": true,
-       "iterations": 151,
-       "evaluations": 277,
-       "objective": 0.23094946802229005,
-       "message": "Optimization terminated successfully."
-      },
-      {
-       "start": [
-        0.11270858590688196,
-        0.85,
-        0.16906287886032292
-       ],
-       "success": true,
-       "iterations": 152,
-       "evaluations": 272,
-       "objective": 0.23094946802090566,
-       "message": "Optimization terminated successfully."
-      },
-      {
-       "start": [
-        0.02254171718137641,
-        0.97,
-        0.03381257577206461
-       ],
-       "success": true,
-       "iterations": 139,
-       "evaluations": 247,
-       "objective": 0.2309494680267563,
-       "message": "Optimization terminated successfully."
-      }
-     ],
-     "params": {
-      "intercept_bp": 0.5056463519970361,
-      "persistence": 0.9486038021782619,
-      "absolute": 0.08833663728716185
-     },
-     "init_bp": 236.732370582693,
-     "pinball_train_bp": 22.30513014430891,
-     "scale_bp": 96.58013216246006
-    },
-    "threshold_probability": 0.925,
-    "kappa": 0.07499999999999996,
-    "n_train": 14208,
-    "n_post": 552,
-    "excess_train": 1066,
-    "excess_post": 41,
-    "xi": 0.48544891276062097,
-    "xi_post": 0.5065442618813705,
-    "min_support_train": 1.0000000018194486,
-    "min_support_post": 1.0472420621262895,
-    "outside_support_post": 0
-   }
-  },
-  "params": {
-   "omega": 7.524009130825952e-07,
-   "alpha": 1.0000000000000002e-06,
-   "f0": 0.5227484851358546,
-   "sav": {
-    "intercept_bp": 0.43541681805305527,
-    "persistence": 0.9368687213666469,
-    "absolute": 0.09102862161780688
-   }
-  },
-  "converged": true,
-  "attempts": 6,
-  "iterations": 708,
-  "xi_range_by_threshold": [
-   0.48544891276062097,
-   0.5743180085857992
-  ],
-  "wall_s": 1.4017759410000963
- },
- "E12": {
-  "thresholds": {
-   "0.9": {
-    "converged": true,
-    "attempts": 6,
-    "selected_start": 1,
-    "iterations": 712,
-    "objective": 0.8478091327504949,
-    "trials": [
-     {
-      "start": [
-       0.01,
-       -0.010050335853501442
-      ],
-      "success": true,
-      "iterations": 75,
-      "evaluations": 150,
-      "objective": 0.8478091327504951,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       0.2,
-       -0.22314355131420976
-      ],
-      "success": true,
-      "iterations": 47,
-      "evaluations": 94,
-      "objective": 0.8478091327504949,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       0.5,
-       -0.6931471805599453
-      ],
-      "success": true,
-      "iterations": 71,
-      "evaluations": 138,
-      "objective": 0.847809132750495,
-      "message": "Optimization terminated successfully."
-     }
-    ],
-    "params": {
-     "xi": 0.19440048856628603,
-     "beta": 0.7070942208693973,
-     "sav": {
-      "intercept_bp": 0.43541681805305527,
-      "persistence": 0.9368687213666469,
-      "absolute": 0.09102862161780688
+      "intercept_bp": 12.37979684542821,
+      "persistence": 0.7056812694881478,
+      "absolute": 0.1236871509078564
      }
     },
     "boundary": false,
     "threshold_fit": {
      "converged": true,
      "attempts": 3,
-     "selected_start": 1,
-     "iterations": 519,
-     "objective": 0.2727895864958771,
+     "selected_start": 0,
+     "iterations": 585,
+     "objective": 0.3139133983451869,
      "trials": [
       {
        "start": [
-        0.33324408842357534,
+        0.264585684459689,
         0.45,
-        0.49986613263536295
+        0.3968785266895335
        ],
        "success": true,
-       "iterations": 196,
-       "evaluations": 359,
-       "objective": 0.272789588248088,
+       "iterations": 226,
+       "evaluations": 402,
+       "objective": 0.3139133983451869,
        "message": "Optimization terminated successfully."
       },
       {
        "start": [
-        0.09088475138824782,
+        0.07215973212536973,
         0.85,
-        0.1363271270823717
+        0.10823959818805458
        ],
        "success": true,
-       "iterations": 182,
-       "evaluations": 323,
-       "objective": 0.2727895864958771,
+       "iterations": 219,
+       "evaluations": 389,
+       "objective": 0.31391339834525117,
        "message": "Optimization terminated successfully."
       },
       {
        "start": [
-        0.018176950277649578,
+        0.014431946425073956,
         0.97,
-        0.02726542541647436
+        0.02164791963761093
        ],
        "success": true,
-       "iterations": 141,
-       "evaluations": 243,
-       "objective": 0.2727895864983473,
+       "iterations": 140,
+       "evaluations": 245,
+       "objective": 0.3141317119158853,
        "message": "Optimization terminated successfully."
       }
      ],
      "params": {
-      "intercept_bp": 0.43541681805305527,
-      "persistence": 0.9368687213666469,
-      "absolute": 0.09102862161780688
+      "intercept_bp": 12.37979684542821,
+      "persistence": 0.7056812694881478,
+      "absolute": 0.1236871509078564
      },
-     "init_bp": 192.15063685791617,
-     "pinball_train_bp": 26.34605431631464,
-     "scale_bp": 96.58013216246006
-    },
-    "threshold_probability": 0.9,
-    "kappa": 0.09999999999999998,
-    "n_train": 14208,
-    "n_post": 552,
-    "excess_train": 1421,
-    "excess_post": 54,
-    "xi": 0.19440048856628603,
-    "xi_post": 0.19440048856628603,
-    "min_support_train": 1.0000000011862924,
-    "min_support_post": 1.0044734408528528,
-    "outside_support_post": 0
-   },
-   "0.875": {
-    "converged": true,
-    "attempts": 6,
-    "selected_start": 0,
-    "iterations": 779,
-    "objective": 0.9657271626744098,
-    "trials": [
-     {
-      "start": [
-       0.01,
-       -0.010050335853501442
-      ],
-      "success": true,
-      "iterations": 75,
-      "evaluations": 149,
-      "objective": 0.9657271626744098,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       0.2,
-       -0.22314355131420976
-      ],
-      "success": true,
-      "iterations": 45,
-      "evaluations": 91,
-      "objective": 0.9657271626744101,
-      "message": "Optimization terminated successfully."
-     },
-     {
-      "start": [
-       0.5,
-       -0.6931471805599453
-      ],
-      "success": true,
-      "iterations": 65,
-      "evaluations": 128,
-      "objective": 0.9657271626744098,
-      "message": "Optimization terminated successfully."
-     }
-    ],
-    "params": {
-     "xi": 0.20794452673396213,
-     "beta": 0.7848855488793423,
-     "sav": {
-      "intercept_bp": 0.15083222271237026,
-      "persistence": 0.9332712391298592,
-      "absolute": 0.0852632958705461
-     }
-    },
-    "boundary": false,
-    "threshold_fit": {
-     "converged": true,
-     "attempts": 3,
-     "selected_start": 1,
-     "iterations": 594,
-     "objective": 0.30828709593347564,
-     "trials": [
-      {
-       "start": [
-        0.2684956213411827,
-        0.45,
-        0.40274343201177404
-       ],
-       "success": true,
-       "iterations": 200,
-       "evaluations": 362,
-       "objective": 0.30828709597059845,
-       "message": "Optimization terminated successfully."
-      },
-      {
-       "start": [
-        0.07322607854759529,
-        0.85,
-        0.10983911782139293
-       ],
-       "success": true,
-       "iterations": 146,
-       "evaluations": 258,
-       "objective": 0.30828709593347564,
-       "message": "Optimization terminated successfully."
-      },
-      {
-       "start": [
-        0.01464521570951907,
-        0.97,
-        0.021967823564278604
-       ],
-       "success": true,
-       "iterations": 248,
-       "evaluations": 444,
-       "objective": 0.3082902778245186,
-       "message": "Optimization terminated successfully."
-      }
-     ],
-     "params": {
-      "intercept_bp": 0.15083222271237026,
-      "persistence": 0.9332712391298592,
-      "absolute": 0.0852632958705461
-     },
-     "init_bp": 189.88453967949982,
-     "pinball_train_bp": 29.774408469236082,
-     "scale_bp": 96.58013216246006
+     "init_bp": 48.37135973924678,
+     "pinball_train_bp": 17.206646761969676,
+     "scale_bp": 54.8133556983408
     },
     "threshold_probability": 0.875,
     "kappa": 0.125,
-    "n_train": 14208,
-    "n_post": 552,
-    "excess_train": 1776,
-    "excess_post": 67,
-    "xi": 0.20794452673396213,
-    "xi_post": 0.20794452673396213,
-    "min_support_train": 1.000000000089368,
-    "min_support_post": 1.0037138370034475,
+    "n_train": 1962,
+    "n_post": 528,
+    "excess_train": 244,
+    "excess_post": 82,
+    "xi": 0.1615127327546539,
+    "xi_post": 0.1615127327546539,
+    "min_support_train": 1.0000958969383076,
+    "min_support_post": 1.0003176557028428,
     "outside_support_post": 0
    },
    "0.925": {
     "converged": true,
     "attempts": 6,
     "selected_start": 0,
-    "iterations": 632,
-    "objective": 0.6985228027288283,
+    "iterations": 749,
+    "objective": 0.8018372229352623,
     "trials": [
      {
       "start": [
@@ -1616,9 +1617,9 @@
        -0.010050335853501442
       ],
       "success": true,
-      "iterations": 76,
-      "evaluations": 153,
-      "objective": 0.6985228027288283,
+      "iterations": 75,
+      "evaluations": 143,
+      "objective": 0.8018372229352623,
       "message": "Optimization terminated successfully."
      },
      {
@@ -1627,9 +1628,9 @@
        -0.22314355131420976
       ],
       "success": true,
-      "iterations": 47,
-      "evaluations": 94,
-      "objective": 0.6985228027288285,
+      "iterations": 57,
+      "evaluations": 111,
+      "objective": 0.8018372229352625,
       "message": "Optimization terminated successfully."
      },
      {
@@ -1639,141 +1640,141 @@
       ],
       "success": true,
       "iterations": 67,
-      "evaluations": 132,
-      "objective": 0.6985228027288285,
+      "evaluations": 127,
+      "objective": 0.8018372229352623,
       "message": "Optimization terminated successfully."
      }
     ],
     "params": {
-     "xi": 0.2046425111602319,
-     "beta": 0.6028301966237218,
+     "xi": 0.1435970849858237,
+     "beta": 0.7105188051574108,
      "sav": {
-      "intercept_bp": 0.5056463519970361,
-      "persistence": 0.9486038021782619,
-      "absolute": 0.08833663728716185
+      "intercept_bp": 0.00846239993370967,
+      "persistence": 0.9949647718839614,
+      "absolute": 0.008433023942803744
      }
     },
     "boundary": false,
     "threshold_fit": {
      "converged": true,
      "attempts": 3,
-     "selected_start": 1,
-     "iterations": 442,
-     "objective": 0.23094946802090566,
+     "selected_start": 2,
+     "iterations": 550,
+     "objective": 0.2391599424578269,
      "trials": [
       {
        "start": [
-        0.4132648149919005,
+        0.38542491319172933,
         0.45,
-        0.6198972224878507
+        0.578137369787594
        ],
        "success": true,
-       "iterations": 151,
-       "evaluations": 277,
-       "objective": 0.23094946802229005,
+       "iterations": 177,
+       "evaluations": 323,
+       "objective": 0.23985996767798384,
        "message": "Optimization terminated successfully."
       },
       {
        "start": [
-        0.11270858590688196,
+        0.10511588541592619,
         0.85,
-        0.16906287886032292
+        0.15767382812388928
        ],
        "success": true,
-       "iterations": 152,
-       "evaluations": 272,
-       "objective": 0.23094946802090566,
+       "iterations": 143,
+       "evaluations": 261,
+       "objective": 0.2398599677097548,
        "message": "Optimization terminated successfully."
       },
       {
        "start": [
-        0.02254171718137641,
+        0.021023177083185254,
         0.97,
-        0.03381257577206461
+        0.031534765624777875
        ],
        "success": true,
-       "iterations": 139,
-       "evaluations": 247,
-       "objective": 0.2309494680267563,
+       "iterations": 230,
+       "evaluations": 423,
+       "objective": 0.2391599424578269,
        "message": "Optimization terminated successfully."
       }
      ],
      "params": {
-      "intercept_bp": 0.5056463519970361,
-      "persistence": 0.9486038021782619,
-      "absolute": 0.08833663728716185
+      "intercept_bp": 0.00846239993370967,
+      "persistence": 0.9949647718839614,
+      "absolute": 0.008433023942803744
      },
-     "init_bp": 236.732370582693,
-     "pinball_train_bp": 22.30513014430891,
-     "scale_bp": 96.58013216246006
+     "init_bp": 121.38126262526515,
+     "pinball_train_bp": 13.109158994735584,
+     "scale_bp": 54.8133556983408
     },
     "threshold_probability": 0.925,
     "kappa": 0.07499999999999996,
-    "n_train": 14208,
-    "n_post": 552,
-    "excess_train": 1066,
-    "excess_post": 41,
-    "xi": 0.2046425111602319,
-    "xi_post": 0.2046425111602319,
-    "min_support_train": 1.0000000006176475,
-    "min_support_post": 1.0160372427925106,
+    "n_train": 1962,
+    "n_post": 528,
+    "excess_train": 148,
+    "excess_post": 42,
+    "xi": 0.1435970849858237,
+    "xi_post": 0.1435970849858237,
+    "min_support_train": 1.0000000089111232,
+    "min_support_post": 1.0000787228188812,
     "outside_support_post": 0
    }
   },
   "params": {
-   "xi": 0.19440048856628603,
-   "beta": 0.7070942208693973,
+   "xi": 0.20283455003491785,
+   "beta": 0.780441380996195,
    "sav": {
-    "intercept_bp": 0.43541681805305527,
-    "persistence": 0.9368687213666469,
-    "absolute": 0.09102862161780688
+    "intercept_bp": 0.023070756911681537,
+    "persistence": 0.9908134316183485,
+    "absolute": 0.012654802478885112
    }
   },
   "converged": true,
   "attempts": 6,
-  "iterations": 712,
+  "iterations": 729,
   "xi_range_by_threshold": [
-   0.19440048856628603,
-   0.20794452673396213
+   0.1435970849858237,
+   0.20283455003491785
   ],
-  "wall_s": 0.09168361299998651
+  "wall_s": 0.040408580000075744
  },
  "E13": {
   "model": "E13",
-  "n_train": 14250,
+  "n_train": 2004,
   "converged": true,
   "params": {
-   "nu": 2.5662496396743233,
-   "omega": 0.19825890106771543,
-   "beta": 0.6099871960924453,
-   "gamma": 0.2791501648127838,
-   "xi": -0.6750685738464843,
-   "phi": 1.2770428689338371,
-   "tau1": -0.06189581746950081,
-   "tau2": 0.1362407146073754,
-   "measurement_sd": 0.7142663697543451
+   "nu": 2.4453916046316455,
+   "omega": 0.5957672765106286,
+   "beta": 0.009285510420877954,
+   "gamma": 0.5399224722163345,
+   "xi": -0.8583668301141286,
+   "phi": 1.159276909494976,
+   "tau1": -0.055825413401486744,
+   "tau2": 0.20945216500954103,
+   "measurement_sd": 0.8259091426325729
   },
-  "train_rms_bp": 159.73237534563717,
-  "mean_nll": 2.138349390394697,
+  "train_rms_bp": 88.23847617893746,
+  "mean_nll": 2.3692372169515408,
   "diagnostics": {
    "bounded_coordinates": [],
-   "persistence": 0.9664739234283162
+   "persistence": 0.6352051653787173
   },
-  "iterations": 50,
+  "iterations": 43,
   "attempts": [
    {
     "start": 1,
     "converged": true,
-    "iterations": 54,
-    "evaluations": 657,
+    "iterations": 38,
+    "evaluations": 414,
     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 2.138349390419091,
+    "mean_nll": 2.3692372169624623,
     "initial": {
      "nu": 5.0,
-     "omega": 0.029927128355483973,
+     "omega": 0.0043908884656030656,
      "beta": 0.76,
      "gamma": 0.19,
-     "xi": -0.28909014923938936,
+     "xi": -0.15468888666106873,
      "phi": 1.0,
      "tau1": -0.03,
      "tau2": 0.12
@@ -1782,16 +1783,16 @@
    {
     "start": 2,
     "converged": true,
-    "iterations": 50,
-    "evaluations": 522,
-    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 2.1383493904365434,
+    "iterations": 40,
+    "evaluations": 396,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "mean_nll": 2.3692372169644837,
     "initial": {
      "nu": 9.0,
-     "omega": 0.2745450746196947,
+     "omega": 0.20734444333053437,
      "beta": 0.4,
      "gamma": 0.5,
-     "xi": -0.6290901492393893,
+     "xi": -0.4946888866610687,
      "phi": 0.8,
      "tau1": 0.03,
      "tau2": 0.05
@@ -1800,16 +1801,16 @@
    {
     "start": 3,
     "converged": true,
-    "iterations": 50,
-    "evaluations": 513,
+    "iterations": 43,
+    "evaluations": 468,
     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
-    "mean_nll": 2.138349390394697,
+    "mean_nll": 2.3692372169515408,
     "initial": {
      "nu": 3.5,
-     "omega": -0.024099241249581682,
+     "omega": -0.036073171915650244,
      "beta": 0.882,
      "gamma": 0.08909090909090908,
-     "xi": 0.09090985076061076,
+     "xi": 0.2253111133389314,
      "phi": 1.1,
      "tau1": 0.0,
      "tau2": 0.0
@@ -1817,103 +1818,103 @@
    }
   ],
   "chosen_start": 3,
-  "seconds": 1.9571566289998827,
-  "wall_s": 1.957244755999909
+  "seconds": 0.18486685900006705,
+  "wall_s": 0.1849175830002423
  },
  "E14": {
   "converged": true,
   "params": {
    "0.95": {
-    "intercept_bp": 19.403436480515538,
-    "vol1": 0.4610271333876852,
-    "vol6": 0.27071828499317724,
-    "vol42": 0.6114826457016875
+    "intercept_bp": 52.84937253449907,
+    "vol1": 0.5044259135413878,
+    "vol6": 0.49605934473504476,
+    "vol42": -0.18466921216646995
    },
    "0.99": {
-    "intercept_bp": 118.52037526381463,
-    "vol1": 0.4008550529329019,
-    "vol6": 1.0289600937144572,
-    "vol42": 0.4872836020276958
+    "intercept_bp": 101.08278095672347,
+    "vol1": 1.9585055855790239,
+    "vol6": -0.029711910686172918,
+    "vol42": -0.1587524211362258
    }
   },
-  "iterations": 30,
+  "iterations": 27,
   "attempts": 2,
   "by_level": {
    "0.95": {
     "converged": true,
     "attempts": 1,
-    "iterations": 18,
+    "iterations": 16,
     "params": {
-     "intercept_bp": 19.403436480515538,
-     "vol1": 0.4610271333876852,
-     "vol6": 0.27071828499317724,
-     "vol42": 0.6114826457016875
+     "intercept_bp": 52.84937253449907,
+     "vol1": 0.5044259135413878,
+     "vol6": 0.49605934473504476,
+     "vol42": -0.18466921216646995
     },
-    "pinball_train_bp": 17.11263004224784,
-    "duality_gap_bp": 1.7763568394002505e-14
+    "pinball_train_bp": 10.104024931299858,
+    "duality_gap_bp": 1.7763568394002505e-15
    },
    "0.99": {
     "converged": true,
     "attempts": 1,
-    "iterations": 12,
+    "iterations": 11,
     "params": {
-     "intercept_bp": 118.52037526381463,
-     "vol1": 0.4008550529329019,
-     "vol6": 1.0289600937144572,
-     "vol42": 0.4872836020276958
+     "intercept_bp": 101.08278095672347,
+     "vol1": 1.9585055855790239,
+     "vol6": -0.029711910686172918,
+     "vol42": -0.1587524211362258
     },
-    "pinball_train_bp": 5.738781744449631,
-    "duality_gap_bp": 1.7763568394002505e-15
+    "pinball_train_bp": 3.2752473745505055,
+    "duality_gap_bp": 8.881784197001252e-16
    }
   },
-  "wall_s": 0.45556774499982566
+  "wall_s": 0.04596434399991267
  },
  "E14C": {
   "converged": true,
   "params": {
    "0.95": {
-    "intercept_bp": 26.664651950255827,
-    "vol1": 0.0760615941656109,
-    "vol6": 0.5304038220823074,
-    "vol42": 0.8713918523256218
+    "intercept_bp": 71.09885026766341,
+    "vol1": 0.15445255066017055,
+    "vol6": 0.49665866595423275,
+    "vol42": 0.0789984218067452
    },
    "0.99": {
-    "intercept_bp": 127.07401900661242,
-    "vol1": 0.12850758240036936,
-    "vol6": 0.883534858311659,
-    "vol42": 1.1694018924065783
+    "intercept_bp": 157.06803904571788,
+    "vol1": -0.2638788783651366,
+    "vol6": 0.9350272113957516,
+    "vol42": 0.43823504376928324
    }
   },
-  "iterations": 40,
+  "iterations": 19,
   "attempts": 2,
   "by_level": {
    "0.95": {
     "converged": true,
     "attempts": 1,
-    "iterations": 14,
+    "iterations": 8,
     "params": {
-     "intercept_bp": 26.664651950255827,
-     "vol1": 0.0760615941656109,
-     "vol6": 0.5304038220823074,
-     "vol42": 0.8713918523256218
+     "intercept_bp": 71.09885026766341,
+     "vol1": 0.15445255066017055,
+     "vol6": 0.49665866595423275,
+     "vol42": 0.0789984218067452
     },
-    "pinball_train_bp": 17.43276310025192,
-    "duality_gap_bp": 3.552713678800501e-15
+    "pinball_train_bp": 10.366053512046243,
+    "duality_gap_bp": 0.0
    },
    "0.99": {
     "converged": true,
     "attempts": 1,
-    "iterations": 26,
+    "iterations": 11,
     "params": {
-     "intercept_bp": 127.07401900661242,
-     "vol1": 0.12850758240036936,
-     "vol6": 0.883534858311659,
-     "vol42": 1.1694018924065783
+     "intercept_bp": 157.06803904571788,
+     "vol1": -0.2638788783651366,
+     "vol6": 0.9350272113957516,
+     "vol42": 0.43823504376928324
     },
-    "pinball_train_bp": 5.834465650982988,
-    "duality_gap_bp": 4.440892098500626e-15
+    "pinball_train_bp": 3.5690099406920135,
+    "duality_gap_bp": 0.0
    }
   },
-  "wall_s": 0.3961677360000522
+  "wall_s": 0.02848979500004134
  }
 }
