@@ -1,0 +1,15 @@
+period,role,first_day,last_day,reference_days,study_days,missing,unexpected,reference_type
+V1,train,2023-01-29,2023-12-04,274,274,0,0,reference_fold_origins
+V1,validation,2024-01-01,2024-02-29,60,60,0,0,reference_fold_origins
+V2,train,2023-01-29,2024-02-02,334,334,0,0,reference_fold_origins
+V2,validation,2024-03-01,2024-04-30,61,61,0,0,reference_fold_origins
+V3,train,2023-01-29,2024-04-03,395,395,0,0,reference_fold_origins
+V3,validation,2024-05-01,2024-06-30,61,61,0,0,reference_fold_origins
+V4,train,2023-01-29,2024-06-03,456,456,0,0,reference_fold_origins
+V4,validation,2024-07-01,2024-08-31,62,62,0,0,reference_fold_origins
+V5,train,2023-01-29,2024-08-04,518,518,0,0,reference_fold_origins
+V5,validation,2024-09-01,2024-10-31,61,61,0,0,reference_fold_origins
+V6,train,2023-01-29,2024-10-04,579,579,0,0,reference_fold_origins
+V6,validation,2024-11-01,2024-12-24,54,54,0,0,reference_fold_origins
+test2025,test,2025-01-01,2025-12-24,358,358,0,0,reference_evaluation_dates
+test2026,test,2026-01-01,2026-08-24,236,236,0,0,reference_evaluation_dates
