@@ -1,0 +1,242 @@
+Directorio de la réplica: <replica>
+{'python': '3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]', 'platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'packages': {'contourpy': '1.3.3', 'cycler': '0.12.1', 'fonttools': '4.61.1', 'kiwisolver': '1.4.9', 'matplotlib': '3.10.8', 'numpy': '2.3.5', 'packaging': '26.4', 'pandas': '2.2.3', 'Pillow': '13.0.0', 'pyarrow': '25.0.1', 'pyparsing': '3.3.2', 'python-dateutil': '4.0.0', 'pytz': '2026.6', 'scipy': '1.17.0', 'tzdata': '2026.6'}}
+
+>>> download.py
+5m 44 of 44
+4h 44 of 44
+
+>>> prepare.py
+{'first_open': '2023-01-01 00:00:00+00:00', 'last_open': '2026-08-31 23:55:00+00:00', 'source_months': 44, 'rows_5m': 385616, 'duplicates': 0, 'invalid': 1, 'gaps_5m': 16, 'n_4h_calendar': 8034, 'rows_4h_official': 8034, 'complete_4h': 8033, 'positive_rv': 8032, 'valid_4h': 8032, 'retained_including_state': 7608, 'mismatch_4h_close': 0, 'mismatch_open': 0, 'mismatch_high': 0, 'mismatch_low': 0, 'volume_difference_above_1e_5': 0, 'off_grid_5m': 0}
+  period                 fit_first                  fit_last  fit_bars              first_origin               last_origin               last_target  days  eligible  expected_95  expected_99
+      V1 2023-01-29 00:00:00+00:00 2023-12-04 20:00:00+00:00      1644 2024-01-01 00:00:00+00:00 2024-02-29 20:00:00+00:00 2024-03-01 00:00:00+00:00    60       360         18.0         3.60
+      V2 2023-01-29 00:00:00+00:00 2024-02-02 20:00:00+00:00      2004 2024-03-01 00:00:00+00:00 2024-04-30 20:00:00+00:00 2024-05-01 00:00:00+00:00    61       366         18.3         3.66
+      V3 2023-01-29 00:00:00+00:00 2024-04-03 20:00:00+00:00      2370 2024-05-01 00:00:00+00:00 2024-06-30 20:00:00+00:00 2024-07-01 00:00:00+00:00    61       366         18.3         3.66
+      V4 2023-01-29 00:00:00+00:00 2024-06-03 20:00:00+00:00      2736 2024-07-01 00:00:00+00:00 2024-08-31 20:00:00+00:00 2024-09-01 00:00:00+00:00    62       372         18.6         3.72
+      V5 2023-01-29 00:00:00+00:00 2024-08-04 20:00:00+00:00      3108 2024-09-01 00:00:00+00:00 2024-10-31 20:00:00+00:00 2024-11-01 00:00:00+00:00    61       366         18.3         3.66
+      V6 2023-01-29 00:00:00+00:00 2024-10-04 20:00:00+00:00      3474 2024-11-01 00:00:00+00:00 2024-12-24 20:00:00+00:00 2024-12-25 00:00:00+00:00    54       324         16.2         3.24
+test2025 2023-01-29 00:00:00+00:00 2024-12-24 20:00:00+00:00      3960 2025-01-01 00:00:00+00:00 2025-12-24 20:00:00+00:00 2025-12-25 00:00:00+00:00   358      2148        107.4        21.48
+test2026 2023-01-29 00:00:00+00:00 2024-12-24 20:00:00+00:00      3960 2026-01-01 00:00:00+00:00 2026-08-24 20:00:00+00:00 2026-08-25 00:00:00+00:00   236      1416         70.8        14.16
+
+>>> vol.py
+E0 OK
+E2 OK
+E3 OK
+E4 OK
+E5 OK
+E6 OK
+E7 OK
+E13 OK
+
+>>> tails.py
+{"models": ["E1", "E8", "E9", "E10", "E11", "E12", "E14", "E14C"], "synthetic_seed": 42, "train": 2600, "evaluation": 240, "truncations_per_model": 3, "status": "ok"}
+
+>>> infer.py
+{'n': 4380, 'hac_max_abs_error': 6.661338147750939e-16, 'gk_status': {'exploratory': 24, 'collinear_instruments': 2, 'missing': 2}}
+
+>>> engine.py
+V2 E0 2004 1.18
+V2 E1 2004 0.0
+V2 E2 2004 0.03
+V1 E0 1644 1.48
+V3 E0 2370 0.71
+V1 E1 1644 0.01
+V3 E1 2370 0.01
+V1 E2 1644 0.04
+V3 E2 2370 0.08
+V2 E3 2004 0.36
+V2 E4 2004 0.1
+V1 E3 1644 0.4
+V1 E4 1644 0.09
+V3 E3 2370 0.46
+V3 E4 2370 0.12
+V4 E0 2736 1.28
+V4 E1 2736 0.01
+V4 E2 2736 0.05
+V2 E5 2004 0.91
+V4 E3 2736 0.55
+V1 E5 1644 0.89
+V4 E4 2736 0.16
+V3 E5 2370 0.91
+V4 E5 2736 1.27
+V1 E6 1644 1.68
+V2 E6 2004 2.01
+V1 E7 1644 0.07
+V2 E7 2004 0.08
+V2 E8 2004 0.31
+V1 E8 1644 0.39
+V2 E9 2004 0.63
+V1 E9 1644 0.65
+V2 E10 2004 0.08
+V1 E10 1644 0.08
+V2 E11 2004 0.45
+V2 E12 2004 0.07
+V3 E6 2370 3.16
+V1 E11 1644 0.54
+V3 E7 2370 0.1
+V1 E12 1644 0.06
+V2 E13 2004 0.24
+V2 E14 2004 0.05
+V2 E14C 2004 0.03
+V1 E13 1644 0.18
+V1 E14 1644 0.04
+V3 E8 2370 0.28
+V1 E14C 1644 0.03
+prefix E0 1644 0.17
+prefix E1 1644 0.01
+prefix E2 1644 0.04
+V4 E6 2736 2.63
+V5 E0 3108 0.28
+V5 E1 3108 0.01
+V5 E2 3108 0.08
+V4 E7 2736 0.13
+prefix E3 1644 0.29
+prefix E4 1644 0.08
+V4 E8 2736 0.37
+V5 E3 3108 0.39
+V3 E9 2370 0.84
+V5 E4 3108 0.14
+V3 E10 2370 0.07
+V3 E11 2370 0.45
+V3 E12 2370 0.06
+V4 E9 2736 0.75
+prefix E5 1644 0.93
+V4 E10 2736 0.07
+V3 E13 2370 0.32
+V3 E14 2370 0.07
+V5 E5 3108 0.96
+V3 E14C 2370 0.05
+V4 E11 2736 0.45
+V4 E12 2736 0.07
+V6 E0 3474 0.36
+V6 E1 3474 0.01
+V6 E2 3474 0.07
+V4 E13 2736 0.34
+V4 E14 2736 0.07
+V4 E14C 2736 0.07
+V6 E3 3474 0.48
+V6 E4 3474 0.15
+prefix E6 1644 1.73
+prefix E7 1644 0.07
+prefix E8 1644 0.0
+prefix E9 1644 0.0
+prefix E10 1644 0.06
+prefix E11 1644 0.02
+prefix E12 1644 0.06
+prefix E13 1644 0.17
+prefix E14 1644 0.04
+prefix E14C 1644 0.03
+V6 E5 3474 1.23
+V5 E6 3108 2.6
+V5 E7 3108 0.08
+V5 E8 3108 0.27
+V5 E9 3108 0.36
+V5 E10 3108 0.04
+V5 E11 3108 0.3
+V5 E12 3108 0.04
+V5 E13 3108 0.19
+V5 E14 3108 0.1
+V5 E14C 3108 0.03
+V6 E6 3474 2.86
+V6 E7 3474 0.07
+V6 E8 3474 0.25
+V6 E9 3474 0.43
+V6 E10 3474 0.04
+V6 E11 3474 0.27
+V6 E12 3474 0.04
+V6 E13 3474 0.28
+V6 E14 3474 0.05
+V6 E14C 3474 0.04
+freeze E0 3960 0.64
+freeze E1 3960 0.01
+freeze E2 3960 0.1
+freeze E3 3960 0.42
+freeze E4 3960 0.1
+freeze E5 3960 0.91
+freeze E6 3960 2.28
+freeze E7 3960 0.1
+freeze E8 3960 0.23
+freeze E9 3960 0.97
+freeze E10 3960 0.07
+freeze E11 3960 0.35
+freeze E12 3960 0.06
+freeze E13 3960 0.38
+freeze E14 3960 0.07
+freeze E14C 3960 0.05
+
+>>> freeze.py
+E15 [[0.0, 0.0, 0.0, 0.9684878952923242, 0.03151210470767584], [0.0, 0.0, 0.055759435630200416, 0.6814172540105572, 0.2628233103592424]] Best individual (validation) [13, 9]
+
+>>> forecast.py
+validation observations 2154 rows 64620
+replay E0 3960 0.82
+replay E1 3960 0.01
+replay E2 3960 0.05
+replay E3 3960 0.38
+replay E4 3960 0.11
+replay E5 3960 1.01
+replay E6 3960 2.4
+replay E7 3960 0.09
+replay E8 3960 0.27
+replay E9 3960 0.69
+replay E10 3960 0.04
+replay E11 3960 0.36
+replay E12 3960 0.04
+replay E13 3960 0.25
+replay E14 3960 0.07
+replay E14C 3960 0.04
+test observations 3564 rows 114048
+
+>>> evaluate.py
+
+>>> verify.py
+prefix_check E0 3960 0.85
+prefix_check E1 3960 0.01
+prefix_check E2 3960 0.05
+prefix_check E3 3960 0.32
+prefix_check E4 3960 0.11
+prefix_check E5 3960 0.87
+prefix_check E6 3960 2.06
+prefix_check E7 3960 0.08
+prefix_check E8 3960 0.18
+prefix_check E9 3960 0.56
+prefix_check E10 3960 0.03
+prefix_check E11 3960 0.24
+prefix_check E12 3960 0.03
+prefix_check E13 3960 0.2
+prefix_check E14 3960 0.04
+prefix_check E14C 3960 0.04
+prefix_check E0 3960 0.18
+prefix_check E1 3960 0.01
+prefix_check E2 3960 0.03
+prefix_check E3 3960 0.25
+prefix_check E4 3960 0.1
+prefix_check E5 3960 0.76
+prefix_check E6 3960 2.01
+prefix_check E7 3960 0.08
+prefix_check E8 3960 0.0
+prefix_check E9 3960 0.0
+prefix_check E10 3960 0.03
+prefix_check E11 3960 0.02
+prefix_check E12 3960 0.03
+prefix_check E13 3960 0.24
+prefix_check E14 3960 0.05
+prefix_check E14C 3960 0.04
+prefix_check E0 3960 0.17
+prefix_check E1 3960 0.01
+prefix_check E2 3960 0.04
+prefix_check E3 3960 0.26
+prefix_check E4 3960 0.09
+prefix_check E5 3960 0.77
+prefix_check E6 3960 2.02
+prefix_check E7 3960 0.07
+prefix_check E8 3960 0.0
+prefix_check E9 3960 0.0
+prefix_check E10 3960 0.04
+prefix_check E11 3960 0.01
+prefix_check E12 3960 0.03
+prefix_check E13 3960 0.22
+prefix_check E14 3960 0.05
+prefix_check E14C 3960 0.04
+Archive, calendar, causality, estimates and tables verified {'records': 114048, 'origins': 3564, 'days': 594, 'max_pinball_error_bp': np.float64(0.0), 'crossings': 0}
+
+Réplica concluida y verificada en <replica>

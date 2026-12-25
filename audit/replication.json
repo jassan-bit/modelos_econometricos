@@ -1,0 +1,22 @@
+{
+  "forecasts": {
+    "files": 18,
+    "byte_identical": 18
+  },
+  "tables": {
+    "files": 21,
+    "byte_identical": 20
+  },
+  "frozen": {
+    "files": 2,
+    "byte_identical": 2
+  },
+  "audit/verification.json": "18fcdf936508a26dad0a70adedc4c5a7dff4bd44ed6b6600f5483c760ec42550",
+  "audit/quality.json": "f521dc173a88e86e1bd54fb1db6538985042527f4dfa71e8a16cbf6c351e4360",
+  "audit/T02_partitions.csv": "3def1a83887bcb0423050c610db44c901061d258dd21a53745d8238168c5f8bf",
+  "audit/eligibility.csv.gz": "6f6ae34732998fa08b7dbbd7d4b598ec7c9bf55d4a9d4b2ec1ee8fe16e196e2e",
+  "audit/replay.json": "d8b215b5fa1eb980e807a4899ab3eea5547e23c306697ad154c482d8a0975183",
+  "audit/prefix.json": "5099d0fe97b67d671b3decb75f71706f345b1faf2aedd6919958cbb89870a5ee",
+  "equal_excluding_wall_s": true,
+  "verification": "pass"
+}

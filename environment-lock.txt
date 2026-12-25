@@ -1,0 +1,19 @@
+# Entorno de referencia local, CPython 3.12.16, Linux x86_64, glibc 2.41.
+# El filtro se compiló con g++ 14.2.0 y -std=c++17 -O3 -shared -fPIC.
+# Versiones de Python directamente empleadas y sus dependencias de ejecución.
+# python -m pip install -r requirements.txt -c environment-lock.txt
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.61.1
+kiwisolver==1.4.9
+matplotlib==3.10.8
+numpy==2.3.5
+packaging==26.4
+pandas==2.2.3
+Pillow==13.0.0
+pyarrow==25.0.1
+pyparsing==3.3.2
+python-dateutil==4.0.0
+pytz==2026.6
+scipy==1.17.0
+tzdata==2026.6

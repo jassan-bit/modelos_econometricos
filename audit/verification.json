@@ -1,0 +1,104 @@
+{
+ "raw": {
+  "verified_bars": 7608,
+  "r_max_abs_bp": 1.8189894035458565e-11,
+  "rv_max_abs_bp2": 2.7241185307502747e-08
+ },
+ "validation": {
+  "records": 64620,
+  "origins": 2154,
+  "days": 359,
+  "max_pinball_error_bp": 0.0,
+  "crossings": 18
+ },
+ "refit_validation": {
+  "simplex_solutions": 22,
+  "max_duality_gap_bp": 2.3092638912203256e-14,
+  "qr_solutions": 30
+ },
+ "test": {
+  "records": 114048,
+  "origins": 3564,
+  "days": 594,
+  "max_pinball_error_bp": 0.0,
+  "crossings": 0
+ },
+ "prefix_test": {
+  "2025-01-01 00:00:00+00:00": {
+   "n_compared": 1,
+   "max_abs_bp": 0.0,
+   "series": 22
+  },
+  "2026-01-01 00:00:00+00:00": {
+   "n_compared": 2149,
+   "max_abs_bp": 0.0,
+   "series": 22
+  },
+  "2026-06-27 00:00:00+00:00": {
+   "n_compared": 3211,
+   "max_abs_bp": 0.0,
+   "series": 22
+  }
+ },
+ "independent": {
+  "max_abs_error": {
+   "coverage": 5.899392085950694e-12,
+   "pair_dm": 1.7763568394002505e-15,
+   "challenge": 3.241504287210262e-14,
+   "pair_holm": 3.219646771412954e-15,
+   "primary_holm": 6.245004513516506e-16,
+   "primary_reverse_holm": 0.0,
+   "secondary_holm": 8.326672684688674e-16,
+   "secondary_reverse_holm": 6.661338147750939e-16
+  },
+  "origins": 3564,
+  "records": 114048,
+  "calendar_gap_bars": 42,
+  "coverage_rows": 32,
+  "pairwise_tests": 240,
+  "primary_tests": 20,
+  "secondary_tests": 10,
+  "primary_decisions": {
+   "favorable": 2,
+   "adverse": 0,
+   "inconclusive": 18
+  },
+  "secondary_decisions": {
+   "favorable": 0,
+   "adverse": 0,
+   "inconclusive": 10
+  },
+  "all_primary_wins": false
+ },
+ "recomputed_tables": [
+  "GK.csv",
+  "HAR_control.csv",
+  "MCS.csv",
+  "POT_diagnostics.csv",
+  "POT_sensitivity.csv",
+  "T01_descriptive.csv",
+  "T04_parameters.csv",
+  "T05_rank95.csv",
+  "T06_rank99.csv",
+  "T07_coverage.csv",
+  "T08_pairs.csv",
+  "T09_incremental.csv",
+  "T11_ablation.csv",
+  "T12_challenge.csv",
+  "T12_primary20.csv",
+  "T13_regimes.csv",
+  "T14_convergence.csv",
+  "ordering.csv",
+  "validation_acf.csv",
+  "T10_weights.csv",
+  "validation.csv"
+ ],
+ "positive_primary": 18,
+ "favorable_primary": 2,
+ "joint_superiority": false,
+ "frozen_sha256": {
+  "blend.json": "db66afad68c5942210d15b7735a9422cd9100e23b22c0f6488aa5fd5b97e55d5",
+  "parameters.json": "cd4940bdc1152b3b2551235576f457bab31173d84b50ca9ccdac749423ae14f2"
+ },
+ "status": "verified"
+}
