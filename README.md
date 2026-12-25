@@ -2,6 +2,12 @@
 
 [**Informe en PDF**](docs/Paper5_VaR_Bitcoin.pdf) · [Informe completo](docs/resultados.md) · [Métodos y ecuaciones](docs/T03_models.md) · [Calendario](audit/T02_partitions.csv) · [Cuaderno](Paper5.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/jassan-bit/modelos_econometricos/blob/main/Paper5.ipynb)
 
+## Extensión E20 · Valores extremos y calibración dinámica de la cola
+
+[Resultados de E20](e20/README.md) · [Suplemento PDF](e20/E20.pdf) · [Ocho contrastes](e20/results/pairs.csv) · [Cuaderno](e20/E20.ipynb)
+
+E20 quedó segundo entre 22 procedimientos en ambos niveles. Superó significativamente a E18, E17 y E16-EQ al 95 %. E19 conservó la menor pérdida en ambos niveles. Al 99 % E20 redujo las excedencias de 49 a 42 frente a E19, con 35,64 esperadas. Ninguna de las cuatro comparaciones de precisión al 99 % resultó significativa tras Holm. La evaluación es retrospectiva.
+
 ## Extensión E19 · Estacionalidad y riesgo intradía
 
 [Resultados de E19](e19/README.md) · [Suplemento PDF](e19/E19.pdf) · [Seis contrastes](e19/results/pairs.csv) · [Cuaderno](e19/E19.ipynb)

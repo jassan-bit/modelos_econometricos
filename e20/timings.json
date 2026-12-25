@@ -1,0 +1,42 @@
+{
+  "python": "3.12.16",
+  "mode": "archived inputs, Linux, one process",
+  "verification_and_cv_seconds": 3.169628392000959,
+  "full_run_including_cv_plot_and_audit_seconds": 7.424537663000592,
+  "identical_files": 12,
+  "formula": {
+    "cv_cells_checked": 108,
+    "cv_max_abs_difference_bp": 3.907985046680551e-14,
+    "selection_replicated": true,
+    "forecasts_reconstructed": 8508,
+    "max_abs_difference_bp": 1.5916157281026244e-12,
+    "state_rows_verified": 8760,
+    "unscored_origins": 126,
+    "crossings": 0,
+    "lags_checked_utc": true,
+    "levels": {
+      "0.95": {
+        "ols_max_abs_error": 1.0547118733938987e-14,
+        "max_scale_error_bp": 3.979039320256561e-13,
+        "max_standardized_error": 6.217248937900877e-15,
+        "max_state_error": 9.992007221626409e-16,
+        "max_tail_scale_error": 8.881784197001252e-16,
+        "threshold": 1.3742048225044425,
+        "delta": 0.2764646455533873,
+        "excesses": 353,
+        "outside_support": 0
+      },
+      "0.99": {
+        "ols_max_abs_error": 9.43689570931383e-15,
+        "max_scale_error_bp": 3.694822225952521e-13,
+        "max_standardized_error": 9.769962616701378e-15,
+        "max_state_error": 6.38378239159465e-16,
+        "max_tail_scale_error": 5.551115123125783e-16,
+        "threshold": 0.9819298538554863,
+        "delta": 2.091892595772424,
+        "excesses": 627,
+        "outside_support": 0
+      }
+    }
+  }
+}
