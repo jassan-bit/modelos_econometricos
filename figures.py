@@ -62,6 +62,12 @@ def _save(fig, out, name):
     fig.clear()
 
 
+def _line(ax,times,values,**kwargs):
+    # Keep the unscored last week of December visibly blank.
+    full=pd.date_range(times[0],times[-1],freq='4h')
+    ax.plot(full,pd.Series(values,index=times).reindex(full).values,**kwargs)
+
+
 def _timeline(times, y, forecast):
     ex = y[:, None] > forecast
     fig = _canvas(10.4,4.7,'Pérdidas de Bitcoin y VaR de E15 a cuatro horas',
@@ -69,9 +75,9 @@ def _timeline(times, y, forecast):
     ax = fig.add_axes([.085,.145,.878,.612])
     ax.grid(axis='y')
     ax.axhline(0, color='#9BAEBF', lw=.7)
-    ax.plot(times, y, color='#ADBDC9', lw=.52, label='Pérdida observada')
+    _line(ax,times, y, color='#ADBDC9', lw=.52, label='Pérdida observada')
     for i, c in enumerate(PALETTE):
-        ax.plot(times, forecast[:,i], color=c, lw=.87, label=f'VaR {95+4*i} %')
+        _line(ax,times, forecast[:,i], color=c, lw=.87, label=f'VaR {95+4*i} %')
     for mask, color, label, symbol in [
         (ex[:,0]&~ex[:,1], '#DC8057', 'Solo 95 %', 'o'),
         (ex[:,1], '#A4314F', 'Ambos niveles', 'D')
@@ -127,7 +133,7 @@ def _gains(times, y, q):
     u = y[:,None,None]-q
     score = u*(LEVELS-(u<0))
     gain = np.cumsum(score[:,RIVALS,:]-score[:,15:16,:], axis=0)
-    fig = _canvas(10.4,9.33, 'Ganancia acumulada de E15 frente a cada rival',
+    fig = _canvas(10.4,9.33, 'Ganancia acumulada de E15 frente a los diez rivales principales',
                   'Suma de la pérdida cuantílica del rival menos la de E15, en pb. Un valor positivo favorece a E15.')
     fig.legend(handles=[Line2D([],[],color=c,lw=2.,label=f'VaR {95+4*i} %')
                         for i,c in enumerate(PALETTE)],
@@ -143,7 +149,7 @@ def _gains(times, y, q):
         ax.axhline(0, color='#8B9CA9',ls=(0,(3,2)),lw=.8)
         for j,c in enumerate(PALETTE):
             vals = gain[:,k,j]
-            ax.plot(times,vals,lw=1.,color=c)
+            _line(ax,times,vals,lw=1.,color=c)
             ax.scatter(times[-1:],vals[-1:],s=11,color=c,zorder=4)
         ax.margins(x=.01,y=.10)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4))

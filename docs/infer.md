@@ -32,7 +32,7 @@ LR_{ind}=2\left[\ell^*(n_{01},n_0)+\ell^*(n_{11},n_1)
  -\ell^*(k',n_0+n_1)\right],\qquad LR_{cc}=LR_{uc}+LR_{ind}.
 $$
 
-Los estadísticos se comparan con distribuciones $\chi^2$ de 1, 1 y 2 grados de libertad, respectivamente. Se omiten independencia y cobertura condicional si faltan estados de origen o destino. La columna `rare_pairs` advierte cuando $(n_0+n_1)p^2<5$. Al 99 %, incluso con 4.380 barras completas se esperan 43,8 excedencias y solo 0,438 pares consecutivos bajo independencia. La aproximación asintótica puede ser deficiente, en particular con celdas en cero.
+Los estadísticos se comparan con distribuciones $\chi^2$ de 1, 1 y 2 grados de libertad, respectivamente. Se omiten independencia y cobertura condicional si faltan estados de origen o destino. La columna `rare_pairs` advierte cuando $(n_0+n_1)p^2<5$. Al 99 %, con las 3.564 barras y 3.562 transiciones admisibles se esperan 35,64 excedencias y solo 0,3562 pares consecutivos bajo independencia. La aproximación asintótica puede ser deficiente, en particular con celdas en cero.
 
 La prueba DQ fuera de muestra de [Engle y Manganelli (2004)](https://doi.org/10.1198/073500104000000370) usa $z_t=H_t-p$ y filas $X_t=(1,z_{t-1},z_{t-2},z_{t-3},z_{t-4},v_t)$ donde los cuatro rezagos deben ser consecutivos. El programa calcula por mínimos cuadrados
 
