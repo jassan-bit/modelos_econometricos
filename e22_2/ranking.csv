@@ -1,0 +1,193 @@
+sample,level,model,n,pinball_bp,rank,source
+historical,0.95,E22-A10,3564,10.063545137618977,1,replayed
+historical,0.95,E21,3564,10.094786777511477,2,replayed
+historical,0.95,E19,3564,10.095305130606842,3,replayed
+historical,0.95,E20,3564,10.11953208135848,4,replayed
+historical,0.95,E17,3564,10.936532858001614,5,archived E21 aggregate
+historical,0.95,E18,3564,10.936532858001614,5,archived E21 aggregate
+historical,0.95,E14,3564,10.938638434831608,7,archived E21 aggregate
+historical,0.95,E16-EQ,3564,10.943300846259746,8,archived E21 aggregate
+historical,0.95,E16,3564,10.962633052131148,9,archived E21 aggregate
+historical,0.95,E13,3564,10.999751503031549,10,archived E21 aggregate
+historical,0.95,E9,3564,11.08483777945418,11,archived E21 aggregate
+historical,0.95,E15,3564,11.08661881889316,12,archived E21 aggregate
+historical,0.95,E6,3564,11.189457017703456,13,archived E21 aggregate
+historical,0.95,E5,3564,11.203755402941136,14,archived E21 aggregate
+historical,0.95,E12,3564,11.209204815155704,15,archived E21 aggregate
+historical,0.95,E8,3564,11.210887764873416,16,archived E21 aggregate
+historical,0.95,E10,3564,11.217847788107358,17,archived E21 aggregate
+historical,0.95,E4,3564,11.234738751859116,18,archived E21 aggregate
+historical,0.95,E7,3564,11.264889003458253,19,archived E21 aggregate
+historical,0.95,E3,3564,11.269547297225843,20,archived E21 aggregate
+historical,0.95,E0,3564,11.27319708837236,21,archived E21 aggregate
+historical,0.95,E11,3564,11.274648352844553,22,archived E21 aggregate
+historical,0.95,E2,3564,11.519457833133565,23,archived E21 aggregate
+historical,0.95,E1,3564,11.657792571445231,24,archived E21 aggregate
+historical,0.99,E21,3564,3.221898345336578,1,replayed
+historical,0.99,E19,3564,3.2408409696298954,2,replayed
+historical,0.99,E20,3564,3.263400001888246,3,replayed
+historical,0.99,E22-A10,3564,3.2875813973976733,4,replayed
+historical,0.99,E16-EQ,3564,3.360173000126469,5,archived E21 aggregate
+historical,0.99,E18,3564,3.360173000126469,5,archived E21 aggregate
+historical,0.99,E13,3564,3.362611228298102,7,archived E21 aggregate
+historical,0.99,E14,3564,3.386306102548676,8,archived E21 aggregate
+historical,0.99,E17,3564,3.397496390483661,9,archived E21 aggregate
+historical,0.99,E16,3564,3.400990981536638,10,archived E21 aggregate
+historical,0.99,E9,3564,3.5065959689038366,11,archived E21 aggregate
+historical,0.99,E15,3564,3.529157213750727,12,archived E21 aggregate
+historical,0.99,E8,3564,3.551335102762041,13,archived E21 aggregate
+historical,0.99,E5,3564,3.5536546397204645,14,archived E21 aggregate
+historical,0.99,E6,3564,3.567636981655194,15,archived E21 aggregate
+historical,0.99,E12,3564,3.5761676727556506,16,archived E21 aggregate
+historical,0.99,E3,3564,3.605101925816476,17,archived E21 aggregate
+historical,0.99,E0,3564,3.606359185437415,18,archived E21 aggregate
+historical,0.99,E10,3564,3.610732877536275,19,archived E21 aggregate
+historical,0.99,E2,3564,3.6143424708981593,20,archived E21 aggregate
+historical,0.99,E11,3564,3.6240319836087513,21,archived E21 aggregate
+historical,0.99,E4,3564,3.640575297423249,22,archived E21 aggregate
+historical,0.99,E7,3564,3.683107226168893,23,archived E21 aggregate
+historical,0.99,E1,3564,3.7167576209564497,24,archived E21 aggregate
+extension,0.95,E21,546,9.936663259558738,1,replayed
+extension,0.95,E19,546,9.941036201577267,2,replayed
+extension,0.95,E20,546,9.964757270791129,3,replayed
+extension,0.95,E22-A10,546,10.059230479222853,4,replayed
+extension,0.95,E16-EQ,546,10.69615736694618,5,archived E21 aggregate
+extension,0.95,E16,546,10.713560075255163,6,archived E21 aggregate
+extension,0.95,E14,546,10.726382963470227,7,archived E21 aggregate
+extension,0.95,E18,546,10.731840814554216,8,archived E21 aggregate
+extension,0.95,E17,546,10.731840814554216,8,archived E21 aggregate
+extension,0.95,E6,546,10.7780431131335,10,archived E21 aggregate
+extension,0.95,E9,546,10.783355341220078,11,archived E21 aggregate
+extension,0.95,E15,546,10.78602040677767,12,archived E21 aggregate
+extension,0.95,E8,546,10.817000296064831,13,archived E21 aggregate
+extension,0.95,E12,546,10.875512505826643,14,archived E21 aggregate
+extension,0.95,E13,546,10.886929655132532,15,archived E21 aggregate
+extension,0.95,E7,546,10.90384974353803,16,archived E21 aggregate
+extension,0.95,E10,546,10.909936484404334,17,archived E21 aggregate
+extension,0.95,E11,546,10.912788302735857,18,archived E21 aggregate
+extension,0.95,E4,546,10.92141173018102,19,archived E21 aggregate
+extension,0.95,E5,546,10.959818147804455,20,archived E21 aggregate
+extension,0.95,E2,546,10.977227978703338,21,archived E21 aggregate
+extension,0.95,E3,546,10.999445290231376,22,archived E21 aggregate
+extension,0.95,E0,546,10.99970436388526,23,archived E21 aggregate
+extension,0.95,E1,546,11.204877648225125,24,archived E21 aggregate
+extension,0.99,E17,546,3.51577289963386,1,archived E21 aggregate
+extension,0.99,E9,546,3.590418346426136,2,archived E21 aggregate
+extension,0.99,E8,546,3.606192753103895,3,archived E21 aggregate
+extension,0.99,E21,546,3.608647338660573,4,replayed
+extension,0.99,E15,546,3.617047057361402,5,archived E21 aggregate
+extension,0.99,E20,546,3.61802908929704,6,replayed
+extension,0.99,E14,546,3.622000027560809,7,archived E21 aggregate
+extension,0.99,E16,546,3.626649956531679,8,archived E21 aggregate
+extension,0.99,E18,546,3.633865959511376,9,archived E21 aggregate
+extension,0.99,E16-EQ,546,3.633865959511376,9,archived E21 aggregate
+extension,0.99,E6,546,3.655399748172143,11,archived E21 aggregate
+extension,0.99,E0,546,3.682117006775383,12,archived E21 aggregate
+extension,0.99,E3,546,3.683551166376287,13,archived E21 aggregate
+extension,0.99,E10,546,3.691428593583424,14,archived E21 aggregate
+extension,0.99,E12,546,3.699081500295439,15,archived E21 aggregate
+extension,0.99,E4,546,3.710770845543739,16,archived E21 aggregate
+extension,0.99,E19,546,3.718423433345269,17,replayed
+extension,0.99,E22-A10,546,3.7268592942716574,18,replayed
+extension,0.99,E5,546,3.758172946574833,19,archived E21 aggregate
+extension,0.99,E13,546,3.762075808641824,20,archived E21 aggregate
+extension,0.99,E7,546,3.804003818147894,21,archived E21 aggregate
+extension,0.99,E11,546,3.824326205633468,22,archived E21 aggregate
+extension,0.99,E2,546,3.871039876223194,23,archived E21 aggregate
+extension,0.99,E1,546,4.001019328242385,24,archived E21 aggregate
+december,0.95,E10,144,23.05923152482852,1,archived E21 aggregate
+december,0.95,E15,144,24.260735909551205,2,archived E21 aggregate
+december,0.95,E9,144,24.30520228180857,3,archived E21 aggregate
+december,0.95,E3,144,24.413162576767945,4,archived E21 aggregate
+december,0.95,E0,144,24.435222276363582,5,archived E21 aggregate
+december,0.95,E17,144,24.486009733164348,6,archived E21 aggregate
+december,0.95,E18,144,24.486009733164348,6,archived E21 aggregate
+december,0.95,E4,144,24.51510111002581,8,archived E21 aggregate
+december,0.95,E14,144,24.60046576469004,9,archived E21 aggregate
+december,0.95,E16-EQ,144,24.65175845165185,10,archived E21 aggregate
+december,0.95,E16,144,24.77514968772343,11,archived E21 aggregate
+december,0.95,E5,144,24.92004867710359,12,archived E21 aggregate
+december,0.95,E6,144,25.10343755485286,13,archived E21 aggregate
+december,0.95,E12,144,25.250904807636328,14,archived E21 aggregate
+december,0.95,E7,144,25.338819618130582,15,archived E21 aggregate
+december,0.95,E13,144,25.367223871492,16,archived E21 aggregate
+december,0.95,E8,144,25.8492244986839,17,archived E21 aggregate
+december,0.95,E22-A10,144,25.967086161493512,18,replayed
+december,0.95,E2,144,26.03185913988841,19,archived E21 aggregate
+december,0.95,E20,144,26.444884347663905,20,replayed
+december,0.95,E11,144,26.62401786085457,21,archived E21 aggregate
+december,0.95,E19,144,27.81218806104638,22,replayed
+december,0.95,E21,144,27.89440418732656,23,replayed
+december,0.95,E1,144,35.01578248119601,24,archived E21 aggregate
+december,0.99,E11,144,5.964109839611183,1,archived E21 aggregate
+december,0.99,E4,144,6.079400735741976,2,archived E21 aggregate
+december,0.99,E6,144,6.129230763338868,3,archived E21 aggregate
+december,0.99,E15,144,6.424063375107227,4,archived E21 aggregate
+december,0.99,E0,144,6.532306848485333,5,archived E21 aggregate
+december,0.99,E3,144,6.534838441323213,6,archived E21 aggregate
+december,0.99,E10,144,6.54668195278696,7,archived E21 aggregate
+december,0.99,E5,144,6.669094588097695,8,archived E21 aggregate
+december,0.99,E9,144,6.77103973001394,9,archived E21 aggregate
+december,0.99,E12,144,6.8690939725702655,10,archived E21 aggregate
+december,0.99,E16,144,6.876739369747725,11,archived E21 aggregate
+december,0.99,E17,144,6.927751399807843,12,archived E21 aggregate
+december,0.99,E8,144,7.151840857373348,13,archived E21 aggregate
+december,0.99,E16-EQ,144,7.162630559615323,14,archived E21 aggregate
+december,0.99,E18,144,7.162630559615323,14,archived E21 aggregate
+december,0.99,E7,144,7.217896462379648,16,archived E21 aggregate
+december,0.99,E14,144,7.663073979689902,17,archived E21 aggregate
+december,0.99,E13,144,7.8876186571792415,18,archived E21 aggregate
+december,0.99,E20,144,7.998891973656918,19,replayed
+december,0.99,E21,144,8.900129286401308,20,replayed
+december,0.99,E22-A10,144,9.217008042169217,21,replayed
+december,0.99,E19,144,9.901238799583618,22,replayed
+december,0.99,E2,144,10.161098609913044,23,archived E21 aggregate
+december,0.99,E1,144,14.611030619974796,24,archived E21 aggregate
+pooled,0.95,E22-A10,4254,10.601334066616074,1,replayed
+pooled,0.95,E20,4254,10.652288000441276,2,replayed
+pooled,0.95,E19,4254,10.675229979392256,3,replayed
+pooled,0.95,E21,4254,10.67701749359309,4,replayed
+pooled,0.95,E17,4254,11.368917158495538,5,archived E21 aggregate
+pooled,0.95,E18,4254,11.368917158495538,5,archived E21 aggregate
+pooled,0.95,E14,4254,11.373855089306527,7,archived E21 aggregate
+pooled,0.95,E16-EQ,4254,11.375618090141094,8,archived E21 aggregate
+pooled,0.95,E16,4254,11.398225094949908,9,archived E21 aggregate
+pooled,0.95,E13,4254,11.47161687494162,10,archived E21 aggregate
+pooled,0.95,E9,4254,11.493658436967863,11,archived E21 aggregate
+pooled,0.95,E15,4254,11.493987443256042,12,archived E21 aggregate
+pooled,0.95,E10,4254,11.579164122443512,13,archived E21 aggregate
+pooled,0.95,E6,4254,11.607647239954119,14,archived E21 aggregate
+pooled,0.95,E5,4254,11.636749406273237,15,archived E21 aggregate
+pooled,0.95,E12,4254,11.64169395432438,16,archived E21 aggregate
+pooled,0.95,E4,4254,11.644070116631038,17,archived E21 aggregate
+pooled,0.95,E8,4254,11.655847316283669,18,archived E21 aggregate
+pooled,0.95,E3,4254,11.679797627370434,19,archived E21 aggregate
+pooled,0.95,E0,4254,11.68363540513324,20,archived E21 aggregate
+pooled,0.95,E7,4254,11.69495918977616,21,archived E21 aggregate
+pooled,0.95,E11,4254,11.747787427079178,22,archived E21 aggregate
+pooled,0.95,E2,4254,11.941114694359186,23,archived E21 aggregate
+pooled,0.95,E1,4254,12.390340526058756,24,archived E21 aggregate
+pooled,0.99,E21,4254,3.4637484172378996,1,replayed
+pooled,0.99,E20,4254,3.4692153111641955,2,replayed
+pooled,0.99,E16-EQ,4254,3.5240164990429137,3,archived E21 aggregate
+pooled,0.99,E18,4254,3.5240164990429137,3,archived E21 aggregate
+pooled,0.99,E19,4254,3.5275963322772697,5,replayed
+pooled,0.99,E17,4254,3.5321780301965644,6,archived E21 aggregate
+pooled,0.99,E22-A10,4254,3.5446766415303244,7,replayed
+pooled,0.99,E16,4254,3.5476100619902553,8,archived E21 aggregate
+pooled,0.99,E14,4254,3.561328071839922,9,archived E21 aggregate
+pooled,0.99,E13,4254,3.5670561579235267,10,archived E21 aggregate
+pooled,0.99,E9,4254,3.6278575861410323,11,archived E21 aggregate
+pooled,0.99,E15,4254,3.6384318592248137,12,archived E21 aggregate
+pooled,0.99,E6,4254,3.665612528218594,13,archived E21 aggregate
+pooled,0.99,E8,4254,3.680254967771604,14,archived E21 aggregate
+pooled,0.99,E5,4254,3.6853637013351346,15,archived E21 aggregate
+pooled,0.99,E12,4254,3.703410817327825,16,archived E21 aggregate
+pooled,0.99,E3,4254,3.714343896568386,17,archived E21 aggregate
+pooled,0.99,E0,4254,3.715127458575504,18,archived E21 aggregate
+pooled,0.99,E10,4254,3.72047348115589,19,archived E21 aggregate
+pooled,0.99,E11,4254,3.7289524952424715,20,archived E21 aggregate
+pooled,0.99,E4,4254,3.7321403261942137,21,archived E21 aggregate
+pooled,0.99,E7,4254,3.818278638776999,22,archived E21 aggregate
+pooled,0.99,E2,4254,3.8689004556949653,23,archived E21 aggregate
+pooled,0.99,E1,4254,4.122019069954278,24,archived E21 aggregate

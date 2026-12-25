@@ -1,0 +1,22 @@
+block,years 18 1 coverage 0.9498
+block,years 18 2 coverage 0.9468
+block,years 18 3 coverage 0.9522
+block,years 18 5 coverage 0.9462
+block,years 18 10 coverage 0.9508
+block,years 18 20 coverage 0.9532
+block,years 18 30 coverage 0.9436
+block,years 42 1 coverage 0.9506
+block,years 42 2 coverage 0.9516
+block,years 42 3 coverage 0.9526
+block,years 42 5 coverage 0.9516
+block,years 42 10 coverage 0.9456
+block,years 42 20 coverage 0.9464
+block,years 42 30 coverage 0.9512
+block,years 84 1 coverage 0.9578
+block,years 84 2 coverage 0.9496
+block,years 84 3 coverage 0.9528
+block,years 84 5 coverage 0.944
+block,years 84 10 coverage 0.9552
+block,years 84 20 coverage 0.9612
+block,years 84 30 coverage 0.9454
+K [11.99133825  3.7947111 ] development shifts {'A00_95': np.float64(0.9503867814074176), 'A00_99': np.float64(1.4488748890088883), 'B2_95': np.float64(0.6057831327288001), 'B2_99': np.float64(0.9083702999043942), 'E19_95': np.float64(0.6247209359701591), 'E19_99': np.float64(0.29150776700419784)}

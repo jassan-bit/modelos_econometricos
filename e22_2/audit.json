@@ -1,0 +1,18 @@
+{
+  "plan_commit": "d75dce1d7dac311a2cc2c5028a203ea64ebf63ca",
+  "n": 4254,
+  "continuous_replayed": 4380,
+  "n_scales": 2,
+  "non_scored": 126,
+  "fit_calls": 0,
+  "unchanged_candidate": true,
+  "all_input_hashes": true,
+  "reproduced_E19": true,
+  "aligned_E19_E20_E21": true,
+  "exact_archive_roundtrip": true,
+  "checks": 18,
+  "max_prefix_bp": 0.0,
+  "max_reference_bp": 0.0,
+  "status": "RETROSPECTIVE_ONLY",
+  "prospective_data": false
+}

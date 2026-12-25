@@ -155,3 +155,7 @@ print(tabla)
 - [Revisión de literatura, ejemplos y diseño de comparación](literatura/README.md)
 - [Catálogo de modelos y variantes](literatura/modelos_var_bitcoin.csv)
 - [Registro de estudios y fuentes metodológicas](literatura/estudios_var_bitcoin.csv)
+ 
+## Paper 5 — E22.2 (25-12-2026)
+ 
+[Evaluación de estabilidad y factibilidad confirmatoria](e22_2/README.md). A10 permanece congelado (sin ajuste): 4254 orígenes históricos ya consultados, ranking acumulado 1/24 al 95% y 7/24 al 99%. Seis intervalos simultáneos descriptivos incluyen cero. No superioridad ni equivalencia confirmada; simulación de potencia basada solamente en desarrollo no respalda un diseño realista de superioridad conjunta para efectos pequeños. Sensibilidad informada, no seleccionada. La revisión de textos restringidos y margen operativo debe cerrarse antes de fijar una validación independiente. Véanse [informe](e22_2/REPORT.md), [bibliografía](e22_2/BIBLIOGRAFIA.md) y [auditoría](e22_2/audit.json).

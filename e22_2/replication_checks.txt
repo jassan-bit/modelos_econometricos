@@ -1,0 +1,17 @@
+metrics.csv: OK
+pot_calibration.csv: OK
+intervals.csv: OK
+prefix_audit.csv: OK
+ranking.csv: OK
+audit.json: OK
+power.csv: OK
+power_size.csv: OK
+metrics.csv: OK
+pot_calibration.csv: OK
+intervals.csv: OK
+prefix_audit.csv: OK
+ranking.csv: OK
+audit.json: OK
+power.csv: OK
+power_size.csv: OK
+forecasts_primary.parquet and forecasts_sensitivity.parquet: exact data equality with first dense replay
