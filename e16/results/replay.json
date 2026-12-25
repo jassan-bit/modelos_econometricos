@@ -1,0 +1,10 @@
+{
+ "fit_bars": 3960,
+ "parameters_identical": true,
+ "refit_after_2024": false,
+ "historical_origins": 3564,
+ "historical_max_abs_error_bp": 0.0,
+ "extension_origins": 546,
+ "prefix_perturbation_origin": "2026-10-10 12:00:00+00:00",
+ "prefix_max_abs_error_bp": 0.0
+}

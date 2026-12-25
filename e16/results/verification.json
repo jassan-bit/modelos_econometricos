@@ -1,0 +1,234 @@
+{
+ "historical": {
+  "origins": 3564,
+  "records": 121176,
+  "calendar_gap_bars": 42,
+  "rankings_verified": 34,
+  "comparisons_verified": 32,
+  "holm_wins": 23,
+  "levels": {
+   "0.95": {
+    "e16_rank": 2,
+    "e16_exceptions": 184,
+    "e16_pinball_bp": 10.962633052131135,
+    "best": "E14",
+    "favorable_rivals": [
+     "E0",
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E10",
+     "E11",
+     "E12"
+    ]
+   },
+   "0.99": {
+    "e16_rank": 3,
+    "e16_exceptions": 31,
+    "e16_pinball_bp": 3.400990981536631,
+    "best": "E13",
+    "favorable_rivals": [
+     "E0",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E10",
+     "E11",
+     "E12",
+     "E15"
+    ]
+   }
+  },
+  "max_abs_error": {
+   "ordering_bp": 0.0,
+   "raw_combination_bp": 0.0,
+   "final_combination_bp": 0.0,
+   "pinball_bp": 0.0,
+   "mean_score_bp": 0.0,
+   "exception_count": 0.0,
+   "exception_rate": 0.0,
+   "rank_permutation": 0.0,
+   "rank_order": 0.0,
+   "gain_bp": 0.0,
+   "gain_pct": 4.760636329592671e-13,
+   "dm": 2.6645352591003757e-15,
+   "p_one": 2.220446049250313e-16,
+   "p_holm": 4.440892098500626e-16
+  }
+ },
+ "extension": {
+  "origins": 546,
+  "records": 18564,
+  "calendar_gap_bars": 0,
+  "rankings_verified": 34,
+  "comparisons_verified": 32,
+  "holm_wins": 0,
+  "levels": {
+   "0.95": {
+    "e16_rank": 1,
+    "e16_exceptions": 29,
+    "e16_pinball_bp": 10.713560075255169,
+    "best": "E16",
+    "favorable_rivals": []
+   },
+   "0.99": {
+    "e16_rank": 5,
+    "e16_exceptions": 4,
+    "e16_pinball_bp": 3.6266499565316765,
+    "best": "E9",
+    "favorable_rivals": []
+   }
+  },
+  "max_abs_error": {
+   "ordering_bp": 0.0,
+   "raw_combination_bp": 0.0,
+   "final_combination_bp": 0.0,
+   "pinball_bp": 0.0,
+   "mean_score_bp": 0.0,
+   "exception_count": 0.0,
+   "exception_rate": 0.0,
+   "rank_permutation": 0.0,
+   "rank_order": 0.0,
+   "gain_bp": 0.0,
+   "gain_pct": 1.724176357242868e-13,
+   "dm": 8.881784197001252e-16,
+   "p_one": 2.220446049250313e-16,
+   "p_holm": 0.0
+  }
+ },
+ "historical_equal": {
+  "origins": 3564,
+  "records": 121176,
+  "calendar_gap_bars": 42,
+  "rankings_verified": 34,
+  "comparisons_verified": 32,
+  "holm_wins": 23,
+  "levels": {
+   "0.95": {
+    "e16_rank": 2,
+    "e16_exceptions": 184,
+    "e16_pinball_bp": 10.943300846259742,
+    "best": "E14",
+    "favorable_rivals": [
+     "E0",
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E10",
+     "E11",
+     "E12"
+    ]
+   },
+   "0.99": {
+    "e16_rank": 1,
+    "e16_exceptions": 32,
+    "e16_pinball_bp": 3.360173000126468,
+    "best": "E16",
+    "favorable_rivals": [
+     "E0",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E10",
+     "E11",
+     "E12",
+     "E15"
+    ]
+   }
+  },
+  "max_abs_error": {
+   "ordering_bp": 0.0,
+   "raw_combination_bp": 1.7053025658242404e-13,
+   "final_combination_bp": 1.7053025658242404e-13,
+   "pinball_bp": 0.0,
+   "mean_score_bp": 0.0,
+   "exception_count": 0.0,
+   "exception_rate": 0.0,
+   "rank_permutation": 0.0,
+   "rank_order": 0.0,
+   "gain_bp": 0.0,
+   "gain_pct": 4.18332035678759e-13,
+   "dm": 2.6645352591003757e-15,
+   "p_one": 2.7755575615628914e-16,
+   "p_holm": 5.551115123125783e-16
+  }
+ },
+ "decisions": {
+  "historical": {
+   "numeric_wins": 29,
+   "adjusted_wins": 23,
+   "all_32": false
+  },
+  "historical_equal": {
+   "numeric_wins": 31,
+   "adjusted_wins": 23,
+   "all_32": false
+  },
+  "extension": {
+   "numeric_wins": 28,
+   "adjusted_wins": 0,
+   "all_32": false
+  },
+  "extension_equal": {
+   "numeric_wins": 28,
+   "adjusted_wins": 0,
+   "all_32": false
+  }
+ },
+ "extension_equal": {
+  "origins": 546,
+  "records": 18564,
+  "calendar_gap_bars": 0,
+  "rankings_verified": 34,
+  "comparisons_verified": 32,
+  "holm_wins": 0,
+  "levels": {
+   "0.95": {
+    "e16_rank": 1,
+    "e16_exceptions": 28,
+    "e16_pinball_bp": 10.696157366946181,
+    "best": "E16",
+    "favorable_rivals": []
+   },
+   "0.99": {
+    "e16_rank": 5,
+    "e16_exceptions": 4,
+    "e16_pinball_bp": 3.633865959511376,
+    "best": "E9",
+    "favorable_rivals": []
+   }
+  },
+  "max_abs_error": {
+   "ordering_bp": 0.0,
+   "raw_combination_bp": 1.1368683772161603e-13,
+   "final_combination_bp": 1.1368683772161603e-13,
+   "pinball_bp": 0.0,
+   "mean_score_bp": 0.0,
+   "exception_count": 0.0,
+   "exception_rate": 0.0,
+   "rank_permutation": 0.0,
+   "rank_order": 0.0,
+   "gain_bp": 0.0,
+   "gain_pct": 1.3272716259393746e-13,
+   "dm": 8.881784197001252e-16,
+   "p_one": 1.942890293094024e-16,
+   "p_holm": 6.661338147750939e-16
+  }
+ }
+}
