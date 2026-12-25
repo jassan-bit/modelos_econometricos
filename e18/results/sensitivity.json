@@ -1,0 +1,85 @@
+{
+ "historical": {
+  "sample": "historical",
+  "feasible": true,
+  "min_weight_95": 0.0,
+  "max_weight_95": 1.0,
+  "rivals_better_at_both": [],
+  "rivals_worse_at_both": [
+   "E0",
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9",
+   "E10",
+   "E11",
+   "E12",
+   "E13",
+   "E14",
+   "E15",
+   "E16"
+  ],
+  "rivals_significantly_worse_at_both": [
+   "E0",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E10",
+   "E11",
+   "E12"
+  ]
+ },
+ "extension": {
+  "sample": "extension",
+  "feasible": false,
+  "min_weight_95": null,
+  "max_weight_95": null,
+  "rivals_better_at_both": [
+   "E14",
+   "E16"
+  ],
+  "rivals_worse_at_both": [
+   "E0",
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E10",
+   "E11",
+   "E12",
+   "E13"
+  ],
+  "rivals_significantly_worse_at_both": []
+ },
+ "december": {
+  "sample": "december",
+  "feasible": false,
+  "min_weight_95": null,
+  "max_weight_95": null,
+  "rivals_better_at_both": [
+   "E0",
+   "E3",
+   "E9",
+   "E10",
+   "E15"
+  ],
+  "rivals_worse_at_both": [
+   "E1",
+   "E2",
+   "E7",
+   "E13",
+   "E14"
+  ],
+  "rivals_significantly_worse_at_both": []
+ }
+}
