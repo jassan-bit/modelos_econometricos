@@ -1,4 +1,13 @@
-# Paper 5 · Pronóstico del VaR de Bitcoin a cuatro horas
+# Dynamic tail modeling for intraday Bitcoin Value-at-Risk forecasting: An assessment of incremental predictive value
+
+**Paper 5 · Pronóstico del VaR intradía de Bitcoin (4 h).** Título aprobado el 25 de diciembre de 2026. No implica superioridad demostrada.
+
+## Brecha científica y E22 — diseño sin entrenamiento
+
+[Auditoría y revisión previa](paper5_research_gap/README.md) · [Validación dirigida y diseño E22](e22_design/README.md) · [Protocolo candidato](e22_design/PROTOCOL.md) · [Potencia exploratoria con controles archivados](e22_design/power_proxy.csv)
+
+Los antecedentes E0–E21 se conservan como resultados históricos. E22 aún no ha sido estimado ni evaluado prospectivamente.
+
 
 [**Informe en PDF**](docs/Paper5_VaR_Bitcoin.pdf) · [Informe completo](docs/resultados.md) · [Métodos y ecuaciones](docs/T03_models.md) · [Calendario](audit/T02_partitions.csv) · [Cuaderno](Paper5.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/jassan-bit/modelos_econometricos/blob/main/Paper5.ipynb)
 

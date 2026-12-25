@@ -124,7 +124,7 @@ Puntajes 0–10 son juicio analítico, no evidencia empírica de publicación. J
 ## Brecha candidata
 **¿Cuándo la dinámica residual de cola añade utilidad predictiva económicamente relevante, más allá de recalibración estática y escala intradía, para VaR 95/99 y bajo escasez de extremos?** La dificultad real es distinguir equivalencia práctica, imprecisión y superioridad con datos dependientes. No se afirma que literatura ignore ninguno de esos componentes. El foco combina G01 y G02 en un diseño anidado de controles y pruebas de utilidad.
 A: artículo exploratorio con E0–E21 (viable y honesto, novedad limitada si solo ranking). B: E22 régimen (no autorizar; E17 y Franco-Hotta se solapan). C: reformulación orientada a utilidad y discriminación de mecanismos (recomendada). No entrenar nueva arquitectura ahora. Proponer E22-A como auditoría de información incremental y diseño, no modelo entrenado.
-Título provisional: **Does dynamic tail modeling add practically relevant information to intraday Bitcoin Value-at-Risk? A power-aware evaluation at the 95% and 99% levels**.
+Título aprobado: **Dynamic tail modeling for intraday Bitcoin Value-at-Risk forecasting: An assessment of incremental predictive value**.
 Aporte matemático candidato: identidad de escala y sensibilidad explícita de la función de cuantiles a probabilidad/escala/forma, score censurado coherente de ocurrencia y magnitud, comparación de utilidad por márgenes. Todo debe referenciar teoría previa. Contribución econométrica empírica: aislar valor de mecanismos bajo el mismo filtro y umbral. Contribución estadística: decisiones preespecificadas e incertidumbre robusta a dependencia. Impacto: evitar complejidad no justificada y alertar sobre cola escasa, no garantía de reducir pérdidas monetarias.
 """)
 write('10_Formulacion_Matematica.md',r"""
@@ -183,7 +183,9 @@ for _,r in L[L.ID.str.startswith('R')].iterrows():
  bib.append('@'+typ+'{'+r.ID+',\n  author = {'+name+'},\n  title = {'+r.Título+'},\n  year = {'+str(r.Año)+'},\n  journal = {'+r.Revista+'},\n  doi = {'+r.DOI+'},\n  url = {'+r.Fuente+'}\n}')
 write('13_Referencias.bib','% Bibliografía de trabajo: autores de registros heredados abreviados según matriz; completar metadatos antes de publicación.\n\n'+'\n\n'.join(bib))
 write('README.md',f"""
-# Paper 5 | criba de brecha y propuesta de protocolo
+# Dynamic tail modeling for intraday Bitcoin Value-at-Risk forecasting: An assessment of incremental predictive value
+
+Paper 5 | criba de brecha y propuesta de protocolo
 25 diciembre 2026. **Borrador de decisión. E22 no entrenado.**
 Registros: {len(L)} candidatos bibliográficos (30 heredados + {len(L)-30} nuevos), niveles de evidencia explícitos, no revisión sistemática ni 60 textos íntegros. Fuentes públicas; Scopus/WoS/JCR no verificados.
 [Auditoría](01_Auditoria_E1_E21.md) | [Matriz experimental](01_Matriz_Experimentos.csv) | [Registro de búsquedas](03_Registro_Busquedas.csv) | [Literatura](04_Matriz_Literatura.csv) | [Brechas](06_Clasificacion_Brechas.csv) | [Comparación](07_Comparacion_Estado_Arte.md) | [Selección](09_Seleccion_Brecha_Optima.md) | [Matemática](10_Formulacion_Matematica.md) | [Protocolo](11_Protocolo_Experimental_Confirmatorio.md) | [Revisor](12_Evaluacion_Revisor_Q1.md)

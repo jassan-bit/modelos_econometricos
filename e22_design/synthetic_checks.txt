@@ -1,0 +1,1 @@
+PASS: 56 deterministic synthetic quantile/prefix/zero-dynamics checks plus score-sharing and coherence assertions. No data fit.
