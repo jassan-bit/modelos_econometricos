@@ -1,5 +1,5 @@
 """Obtain only public, monthly Binance spot archives. Stop on checksum mismatch."""
-import datetime as dt, hashlib, time, urllib.request, sys, os
+import json, datetime as dt, hashlib, time, urllib.request, sys, os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
@@ -34,7 +34,8 @@ def fetch(args):
             time.sleep(1.5*(i+1))
 def download(interval='5m'):
     CACHE.mkdir(exist_ok=True,parents=True)
-    months=pd.period_range('2017-08','2026-11',freq='M').astype(str)
+    cfg=json.loads((ROOT/'config/design.json').read_text())
+    months=pd.period_range(cfg['start_month'],cfg['last_closed_month'],freq='M').astype(str)
     with ThreadPoolExecutor(max_workers=10) as pool:
         rec=list(pool.map(fetch,[(interval,m) for m in months]))
     ok=[r for r in rec if r is not None]
@@ -45,7 +46,7 @@ def download(interval='5m'):
     file=ROOT/'audit'/('sources_'+interval+'.csv')
     if file.exists():
         old=pd.read_csv(file)
-        if not old.sha256.equals(manifest.sha256): raise ValueError('Binance revised historical archive. Preserve current version and audit upstream change.')
-    else: manifest.to_csv(file,index=False)
+        if not old[old.month.isin(months)].sha256.reset_index(drop=True).equals(manifest.sha256): raise ValueError('Binance revised historical archive. Preserve current version and audit upstream change.')
+    if not file.exists() or len(old)!=len(months): manifest.to_csv(file,index=False)
 if __name__=='__main__':
     for freq in sys.argv[1:] or ['5m','4h']: download(freq)

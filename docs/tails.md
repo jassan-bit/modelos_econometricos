@@ -6,7 +6,7 @@
 
 En la barra de cuatro horas con índice $t$, la pérdida de la posición larga es $L_t=-r_t$, con rendimientos logarítmicos en puntos básicos (pb). El objetivo es $q_{t,c}=Q_c(L_t\mid\mathcal F_{t-1})$ para $c=0.95,0.99$. El último rendimiento observable al emitir el pronóstico es $r_{t-1}$. Una excedencia del VaR ocurre cuando $L_t>q_{t,c}$.
 
-La función recibe una secuencia de barras admitidas por la auditoría. Cada llamada estima los parámetros con los índices $0,\ldots,n-1$ y devuelve dos columnas para $t=n,\ldots,T-1$. En validación se hace una llamada por trimestre con muestra expansiva. En prueba se usa un solo ajuste previo. El horizonte de los rezagos corresponde al tiempo de barras válidas. Los controles de continuidad de las barras en evaluación se aplican en el proceso común. Cada función devuelve los cuantiles originales y el proceso común registra y ordena los cruces.
+La función recibe una secuencia de barras admitidas por la auditoría. Cada llamada estima los parámetros con los índices $0,\ldots,n-1$ y devuelve dos columnas para $t=n,\ldots,T-1$. En validación se hace una llamada por bimestre con muestra expansiva. En prueba se usa un solo ajuste previo. El horizonte de los rezagos corresponde al tiempo de barras válidas. Los controles de continuidad de las barras en evaluación se aplican en el proceso común. Cada función devuelve los cuantiles originales y el proceso común registra y ordena los cruces.
 
 Para las estimaciones por cuantil, el criterio es la media de $\rho_c(L_t-q_{t,c})$, donde $\rho_c(x)=x(c-\mathbf 1_{\{x<0\}})$. El error de aproximación se mide en pb una vez deshecha cualquier normalización.
 
