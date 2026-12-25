@@ -1,6 +1,6 @@
 # E18 · ¿Mejora el VaR de Bitcoin si se elige un modelo para cada nivel?
 
-[Informe de dos páginas](E18.pdf) · [Especificación matemática](plan.md) · [Abrir en Colab](https://colab.research.google.com/github/jassan-bit/modelos_econometricos/blob/main/e18/E18.ipynb) · [8.508 pronósticos](results/forecasts.parquet) · [Auditoría](results/verification.json)
+[Pruebas de significación](significancia/README.md) · [Informe de dos páginas](E18.pdf) · [Especificación matemática](plan.md) · [Abrir en Colab](https://colab.research.google.com/github/jassan-bit/modelos_econometricos/blob/main/e18/E18.ipynb) · [8.508 pronósticos](results/forecasts.parquet) · [Auditoría](results/verification.json)
 
 **E18 compartió el primer puesto en ambos niveles del calendario original. La ventaja no se mantuvo en los dos periodos posteriores.** Al 95 % reproduce a E17 y al 99 % a E16-EQ. La ventaja de usar el par completo frente a mantener uno solo de esos procedimientos en ambos niveles fue pequeña y estadísticamente inconclusa.
 

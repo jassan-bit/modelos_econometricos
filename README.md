@@ -4,7 +4,7 @@
 
 ## Extensión E18 · Un procedimiento para cada nivel de VaR
 
-[Resultados de E18](e18/README.md) · [Suplemento PDF](e18/E18.pdf) · [Comparación con los 19 rivales](e18/results/comparison.png) · [Cuaderno](e18/E18.ipynb)
+[Pruebas de significación](e18/significancia/README.md) · [Resultados de E18](e18/README.md) · [Suplemento PDF](e18/E18.pdf) · [Comparación con los 19 rivales](e18/results/comparison.png) · [Cuaderno](e18/E18.ipynb)
 
 E18 usa E17 al 95 % y E16-EQ al 99 %. Comparte el primer puesto con su fuente en cada nivel del calendario original. Al promediar ambas pérdidas quedó primero en ese calendario, quinto en septiembre–noviembre y décimo del 1 al 24 de diciembre de 2026. La selección es retrospectiva. Las ventajas sobre sus dos componentes en la puntuación conjunta no fueron significativas tras Holm.
 
