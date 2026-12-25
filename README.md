@@ -2,6 +2,14 @@
 
 [**Informe en PDF**](docs/Paper5_VaR_Bitcoin.pdf) · [Informe completo](docs/resultados.md) · [Métodos y ecuaciones](docs/T03_models.md) · [Calendario](audit/T02_partitions.csv) · [Cuaderno](Paper5.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/jassan-bit/modelos_econometricos/blob/main/Paper5.ipynb)
 
+## Extensión E16
+
+[Resultados de E16 y E16-EQ](e16/README.md) · [Suplemento PDF](e16/E16.pdf) · [Cuaderno de reproducción](e16/E16.ipynb)
+
+El promedio de HAR-QREG, Realized GARCH y CAViaR-AS obtuvo el primer puesto al 99 % en la muestra original. La diferencia frente a Realized GARCH fue del 0,073 % y no resultó estadísticamente significativa. En la reserva de septiembre–noviembre de 2026 ambas variantes fueron primeras al 95 % y quintas al 99 %, cada una frente a E0–E15. El estudio base y sus conclusiones se conservan a continuación.
+
+## Estudio original E0–E15
+
 Se comparan quince modelos econométricos y una combinación convexa para una posición larga en BTCUSDT al contado en Binance. El horizonte es de cuatro horas sin solapamiento. La evaluación usa los mismos 3.564 orígenes por modelo y nivel. Las filas de las clasificaciones se ordenan antes de redondear. Se informa la pérdida cuantílica media en puntos básicos (pb). Menor es mejor.
 
 | Nivel | Primer puesto en prueba | Pérdida | Mejora frente a GARCH-t | Excedencias | Puesto de E15 |
