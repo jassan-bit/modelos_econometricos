@@ -1,0 +1,156 @@
+{
+ "historical": {
+  "origins": 3564,
+  "calendar_gap_bars": 42,
+  "e19_records": 7128,
+  "e19_crossings": 0,
+  "rankings_verified": 42,
+  "comparisons_verified": 6,
+  "unique_comparisons": 4,
+  "holm_wins": 3,
+  "all_six_favorable": false,
+  "levels": {
+   "0.95": {
+    "e19_rank": 1,
+    "e19_pinball_bp": 10.095305130606842,
+    "e19_exceptions": 178,
+    "rate": 0.04994388327721661,
+    "best": [
+     "E19"
+    ],
+    "favorable_rivals": [
+     "E18",
+     "E17",
+     "E16-EQ"
+    ]
+   },
+   "0.99": {
+    "e19_rank": 1,
+    "e19_pinball_bp": 3.2408409696298954,
+    "e19_exceptions": 49,
+    "rate": 0.013748597081930415,
+    "best": [
+     "E19"
+    ],
+    "favorable_rivals": []
+   }
+  },
+  "max_abs_error": {
+   "var_bp": 0.0,
+   "pinball_bp": 0.0,
+   "pinball_mean_bp": 0.0,
+   "exceptions": 0.0,
+   "rate": 0.0,
+   "rank": 0.0,
+   "crossings": 0.0,
+   "gain_bp": 0.0,
+   "gain_pct": 1.021405182655144e-14,
+   "dm": 1.7763568394002505e-15,
+   "p_one": 2.7755575615628914e-17,
+   "p_two": 5.551115123125783e-17,
+   "holm6": 5.551115123125783e-17,
+   "holm6_two": 1.1102230246251565e-16,
+   "holm4": 5.551115123125783e-17
+  }
+ },
+ "extension": {
+  "origins": 546,
+  "calendar_gap_bars": 0,
+  "e19_records": 1092,
+  "e19_crossings": 0,
+  "rankings_verified": 42,
+  "comparisons_verified": 6,
+  "unique_comparisons": 4,
+  "holm_wins": 0,
+  "all_six_favorable": false,
+  "levels": {
+   "0.95": {
+    "e19_rank": 1,
+    "e19_pinball_bp": 9.941036201577269,
+    "e19_exceptions": 26,
+    "rate": 0.047619047619047616,
+    "best": [
+     "E19"
+    ],
+    "favorable_rivals": []
+   },
+   "0.99": {
+    "e19_rank": 15,
+    "e19_pinball_bp": 3.718423433345269,
+    "e19_exceptions": 7,
+    "rate": 0.01282051282051282,
+    "best": [
+     "E17"
+    ],
+    "favorable_rivals": []
+   }
+  },
+  "max_abs_error": {
+   "var_bp": 0.0,
+   "pinball_bp": 0.0,
+   "pinball_mean_bp": 0.0,
+   "exceptions": 0.0,
+   "rate": 0.0,
+   "rank": 0.0,
+   "crossings": 0.0,
+   "gain_bp": 0.0,
+   "gain_pct": 2.042810365310288e-14,
+   "dm": 6.661338147750939e-16,
+   "p_one": 1.1102230246251565e-16,
+   "p_two": 2.220446049250313e-16,
+   "holm6": 4.440892098500626e-16,
+   "holm6_two": 8.881784197001252e-16,
+   "holm4": 2.914335439641036e-16
+  }
+ },
+ "december": {
+  "origins": 144,
+  "calendar_gap_bars": 0,
+  "e19_records": 288,
+  "e19_crossings": 0,
+  "rankings_verified": 42,
+  "comparisons_verified": 6,
+  "unique_comparisons": 4,
+  "holm_wins": 0,
+  "all_six_favorable": false,
+  "levels": {
+   "0.95": {
+    "e19_rank": 20,
+    "e19_pinball_bp": 27.81218806104638,
+    "e19_exceptions": 19,
+    "rate": 0.13194444444444445,
+    "best": [
+     "E10"
+    ],
+    "favorable_rivals": []
+   },
+   "0.99": {
+    "e19_rank": 19,
+    "e19_pinball_bp": 9.901238799583618,
+    "e19_exceptions": 5,
+    "rate": 0.034722222222222224,
+    "best": [
+     "E11"
+    ],
+    "favorable_rivals": []
+   }
+  },
+  "max_abs_error": {
+   "var_bp": 0.0,
+   "pinball_bp": 0.0,
+   "pinball_mean_bp": 0.0,
+   "exceptions": 0.0,
+   "rate": 0.0,
+   "rank": 0.0,
+   "crossings": 0.0,
+   "gain_bp": 0.0,
+   "gain_pct": 2.1316282072803006e-14,
+   "dm": 4.440892098500626e-16,
+   "p_one": 1.1102230246251565e-16,
+   "p_two": 2.7755575615628914e-16,
+   "holm6": 0.0,
+   "holm6_two": 7.771561172376096e-16,
+   "holm4": 0.0
+  }
+ }
+}
