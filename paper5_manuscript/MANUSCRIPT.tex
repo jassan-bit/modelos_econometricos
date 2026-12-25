@@ -1,23 +1,75 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,hyperref}
-\title{Dynamic extreme-tail modeling for intraday Bitcoin Value-at-Risk: Predictive gains and statistical limits}
-\author{[Authors and affiliations to be recovered from Overleaf]}
-\date{}
+\RequirePackage{fix-cm}
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\journal{Applied Soft Computing}
+\definecolor{sea}{HTML}{DDECE9}
+\definecolor{sand}{HTML}{F6E7CF}
+\definecolor{lav}{HTML}{E5E1F4}
+\definecolor{ink}{HTML}{243B4A}
+\newcommand{\papertitle}{Dynamic extreme-tail modeling for intraday Bitcoin Value-at-Risk: Predictive gains and statistical limits}
 \begin{document}
-\maketitle
+\begin{center}
+{\Large\bfseries Graphical Abstract}\\[1em]
+{\large \papertitle}\\[1.5em]
+\begin{tikzpicture}[node distance=9mm, every node/.style={font=\small,align=center}, box/.style={draw=ink,rounded corners,minimum height=12mm,text width=110mm,inner sep=5pt}, arr/.style={-{Latex[length=3mm]},thick,draw=ink}]
+\node[box,fill=sea] (data) {BTCUSDT five-minute returns $\longrightarrow$ completed four-hour bars\\Realized variation, intraday seasonality and lagged high-frequency features};
+\node[box,fill=lav,below=of data] (scale) {Frozen predictable scale $s_t$\\Standardized losses $Z_t=L_t/s_t$};
+\node[box,fill=sea,below=of scale] (pot) {Dynamic exceedance probability $p_t$ + fixed GPD severity\\Conditional body--tail quantiles $q_{.95,t}$ and $q_{.99,t}$};
+\node[box,fill=sand,below=of pot] (score) {4,254 common historical origins\\E22-S: 10.578425 bp (95\%) and 3.463176 bp (99\%)};
+\node[box,fill=lav,below=of score] (limit) {Lowest pooled loss among five focal procedures\\No confirmed statistical superiority; 99\% gain vs E21 = 0.0165\%};
+\draw[arr] (data)--(scale);\draw[arr] (scale)--(pot);\draw[arr] (pot)--(score);\draw[arr] (score)--(limit);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section*{Highlights}
+\begin{itemize}
+\item A frozen high-frequency scale is combined with dynamic threshold exceedance frequency.
+\item E22-S has the lowest pooled pinball loss among five focal historical procedures.
+\item Frequency adaptation lowers pooled score relative to its matched static POT control.
+\item The 99\% advantage over E21 is only 0.0165\%, with low joint confirmation power.
+\item Historical variance-reduction diagnostics do not establish a valid, feasible confirmation design.
+\end{itemize}
+\clearpage
+\begin{frontmatter}
+\title{\papertitle}
+% Author list inherited from the existing Overleaf project; confirm contributions before submission.
+\author[un]{Jassan A. Arteta}
+\author[ceaul]{Filipe R. Ramos}
+\author[pucrs]{Dalvan Griebler}
+\author[un]{Lihki Rubio\corref{cor}}
+\ead{lihkir@uninorte.edu.co}
+\cortext[cor]{Corresponding author.}
+\affiliation[un]{organization={Department of Mathematics, Physics and Data Science, Universidad del Norte},city={Barranquilla},country={Colombia}}
+\affiliation[ceaul]{organization={CEAUL -- Centro de Estatística e Aplicações, Faculdade de Ciências, Universidade de Lisboa},city={Lisbon},postcode={1749-016},country={Portugal}}
+\affiliation[pucrs]{organization={Centro de Inteligência Artificial e Ciência de Dados, School of Technology, Pontifical Catholic University of Rio Grande do Sul (PUCRS)},addressline={Av. Ipiranga, 6681, Building 32, Room 608},city={Porto Alegre},postcode={90619-900},state={RS},country={Brazil}}
 \begin{abstract}
 Intraday cryptocurrency risk forecasting requires an accurate representation of conditional volatility and extreme losses. This study examines a dynamic peaks-over-threshold procedure combining high-frequency volatility scaling with an adaptive exceedance probability and a fixed generalized Pareto severity distribution. Using 4,254 common historical four-hour Bitcoin forecast origins, we compare the original specification and a retrospectively selected sensitivity variant (E22-S) with three established project benchmarks. E22-S attains mean quantile losses of 10.578425 and 3.463176 basis points at the 95\% and 99\% levels, respectively, the lowest among these five procedures. Relative to E19, the reductions are 0.9068\% and 1.8262\%; relative to E21 at 99\%, the reduction is only 0.0165\%. The latter difference motivates an explicit assessment of inferential feasibility. Archived block-resampling experiments suggest that joint confirmation of the six benchmark comparisons would have low power under the observed historical effects. Exploratory variance diagnostics likewise suggest limited scope for the tested auxiliary controls. The results distinguish numerical ranking from independent evidence of predictive superiority and illustrate the importance of effect magnitude and temporal dependence when assessing incremental improvements in extreme-quantile forecasting. No prospective confirmation is claimed.
 \end{abstract}
-\noindent\textbf{Keywords:} Bitcoin; Value-at-Risk; extreme value theory; high-frequency volatility; quantile forecasting; statistical power.
+\begin{keyword}
+Bitcoin \sep Value-at-Risk \sep extreme value theory \sep high-frequency volatility \sep quantile forecasting \sep statistical power
+\end{keyword}
+\end{frontmatter}
 \section{Introduction}
 Bitcoin trades continuously, making short-horizon loss quantiles relevant to monitoring exposure. The challenge is to represent changing conditional dispersion and tail behavior without relying solely on a fixed unconditional loss distribution.
 Conditional volatility and quantile models offer complementary approaches to this problem. CAViaR directly models conditional quantiles \cite{engle2004}, whereas conditional extreme-value methods combine volatility filtering and tail estimation \cite{mcneil2000}.
-Dynamic tail modeling for Bitcoin is not new: Ke et al.\ \cite{ke2022} investigate dynamic POT, while intraday conditional EVT and intensity-based approaches have also been reported. Consequently, the present work is an empirical assessment of a particular frequency-update mechanism, not a claim to have invented dynamic EVT.
+Dynamic tail modeling for Bitcoin is not new: Ke et al.\ \cite{ke2022} investigate dynamic POT, while intraday conditional EVT \cite{roy2023} and intensity-based approaches \cite{patino2023} have also been reported. Consequently, the present work is an empirical assessment of a particular frequency-update mechanism, not a claim to have invented dynamic EVT.
 Our question is whether a fixed high-frequency scale combined with dynamic exceedance frequency yields incremental predictive accuracy at four-hour horizons, and whether the resulting gains are sufficiently large to support independent confirmation.
 The contribution is a paired historical comparison, a transparent sensitivity analysis and a conditional assessment of detectability. The sensitivity variant was selected after historical inspection; the resulting evidence is exploratory.
 \section{Related work and scope}
-Prior work on realized POT \cite{bee2019}, dynamic Bitcoin tails \cite{ke2022} and discrete-time extreme-event modeling \cite{bien2026} constrains novelty claims. The archived literature audit identifies four inaccessible full texts and an outstanding modern SPOT/RPOT benchmark. Strong dependence in forecast loss differentials complicates predictive-accuracy inference \cite{coroneo2025}. A complete novelty assessment remains necessary.
+Prior work on realized POT \cite{bee2019}, dynamic Bitcoin tails \cite{ke2022} and discrete-time extreme-event modeling \cite{bien2026} constrains novelty claims. The archived literature audit identifies four inaccessible full texts and an outstanding modern SPOT/RPOT benchmark. Strong dependence in forecast loss differentials complicates predictive-accuracy inference \cite{coroneo2025}. The audit found overlapping concepts in all these lines of work. The specific empirical contribution is the fixed-scale matched comparison, post-selection transparency, and explicit quantification of joint power and precision limits. Four full texts were not recoverable in the archived audit; we do not infer that unexamined methods lack the same components. A complete novelty assessment remains necessary. Table~\ref{tab:lit} records the closest precedents and access limitations.
+\begin{table}[ht]\centering\small
+\caption{Closest prior work identified in the archived literature assessment.}\label{tab:lit}
+\begin{tabularx}{\linewidth}{lXX}\toprule Study&Overlap&Scope of evidence\\\midrule
+Ke et al.&Dynamic Bitcoin POT with tail parameter dynamics&Publisher fragments; full text pending\\
+Roy&Intraday conditional EVT for cryptocurrencies&Abstract and record; full text pending\\
+Patino and Peter&Intraday intensity/POT extreme events&Working-paper abstract; full text pending\\
+Bień-Barkowska and Herrera&Discrete-time extreme-event frequency&Record and public replication structure; full text pending\\
+Bee et al.&High-frequency predictors of frequency and severity&Full text examined in archived E22.1 audit\\\bottomrule
+\end{tabularx}
+\end{table}
 \section{Methodology}
 Let $L_t=-10^4\log(P_{t+4h}/P_t)$ denote the four-hour loss in basis points and $s_t>0$ the frozen high-frequency scale. The standardized loss is $Z_t=L_t/s_t$. For threshold $u$ and exceedance probability $p_t$, the conditional excess distribution is generalized Pareto with scale $\beta$ and shape $\xi$.
 The archived E22-S specification uses $u=1.12968644699$, $p_0=0.100103199174$, $\beta=0.743243342274$, $\xi=0.113431679823$ (rounded for display). Its frequency state is
@@ -33,9 +85,41 @@ Q_B(c/(1-p_t)),&c\leq1-p_t,\\
 u+\frac{\beta}{\xi}[(p_t/(1-c))^\xi-1],&c>1-p_t,
 \end{cases}
 \]
-where $Q_B$ is the empirical body quantile function with linear interpolation. The zero-shape limit uses $\beta\log(p_t/(1-c))$. The scale specification is the archived HF empirical variant with strength 1 and elasticity 0.8. Its complete coefficient-level derivation must be recovered from the frozen E19 implementation before submission.
+where $Q_B$ is the empirical body quantile function with linear interpolation. The zero-shape limit uses $\beta\log(p_t/(1-c))$.
+\subsection{Predictable high-frequency scale}
+At four-hour origin $t$, let $r_{t,j}$, $j=1,\ldots,48$, be the five-minute log returns (in bp) in bar $t$. Define $R_t=\sum_jr_{t,j}$, $V_t=\sum_jr_{t,j}^2$, $V_{t,12}=\sum_{j=37}^{48}r_{t,j}^2$, $V_{t,6}=\sum_{j=43}^{48}r_{t,j}^2$, $N_t=\sum_j\min(r_{t,j},0)^2$ and
+\[
+B_t=\frac{\pi}{2}\frac{48}{47}\sum_{j=2}^{48}|r_{t,j}r_{t,j-1}|.
+\]
+The three log-scale observables are $z_t^{(k)}=\tfrac12\log(\max(V_{t,k},10^{-8}))$, for $k=48,12,6$, with $V_{t,48}=V_t$. A frozen seasonal profile $g_{i,k}$ is the development mean in UTC cell $i$ minus the overall development mean. The cell combines six four-hour slots with weekday, Saturday and Sunday groups (18 cells). Set $\widetilde z_t^{(k)}=z_t^{(k)}-\lambda g_{i(t),k}$ and
+\begin{align}
+X_t={}&(1,\overline{\widetilde z}_{t,1},\overline{\widetilde z}_{t,6},
+\overline{\widetilde z}_{t,42},\widetilde z_{t-1}^{(12)},
+\widetilde z_{t-1}^{(6)},\\
+&N_{t-1}/V_{t-1}-.5,\ R_{t-1}/\sqrt{V_{t-1}},
+\operatorname{clip}_{[0,1]}(1-B_{t-1}/V_{t-1}))^\top,
+\nonumber
+\end{align}
+where $\overline{\widetilde z}_{t,h}=h^{-1}\sum_{i=1}^h\widetilde z_{t-i}^{(48)}$. Ordinary least squares estimates $\theta$ for the deseasonalized log-scale target using development observations only. If $\mu$ is the development mean of $z^{(48)}$, the operational scale is
+\[
+s_t=\exp\{\mu+\kappa(X_t^\top\theta-\mu)+\lambda g_{i(t),48}\}.
+\]
+For E22-S, $\lambda=1$, $\kappa=0.8$ and $\mu=4.3025740742$. The frozen coefficient vector (rounded) is
+\[
+\begin{aligned}
+\theta={}&(.545509,.198098,.362076,.180050,.125138,\\
+& .049908,-.047664,-.000734,-.150677)^\top .
+\end{aligned}
+\]
+The 18-by-3 profile and full precision parameters are retained in \texttt{e19/freeze.json}. The design requires 42 contiguous preceding bars. The live bar enters the forecast only through its deterministic UTC cell; realized values are used strictly after its close. E22-A10 uses the original primary scale with $\lambda=1.25$ and the same elasticity. The empirical versus Student-$t$ label identifies the frozen E19 scale specification; E22 subsequently estimates its own POT body and tail.
+
+\subsection{Threshold selection and factorial controls}
+The 90th percentile of the development standardized losses defines $u$. There are 3,876 eligible losses and 388 exceedances. The GPD maximum likelihood fit uses 4 starting shapes and bounds $0\leq\xi<1$. The body is the ordered empirical array below or equal to the threshold, with the threshold appended if necessary. State half-lives of 6, 42 and 168 bars and update gains of 0, .04, .12 and .30 were evaluated on the development folds by binary log score for frequency and GPD log score for severity. Both selected frequency updates have six-bar half-life and gain .30; severity gain is zero. A00 disables both updates, A10 enables frequency only, A01 enables severity only and A11 enables both. Because the selected severity gain vanishes, A01 coincides with A00 and A11 with A10. This limits attribution to the selected parameter family, not all possible severity models.
+
+\subsection{Frozen comparators}
+E19 uses high-frequency scale forecasts with fixed standardized residual quantiles (Student-$t$ for the primary 95\% scale and empirical quantile for the sensitivity 99\% scale), sorted when necessary. E20 fits a GPD for each level and introduces a predictable bounded log multiplier on the tail excess, updated by hit error and a severity signal. E21 uses static 95\% POT and a 99\% multiplier updated by the quantile hit error: $x_{t+1}=\operatorname{clip}_{[-.70,.70]}[2^{-1/6}x_t+.30(\mathbf1\{L_t>q_{.99,t}^{\mathrm{raw}}\}-.01)]$, with thresholds .925 and .875 respectively. E22's update differs by targeting exceedances of a common standardized threshold rather than hits at each final risk quantile. All these comparators remain fixed.
 \section{Data and experimental design}
-BTCUSDT spot five-minute observations are aggregated into nonoverlapping four-hour UTC bars. Development comprises 3,960 bars from January 2023 through December 2024, with documented exclusions; six expanding validation windows yield 2,154 development targets. The retrospective evaluation contains 3,564 historical, 546 extension and 144 December origins. The continuous state replay comprises 4,380 bars, including 126 unscored bars. The historical outcomes were used in candidate selection and are not an independent confirmation sample.
+BTCUSDT spot five-minute observations are aggregated into nonoverlapping four-hour UTC bars. Development comprises 3,960 bars from January 2023 through December 2024, with documented exclusions; six expanding validation windows yield 2,154 development targets. The retrospective evaluation contains 3,564 historical, 546 extension and 144 December origins. The continuous state replay comprises 4,380 bars, including 126 unscored bars. The historical outcomes were used in candidate selection and are not an independent confirmation sample. The last complete interval ended on 25 December 2026 at 00:00 UTC. A chronological replay with fixed parameters does not establish prospective validation when the specification is selected after inspecting the replay.
 The quantile score is $S_c(L,q)=(L-q)(c-\mathbf1\{L<q\})$. Positive paired differentials $d_{j,c,t}=S_c(L_t,q_{j,c,t})-S_c(L_t,q_{S,c,t})$ favor E22-S.
 \section{Historical predictive performance}
 \begin{table}[ht]\centering
@@ -49,11 +133,60 @@ E21&10.677017&3.463748\\\bottomrule
 \end{tabular}
 \end{table}
 Relative gains against E19, E20 and E21 are respectively 0.906819\%, 0.693401\% and 0.923409\% at 95\%, and 1.826179\%, 0.174080\% and 0.016523\% at 99\%. These rankings are descriptive. The complete earlier benchmark requires a separate comparable-calendar audit.
+\begin{table}[ht]\centering
+\caption{Relative reduction in pooled pinball loss versus each frozen rival (\%).}
+\begin{tabular}{lrr}\toprule Rival&95\%&99\%\\\midrule
+E19&0.906819&1.826179\\
+E20&0.693401&0.174080\\
+E21&0.923409&0.016523\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=2.5cm,y=.75cm,font=\small]
+\foreach \x in {0,.5,1,1.5,2}{\draw[gray!25] (\x,0)--(\x,4.5);\node[below] at (\x,0){\x};}
+\foreach \n/\a/\b/\y in {E19/.906819/1.826179/3.5,E20/.693401/.174080/2.15,E21/.923409/.016523/.8}{
+\node[left] at (0,\y+.12){\n};
+\fill[sea!65!teal] (0,\y+.17) rectangle (\a,\y+.45);
+\fill[lav!65!violet] (0,\y-.18) rectangle (\b,\y+.10);
+\node[right,font=\scriptsize] at (\a,\y+.31){\pgfmathprintnumber[fixed,precision=3]{\a}};
+\node[right,font=\scriptsize] at (\b,\y-.04){\pgfmathprintnumber[fixed,precision=3]{\b}};
+}
+\fill[sea!65!teal] (.13,4.7) rectangle (.25,4.9);\node[right] at (.25,4.8){95\% VaR};
+\fill[lav!65!violet] (1,4.7) rectangle (1.12,4.9);\node[right] at (1.12,4.8){99\% VaR};
+\node[below] at (1,-.45){Relative reduction in score (\%)};
+\end{tikzpicture}
+\caption{Descriptive effect sizes on common historical origins. Values are reductions in quantile score, not VaR levels or returns.}
+\end{figure}
+\begin{table}[ht]\centering
+\caption{Temporal stability of E22-S versus E21 on the three scored segments (pinball bp).}
+\begin{tabular}{lrrrrr}\toprule
+& &\multicolumn{2}{c}{95\%}&\multicolumn{2}{c}{99\%}\\
+Segment&$n$&E22-S&E21&E22-S&E21\\\midrule
+Historical&3564&10.05946&10.09479&3.21945&3.22190\\
+Extension&546&10.04336&9.93666&3.61619&3.60865\\
+December&144&25.45172&27.89440&8.91511&8.90013\\\bottomrule
+\end{tabular}
+\end{table}
+The extension favors E21 at both levels, and the December 99\% score also favors E21. Consequently, a pooled minimum is not a claim of uniform temporal dominance. In the archived low, middle and high scale regimes ($n=1699,1839,716$), reductions relative to E21 are respectively $-1.270$, $0.936$, $3.138$ percent at 95\%, and $0.308$, $0.627$, $-1.424$ percent at 99\%. Regime results are exploratory and should not be used to choose a new scoring subset after observing outcomes.
 \section{Ablation and calibration}
 On the sensitivity scale, static A00 yields 10.672986 and 3.506008, compared with 10.578425 and 3.463176 for dynamic A10. This is a descriptive comparison of frequency adaptation with fixed severity. The severity update collapsed to zero during development, so severity ablations are structurally identical rather than evidence against every dynamic severity model.
 E22-S records 231 and 54 exceedances, versus nominal expectations of 212.7 and 42.54. E21 records 226 and 52; E20 records 224 and 51. Thus lower quantile loss does not imply better coverage. No independent calibration claim is made.
+\begin{table}[ht]\centering
+\caption{Frequency ablation and coverage on the historical pooled calendar. Lower loss is preferable; exceedance counts are compared with nominal expectations.}
+\begin{tabular}{lrrrr}\toprule Procedure&95\% loss&99\% loss&95\% hits&99\% hits\\\midrule
+Primary A00&10.677960&3.587635&228&58\\
+Primary A10&10.601334&3.544677&223&51\\
+Sensitivity A00&10.672986&3.506008&237&56\\
+E22-S (A10)&10.578425&3.463176&231&54\\
+E19&10.675230&3.527596&223&61\\
+E20&10.652288&3.469215&224&51\\
+E21&10.677017&3.463748&226&52\\
+\midrule Nominal count&---&---&212.7&42.54\\\bottomrule
+\end{tabular}
+\end{table}
+The sensitivity scale's frequency update improves pinball by 0.886\% and 1.222\% against its matched static control; the original scale's corresponding gains are 0.718\% and 1.197\%. These are within-scale contrasts. Comparing across the two scales cannot isolate the frequency update alone.
 \section{Statistical inference and power}
-The original proposed family comprises six one-sided tests against E19--E21 at both levels with Holm adjustment. The prospective procedure remains inactive; no confirmatory $p$-values exist. The archived calibrated simulation uses 5,000 replicates and a 42-bar block baseline. The worst partial-null rejection rate reaches 5.66\%, so final size certification remains outstanding.
+The original proposed family comprises six one-sided tests against E19--E21 at both levels with Holm adjustment \cite{holm1979}. Write $\Delta_{j,c}=E[d_{j,c,t}]$. The null is $\Delta_{j,c}\leq0$ and the alternative is $\Delta_{j,c}>0$. Joint confirmation requires rejection of every null at familywise significance 5\%; the VaR confidence levels are not the test confidence level. The weekly studentized candidate statistic uses 42 consecutive four-hour slots and lag-3 Bartlett long-run variance. The three empirical null reference distributions use 42-, 84- and 168-bar blocks; the maximum right-tail probability for each contrast is then Holm-adjusted. Blocks do not cross scored segment boundaries. With 168-bar blocks, the 144-origin December segment cannot contribute resampled blocks, although it contributes the original mean. Independent simulation seeds separate reference calibration from its audit. The prospective procedure remains inactive; no confirmatory $p$-values exist. The archived calibrated simulation uses 5,000 replicates and a 42-bar block baseline. The worst partial-null rejection rate reaches 5.66\%, so final size certification remains outstanding.
 \begin{table}[ht]\centering
 \caption{Conditional planning results under historical effects; not observed future performance. MDE denotes common improvement over the strongest rival at each level for 80\% joint power.}
 \begin{tabular}{rrrr}\toprule Years&Origins&Joint power (\%)&MDE (\%)\\\midrule
@@ -64,16 +197,48 @@ The original proposed family comprises six one-sided tests against E19--E21 at b
 30&65520&2.58&0.492\\\bottomrule
 \end{tabular}
 \end{table}
-The long horizons are illustrative stress calculations, not recommended study durations. The historical 99\% gain against E21 is only 0.000572313 basis points of score.
+The long horizons are illustrative stress calculations, not recommended study durations. The 5-year scenario has 49.54\% joint power for the three 95\% contrasts and 0.96\% for the three 99\% contrasts, but only 0.82\% for all six. The one-year, three-year and five-year minimum detectable common reductions are 3.039\%, 1.868\% and 1.393\%. A hypothetical 2\% common reduction would attain 83.78\% over three years; that hypothetical effect is unsupported by the observed 99\% margin. Neither resampling historical outcomes nor choosing a conveniently favorable effect size creates an independent sample.
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=.31cm,y=.052cm,font=\small]
+\draw[->] (0,0)--(32,0) node[right]{Years};
+\draw[->] (0,0)--(0,106) node[above]{Joint power (\%)};
+\foreach \y in {0,20,40,60,80,100}{\draw[gray!25] (0,\y)--(30,\y);\node[left] at (0,\y){\y};}
+\foreach \x in {1,3,5,10,30}{\node[below] at (\x,0){\x};}
+\draw[dashed,ink] (0,80)--(30,80) node[pos=.72,above]{80\% planning target};
+\draw[very thick,teal] (1,.24)--(3,.80)--(5,.82)--(10,1.96)--(30,2.58);
+\foreach \x/\y in {1/.24,3/.80,5/.82,10/1.96,30/2.58}{\fill[teal] (\x,\y) circle[radius=2pt];}
+\node[above right] at (10,2){Historical six effects};
+\end{tikzpicture}
+\caption{Conditional joint power under the archived 42-bar resampling scenario at the historical effect sizes. Points are simulated power, not realized future inference.}
+\end{figure} The historical 99\% gain against E21 is only 0.000572313 basis points of score.
 \section{Exploratory variance diagnostics}
 The archived P3 report gives a calendar-aware Bartlett HAC(41) long-run variance of 1.721304 and historical standard error 0.020115. A normal one-sided approximation for 80\% marginal power at the historical effect requires a standard error near 0.000230. At 10,920 future origins the implied variance reduction is approximately 99.9664\%.
-The reported full-sample projection on scale, dynamic exceedance probability and dynamic-minus-static quantile reduces HAC(41) variance by 0.6666\%. This is an exploratory oracle projection, not a validated control-variate estimator. Independent reproduction of this diagnostic is pending and the numbers must be verified before publication.
+The reported full-sample projection on scale, dynamic exceedance probability and dynamic-minus-static quantile reduces HAC(41) variance by 0.6666\%. This is an exploratory oracle projection, not a validated control-variate estimator. The diagnostic uses the reconstructed historical loss differential and three auxiliary predictors, standardized scale, dynamic exceedance probability and dynamic-minus-static 99\% quantile. Let $\widetilde d_t=d_t-\bar d$ and $\widetilde X_t=X_t-\bar X$. With Bartlett HAC matrix $\Omega$ computed over the common calendar, the full-sample projection uses $\gamma=\Omega_{XX}^{+}\Omega_{Xd}$ and residual long-run variance $\Omega_{dd}-\Omega_{dX}\Omega_{XX}^{+}\Omega_{Xd}$. Centering by sample means does not supply known population control means. Consequently, an oracle residual variance is not the sampling variance of an unbiased feasible control-variate estimator. At lag 41, the residual variance is 1.709830 instead of 1.721304. Under the marginal normal approximation, an 80\% target at one-sided 5\% significance and effect $\Delta$ requires $\Omega\lesssim n[\Delta/(z_{.95}+z_{.80})]^2$. This calculation omits simultaneous testing, hence is not a sufficient joint-design criterion.
+\begin{table}[ht]\centering
+\caption{P3 historical oracle projection; no valid confirmatory estimator is implied.}
+\begin{tabular}{rrrr}\toprule HAC lag&Original LRV&Residual LRV&Reduction (\%)\\\midrule
+17&1.721196&1.717479&0.21597\\
+41&1.721304&1.709830&0.66660\\
+83&1.820518&1.803018&0.96126\\
+167&1.916368&1.900945&0.80476\\\bottomrule
+\end{tabular}
+\end{table}
+No feasible estimator was established. An independent reproducibility audit of the complete raw archives and assumptions is still needed.
 \section{Discussion and limitations}
 The sensitivity variant improves the historical quantile score at both levels relative to the focal benchmarks, but the closest competitor at 99\% is practically difficult to distinguish under the archived power scenarios. Neither a numerical minimum nor failure to reject establishes superiority or equivalence. The single asset, fixed horizon, retrospective selection, uncertain regime stability, outstanding modern benchmarks and incomplete full-text literature access limit the scope of the evidence. The proposed margin of practical relevance has not been economically validated.
 \section{Conclusion}
 Dynamic exceedance-frequency calibration on a high-frequency scale yields favorable descriptive results for E22-S. The observed gains are small relative to the uncertainty of paired losses, particularly at 99\%. The archived feasibility analysis therefore supports transparent reporting of incremental gains and their inferential limits rather than a claim of confirmed superiority.
 \section*{Data and code availability}
 Archived code, forecasts, protocols and diagnostics are available at \url{https://github.com/jassan-bit/modelos_econometricos}. This draft is based on archived reports; a clean-clone reproduction and final editorial audit remain pending.
-\bibliographystyle{plain}
-\bibliography{REFERENCES}
+\begin{thebibliography}{99}
+\bibitem{engle2004} R. F. Engle and S. Manganelli, CAViaR: Conditional autoregressive Value at Risk by regression quantiles, Journal of Business \& Economic Statistics 22 (2004) 367--381. \url{https://doi.org/10.1198/073500104000000370}.
+\bibitem{mcneil2000} A. J. McNeil and R. Frey, Estimation of tail-related risk measures for heteroscedastic financial time series: An extreme value approach, Journal of Empirical Finance 7 (2000) 271--300. \url{https://doi.org/10.1016/S0927-5398(00)00012-8}.
+\bibitem{ke2022} Ke, Yang and Tan, Forecasting tail risk for Bitcoin: A dynamic peak over threshold approach, Finance Research Letters 49 (2022) 103086. \url{https://doi.org/10.1016/j.frl.2022.103086}.
+\bibitem{bee2019} Bee, Dupuis and Trapin, Realized peaks-over-threshold models for forecasting extreme financial returns, Journal of Financial Econometrics. \url{https://doi.org/10.1093/jjfinec/nbz003}.
+\bibitem{bien2026} Bień-Barkowska and Herrera, When to be discrete: The importance of time formulation in the modeling of extreme events in finance, International Journal of Forecasting, online 2025. \url{https://doi.org/10.1016/j.ijforecast.2025.06.001}.
+\bibitem{roy2023} Roy, Intraday Risk Management of Cryptocurrency Returns During 2020--2021 Upsurge: A Conditional EVT Approach, Business Perspectives and Research, online 2023. \url{https://doi.org/10.1177/22785337221148878}.
+\bibitem{patino2023} Patino and Peter, Intraday Value at Risk Estimation with Multivariate Intensity Models: An Application to Cryptocurrencies, SSRN working paper (2023). \url{https://doi.org/10.2139/ssrn.4344049}.
+\bibitem{coroneo2025} Coroneo and Iacone, Testing for equal predictive accuracy with strong dependence, International Journal of Forecasting 41 (2025) 1073--1092. \url{https://doi.org/10.1016/j.ijforecast.2024.11.003}.
+\bibitem{holm1979} S. Holm, A simple sequentially rejective multiple test procedure, Scandinavian Journal of Statistics 6 (1979) 65--70.
+\end{thebibliography}
 \end{document}
