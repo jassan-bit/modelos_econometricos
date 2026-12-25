@@ -1,0 +1,22 @@
+  scale  block        effect  mean_relative_pct  identically_zero  bootstrap_sd  pointwise_lower  pointwise_upper  simultaneous_lower  simultaneous_upper    n  reps
+primary     42           F95           0.950387             False      0.747880        -0.434246         2.505621           -0.699399            2.600173 2154  5000
+primary     42           M95           0.000000              True      0.000000              NaN              NaN                 NaN                 NaN 2154  5000
+primary     42           F99           1.448875             False      1.379345        -0.826189         4.546345           -1.593892            4.491642 2154  5000
+primary     42           M99           0.000000              True      0.000000              NaN              NaN                 NaN                 NaN 2154  5000
+primary     42 A10_vs_E19_95           0.624721             False      0.679523        -0.670258         2.047332           -0.923103            2.172545 2154  5000
+primary     42 A10_vs_E19_99           0.291508             False      1.677927        -2.505988         4.027267           -3.530492            4.113508 2154  5000
+primary     42  A10_vs_B2_95           0.605783             False      0.666345        -0.669548         1.994986           -0.912026            2.123592 2154  5000
+primary     42  A10_vs_B2_99           0.908370             False      1.486366        -1.597764         4.182783           -2.477290            4.294031 2154  5000
+  scale  block  weeks     n  margin_pct         scenario  conditional_coverage  frequency_effects_joint                        four_effects_joint  reps    F95    F99
+primary     42     52  2184         0.5       equiv_zero                0.9470                   0.0000 not_estimable: exact zero magnitude state  5000 0.0000 0.0000
+primary     42     52  2184         0.5      common_1pct                0.9470                   0.0000 not_estimable: exact zero magnitude state  5000 0.0000 0.0000
+primary     42     52  2184         0.5      common_2pct                0.9470                   0.0000 not_estimable: exact zero magnitude state  5000 0.0138 0.0000
+primary     42     52  2184         0.5 development_mean                0.9470                   0.0000 not_estimable: exact zero magnitude state  5000 0.0000 0.0000
+primary     42    156  6552         0.5       equiv_zero                0.9558                   0.0000 not_estimable: exact zero magnitude state  5000 0.0000 0.0000
+primary     42    156  6552         0.5      common_1pct                0.9558                   0.0010 not_estimable: exact zero magnitude state  5000 0.0346 0.0036
+primary     42    156  6552         0.5      common_2pct                0.9558                   0.0938 not_estimable: exact zero magnitude state  5000 0.8140 0.0992
+primary     42    156  6552         0.5 development_mean                0.9558                   0.0020 not_estimable: exact zero magnitude state  5000 0.0270 0.0166
+primary     42    260 10920         0.5       equiv_zero                0.9502                   0.0000 not_estimable: exact zero magnitude state  5000 0.0000 0.0000
+primary     42    260 10920         0.5      common_1pct                0.9502                   0.0118 not_estimable: exact zero magnitude state  5000 0.1316 0.0226
+primary     42    260 10920         0.5      common_2pct                0.9502                   0.5014 not_estimable: exact zero magnitude state  5000 0.9916 0.5022
+primary     42    260 10920         0.5 development_mean                0.9502                   0.0314 not_estimable: exact zero magnitude state  5000 0.1046 0.1224

@@ -1,0 +1,19 @@
+{
+  "development_n": 3960,
+  "validation_n_each_scale": 2154,
+  "first": "2023-01-29 00:00:00+00:00",
+  "last": "2024-12-24 20:00:00+00:00",
+  "target_end": "2024-12-25 00:00:00+00:00",
+  "folds": 6,
+  "scale_variants": 2,
+  "prefix_checks": 36,
+  "max_prefix_delta_bp": 3.979039320256561e-13,
+  "max_reference_delta_bp": 0.0,
+  "archive_E19_reproduced": true,
+  "test_accessed": false,
+  "pre_fit_commit": "7416272d9bda8c7139c5c1270da212ff13684830",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

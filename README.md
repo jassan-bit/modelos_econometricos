@@ -2,11 +2,17 @@
 
 **Paper 5 · Pronóstico del VaR intradía de Bitcoin (4 h).** Título aprobado el 25 de diciembre de 2026. No implica superioridad demostrada.
 
+## E22.1 · Estimación sobre desarrollo (2024)
+
+[Informe y resultados](e22_1/README.md) · [Tabla de pérdidas](e22_1/summary.csv) · [Selección y potencia](e22_1/REPORT.md) · [Plan previo](e22_1/PLAN.md)
+
+A10 (frecuencia dinámica, magnitud estática) seleccionado en ambas escalas. En el desarrollo de 2024, pinball 11.911318 y 3.756893 frente a E19 11.986230 y 3.767955. A11 coincide exactamente con A10 porque el ajuste eligió eta de magnitud cero. Las bandas descriptivas incluyen cero y no hay superioridad confirmada. No se usaron los datos de prueba 2025–2026 en esta estimación. El plan fue guardado antes de ajustar, sin congelar el futuro experimento confirmatorio.
+
 ## Brecha científica y E22 — diseño sin entrenamiento
 
 [Auditoría y revisión previa](paper5_research_gap/README.md) · [Validación dirigida y diseño E22](e22_design/README.md) · [Protocolo candidato](e22_design/PROTOCOL.md) · [Potencia exploratoria con controles archivados](e22_design/power_proxy.csv)
 
-Los antecedentes E0–E21 se conservan como resultados históricos. E22 aún no ha sido estimado ni evaluado prospectivamente.
+Los antecedentes E0–E21 se conservan como resultados históricos. La fase E22.1 de estimación en desarrollo se documenta arriba; E22 aún no ha sido evaluado prospectivamente.
 
 
 [**Informe en PDF**](docs/Paper5_VaR_Bitcoin.pdf) · [Informe completo](docs/resultados.md) · [Métodos y ecuaciones](docs/T03_models.md) · [Calendario](audit/T02_partitions.csv) · [Cuaderno](Paper5.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/jassan-bit/modelos_econometricos/blob/main/Paper5.ipynb)

@@ -1,0 +1,25 @@
+fit fold 1
+fit fold 2
+fit fold 3
+fit fold 4
+fit fold 5
+fit fold 6
+primary {'frequency_h': 6, 'frequency_eta': 0.3, 'severity_h': 6, 'severity_eta': 0.0, 'candidate': 'A10', 'selection_relative_scores': {'A00': 1.0052809684167767, 'A10': 0.9976480416821588, 'A01': 1.0052809684167767, 'A11': 0.9976480416821588}}
+sensitivity {'frequency_h': 6, 'frequency_eta': 0.3, 'severity_h': 6, 'severity_eta': 0.0, 'candidate': 'A10', 'selection_relative_scores': {'A00': 1.004504602304769, 'A10': 0.9944354698056789, 'A01': 1.004504602304769, 'A11': 0.9944354698056789}}
+ level model  pinball_bp  rank  exceptions
+  0.95   A00   12.025282     7         138
+  0.95   A10   11.911318     1         134
+  0.95   A01   12.025282     7         138
+  0.95   A11   11.911318     1         134
+  0.95    B0   11.991338     6         134
+  0.95    B1   11.986230     4         131
+  0.95    B2   11.983959     3         132
+  0.95   E19   11.986230     4         131
+  0.99   A00    3.811874     7          19
+  0.99   A10    3.756893     1          15
+  0.99   A01    3.811874     7          19
+  0.99   A11    3.756893     1          15
+  0.99    B0    3.794711     5          20
+  0.99    B1    3.805300     6          20
+  0.99    B2    3.791363     4          17
+  0.99   E19    3.767955     3          18
