@@ -1,0 +1,15 @@
+{
+  "full_reconstruction": "linux, original verified zip cache, same software versions",
+  "full_files_identical": 23,
+  "notebook_runtime": "local Python 3.12, new public clone, isolated installation, sequential cells, archived forecast mode",
+  "notebook_files_identical": 23,
+  "notebook_commit": "4b180ce0acacfefe76ad89e7b6246327f4b1070e",
+  "zip_integrity": "ok",
+  "notebook_cells": [
+    "checkout",
+    "environment",
+    "run",
+    "rankings",
+    "zip"
+  ]
+}
