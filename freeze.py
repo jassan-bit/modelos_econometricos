@@ -26,7 +26,7 @@ def simplex(X,y,c):
     return w,dict(seconds=time.perf_counter()-a,iterations=int(res.nit),gap_bp=gap,pinball_bp=s)
 def validation():
     folds=[]
-    for k in range(4):
+    for k in range(6):
         with np.load(LOCAL/f'V{k+1}.npz') as a:
             folds.append(dict(a))
     d=read_panel('development.csv')
@@ -69,8 +69,8 @@ def main():
                              rate=(y>q[:,j,k]).mean(),crossings=(raw[:,j,0]>raw[:,j,1]).sum()))
     pd.DataFrame(rows).sort_values(['level','pinball_bp']).to_csv(T/'validation.csv',index=False)
     wrows=[];weights={};details={}
-    for v in ['3m','6m','9m','full']+[f'omit_E{j}' for j in COMP]:
-        n=(val.index<pd.Timestamp(CFG['validation_blocks'][['','3m','6m','9m'].index(v)],tz='UTC')).sum() if v in ['3m','6m','9m'] else len(y)
+    for v in ['B1','B2','B3','B4','B5','full']+[f'omit_E{j}' for j in COMP]:
+        n=(val.index<pd.Timestamp(CFG['validation_blocks'][int(v[1])],tz='UTC')).sum() if v.startswith('B') else len(y)
         inc=[i for i,j in enumerate(COMP) if v!=f'omit_E{j}']
         w=np.zeros((2,5))
         details[v]=[]
@@ -83,7 +83,7 @@ def main():
     controls=recalibrate(y,q)
     d=read_panel('development.csv')
     vol=np.sqrt(d.rv.rolling(6).mean()).shift()
-    cuts=vol.loc[(d.index<VAL)&d.scorable].quantile([.5,.9]).to_list()
+    cuts=vol.loc[d.index<pd.Timestamp(CFG['training_stop_exclusive'][0],tz='UTC')].quantile([.5,.9]).to_list()
     frozen=dict(components=COMP,weights=weights,validation_winners=best,qr=controls,vol6_cuts=cuts)
     save_json(F/'blend.json',frozen)
     save_json(ROOT/'fits'/'E15.json',details)

@@ -53,7 +53,7 @@ def cutoff(k):
     dates=pd.to_datetime(CFG['validation_blocks'],utc=True)
     d=read_panel('development.csv')
     assert d.index[-1]<TEST
-    if k<4:
+    if k<6:
         limit,stop=dates[k:k+2]
         d=d.loc[d.index<stop]
         phase=f'V{k+1}'
@@ -61,12 +61,13 @@ def cutoff(k):
         # Only for confirming the fit, no real observation after validation.
         limit=TEST
         phase='freeze'
-        d.loc[TEST]=[0.,1.,True]
-    n=int((d.index<limit).sum())
-    assert d.index[n]==limit
+        d.loc[TEST]=[0.,1.,False]
+    end=pd.Timestamp(CFG['training_stop_exclusive'][k],tz='UTC')
+    n=int((d.index<end).sum())
+    assert n==6*CFG['training_days'][k] and d.index[n]==end
     pred,logs=fit_block(d,n,phase)
-    if k<4:
-        good=d.scorable.to_numpy()[n:]
+    if k<6:
+        good=(d.scorable.to_numpy() & (d.index>=limit))[n:]
         np.savez(LOCAL/f'{phase}.npz',origin=d.index[n:][good].asi8,
                  **{name:a[good] for name,a in pred.items()})
     else:
@@ -79,16 +80,17 @@ def cutoff(k):
     save_json(ROOT/'fits'/f'{phase}.json',logs)
     if k==0:
         # A real validation prefix, with the last label and its RV perturbed.
-        prefix=d.iloc[:n+101].copy()
+        plen=int((d.index<limit).sum())-n+101
+        prefix=d.iloc[:n+plen].copy()
         prefix.iloc[-1,0:2]=[-8888.,1.e7]
         p,_=fit_block(prefix,n,'prefix')
-        diffs={m:float(np.max(np.abs(p[m]-pred[m][:101]))) for m in p}
+        diffs={m:float(np.max(np.abs(p[m]-pred[m][:plen]))) for m in p}
         save_json(ROOT/'audit'/'prefix.json',diffs)
         assert max(diffs.values())<1e-7
 def development():
     import multiprocessing as mp
     assert (ROOT/'audit'/'quality.json').exists()
     with mp.get_context('spawn').Pool(int(os.environ.get('P5_PROCESSES',4))) as pool:
-        pool.map(cutoff,range(4))
-    cutoff(4)
+        pool.map(cutoff,range(6))
+    cutoff(6)
 if __name__=='__main__':development()
