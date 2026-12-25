@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{Dynamic extreme-tail modeling for intraday Bitcoin Value-at-Risk: Predictive gains and statistical limits}
+\author{[Authors and affiliations to be recovered from Overleaf]}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Intraday cryptocurrency risk forecasting requires an accurate representation of conditional volatility and extreme losses. This study examines a dynamic peaks-over-threshold procedure combining high-frequency volatility scaling with an adaptive exceedance probability and a fixed generalized Pareto severity distribution. Using 4,254 common historical four-hour Bitcoin forecast origins, we compare the original specification and a retrospectively selected sensitivity variant (E22-S) with three established project benchmarks. E22-S attains mean quantile losses of 10.578425 and 3.463176 basis points at the 95\% and 99\% levels, respectively, the lowest among these five procedures. Relative to E19, the reductions are 0.9068\% and 1.8262\%; relative to E21 at 99\%, the reduction is only 0.0165\%. The latter difference motivates an explicit assessment of inferential feasibility. Archived block-resampling experiments suggest that joint confirmation of the six benchmark comparisons would have low power under the observed historical effects. Exploratory variance diagnostics likewise suggest limited scope for the tested auxiliary controls. The results distinguish numerical ranking from independent evidence of predictive superiority and illustrate the importance of effect magnitude and temporal dependence when assessing incremental improvements in extreme-quantile forecasting. No prospective confirmation is claimed.
+\end{abstract}
+\noindent\textbf{Keywords:} Bitcoin; Value-at-Risk; extreme value theory; high-frequency volatility; quantile forecasting; statistical power.
+\section{Introduction}
+Bitcoin trades continuously, making short-horizon loss quantiles relevant to monitoring exposure. The challenge is to represent changing conditional dispersion and tail behavior without relying solely on a fixed unconditional loss distribution.
+Conditional volatility and quantile models offer complementary approaches to this problem. CAViaR directly models conditional quantiles \cite{engle2004}, whereas conditional extreme-value methods combine volatility filtering and tail estimation \cite{mcneil2000}.
+Dynamic tail modeling for Bitcoin is not new: Ke et al.\ \cite{ke2022} investigate dynamic POT, while intraday conditional EVT and intensity-based approaches have also been reported. Consequently, the present work is an empirical assessment of a particular frequency-update mechanism, not a claim to have invented dynamic EVT.
+Our question is whether a fixed high-frequency scale combined with dynamic exceedance frequency yields incremental predictive accuracy at four-hour horizons, and whether the resulting gains are sufficiently large to support independent confirmation.
+The contribution is a paired historical comparison, a transparent sensitivity analysis and a conditional assessment of detectability. The sensitivity variant was selected after historical inspection; the resulting evidence is exploratory.
+\section{Related work and scope}
+Prior work on realized POT \cite{bee2019}, dynamic Bitcoin tails \cite{ke2022} and discrete-time extreme-event modeling \cite{bien2026} constrains novelty claims. The archived literature audit identifies four inaccessible full texts and an outstanding modern SPOT/RPOT benchmark. Strong dependence in forecast loss differentials complicates predictive-accuracy inference \cite{coroneo2025}. A complete novelty assessment remains necessary.
+\section{Methodology}
+Let $L_t=-10^4\log(P_{t+4h}/P_t)$ denote the four-hour loss in basis points and $s_t>0$ the frozen high-frequency scale. The standardized loss is $Z_t=L_t/s_t$. For threshold $u$ and exceedance probability $p_t$, the conditional excess distribution is generalized Pareto with scale $\beta$ and shape $\xi$.
+The archived E22-S specification uses $u=1.12968644699$, $p_0=0.100103199174$, $\beta=0.743243342274$, $\xi=0.113431679823$ (rounded for display). Its frequency state is
+\begin{align}
+p_t&=\operatorname{logit}^{-1}(\operatorname{logit}(p_0)+a_t),\\
+a_{t+1}&=\operatorname{clip}_{[-1.5,1.5]}
+[2^{-1/6}a_t+0.30(\mathbf1\{Z_t>u\}-p_t)].
+\end{align}
+The state is initialized at zero and updated after the loss is observed. Severity parameters remain fixed. For confidence level $c$, the forecast is
+\[
+q_{c,t}=s_t\begin{cases}
+Q_B(c/(1-p_t)),&c\leq1-p_t,\\
+u+\frac{\beta}{\xi}[(p_t/(1-c))^\xi-1],&c>1-p_t,
+\end{cases}
+\]
+where $Q_B$ is the empirical body quantile function with linear interpolation. The zero-shape limit uses $\beta\log(p_t/(1-c))$. The scale specification is the archived HF empirical variant with strength 1 and elasticity 0.8. Its complete coefficient-level derivation must be recovered from the frozen E19 implementation before submission.
+\section{Data and experimental design}
+BTCUSDT spot five-minute observations are aggregated into nonoverlapping four-hour UTC bars. Development comprises 3,960 bars from January 2023 through December 2024, with documented exclusions; six expanding validation windows yield 2,154 development targets. The retrospective evaluation contains 3,564 historical, 546 extension and 144 December origins. The continuous state replay comprises 4,380 bars, including 126 unscored bars. The historical outcomes were used in candidate selection and are not an independent confirmation sample.
+The quantile score is $S_c(L,q)=(L-q)(c-\mathbf1\{L<q\})$. Positive paired differentials $d_{j,c,t}=S_c(L_t,q_{j,c,t})-S_c(L_t,q_{S,c,t})$ favor E22-S.
+\section{Historical predictive performance}
+\begin{table}[ht]\centering
+\caption{Mean pinball loss (basis points), 4,254 common historical origins. Bold denotes the descriptive minimum among these five models.}
+\begin{tabular}{lrr}\toprule Model&95\%&99\%\\\midrule
+E22-S&\textbf{10.578425}&\textbf{3.463176}\\
+E22-A10&10.601334&3.544677\\
+E19&10.675230&3.527596\\
+E20&10.652288&3.469215\\
+E21&10.677017&3.463748\\\bottomrule
+\end{tabular}
+\end{table}
+Relative gains against E19, E20 and E21 are respectively 0.906819\%, 0.693401\% and 0.923409\% at 95\%, and 1.826179\%, 0.174080\% and 0.016523\% at 99\%. These rankings are descriptive. The complete earlier benchmark requires a separate comparable-calendar audit.
+\section{Ablation and calibration}
+On the sensitivity scale, static A00 yields 10.672986 and 3.506008, compared with 10.578425 and 3.463176 for dynamic A10. This is a descriptive comparison of frequency adaptation with fixed severity. The severity update collapsed to zero during development, so severity ablations are structurally identical rather than evidence against every dynamic severity model.
+E22-S records 231 and 54 exceedances, versus nominal expectations of 212.7 and 42.54. E21 records 226 and 52; E20 records 224 and 51. Thus lower quantile loss does not imply better coverage. No independent calibration claim is made.
+\section{Statistical inference and power}
+The original proposed family comprises six one-sided tests against E19--E21 at both levels with Holm adjustment. The prospective procedure remains inactive; no confirmatory $p$-values exist. The archived calibrated simulation uses 5,000 replicates and a 42-bar block baseline. The worst partial-null rejection rate reaches 5.66\%, so final size certification remains outstanding.
+\begin{table}[ht]\centering
+\caption{Conditional planning results under historical effects; not observed future performance. MDE denotes common improvement over the strongest rival at each level for 80\% joint power.}
+\begin{tabular}{rrrr}\toprule Years&Origins&Joint power (\%)&MDE (\%)\\\midrule
+1&2184&0.24&3.039\\
+3&6552&0.80&1.868\\
+5&10920&0.82&1.393\\
+10&21840&1.96&0.935\\
+30&65520&2.58&0.492\\\bottomrule
+\end{tabular}
+\end{table}
+The long horizons are illustrative stress calculations, not recommended study durations. The historical 99\% gain against E21 is only 0.000572313 basis points of score.
+\section{Exploratory variance diagnostics}
+The archived P3 report gives a calendar-aware Bartlett HAC(41) long-run variance of 1.721304 and historical standard error 0.020115. A normal one-sided approximation for 80\% marginal power at the historical effect requires a standard error near 0.000230. At 10,920 future origins the implied variance reduction is approximately 99.9664\%.
+The reported full-sample projection on scale, dynamic exceedance probability and dynamic-minus-static quantile reduces HAC(41) variance by 0.6666\%. This is an exploratory oracle projection, not a validated control-variate estimator. Independent reproduction of this diagnostic is pending and the numbers must be verified before publication.
+\section{Discussion and limitations}
+The sensitivity variant improves the historical quantile score at both levels relative to the focal benchmarks, but the closest competitor at 99\% is practically difficult to distinguish under the archived power scenarios. Neither a numerical minimum nor failure to reject establishes superiority or equivalence. The single asset, fixed horizon, retrospective selection, uncertain regime stability, outstanding modern benchmarks and incomplete full-text literature access limit the scope of the evidence. The proposed margin of practical relevance has not been economically validated.
+\section{Conclusion}
+Dynamic exceedance-frequency calibration on a high-frequency scale yields favorable descriptive results for E22-S. The observed gains are small relative to the uncertainty of paired losses, particularly at 99\%. The archived feasibility analysis therefore supports transparent reporting of incremental gains and their inferential limits rather than a claim of confirmed superiority.
+\section*{Data and code availability}
+Archived code, forecasts, protocols and diagnostics are available at \url{https://github.com/jassan-bit/modelos_econometricos}. This draft is based on archived reports; a clean-clone reproduction and final editorial audit remain pending.
+\bibliographystyle{plain}
+\bibliography{REFERENCES}
+\end{document}
