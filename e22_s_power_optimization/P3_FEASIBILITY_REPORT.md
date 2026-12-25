@@ -1,0 +1,9 @@
+# P3 executed — historical diagnostic
+4254 aligned origins, exact realized loss match, reconstructed E22-S 99 pinball matches archive. Uploaded files read with restricted Parquet decoder (Thrift compact metadata, Zstd, dictionary RLE; standard pyarrow unavailable). Pilot Git blob a90c093e575d002839eb608f122a522c58f90bea; sensitivity d204dbeba1b3dd6ace369d76edf3782d60830794. SHA256 pilot 324699ace2e53b77194d6ce40638a3750e61e78e75af2543b9cdd4442c54ffa3; sensitivity bc9e9fb05134f7c2d1ba8a4aa9dffae66f326ecfb6df02acb3fff81fd0438556. No full rival archive audit.
+Mean E21_99 differential .0005723130526129545, marginal variance 2.1586252240766295, candidate pinball 3.4631761041852864. Calendar-aware Bartlett HAC centered over scored origins, zeros at missing slots, denominator n. Controls standardized scale_bp, p_dynamic, A10_q99-A00_q99. Full historical sample oracle linear projection via pseudoinverse of HAC covariance; NOT validated control variate estimator, no known population means, no confirmatory p-values.
+lag,original_lrv,oracle_residual_lrv,reduction_pct
+17,1.7211961348449831,1.7174789150649188,.2159672395731449
+41,1.721303987323882,1.7098298336652311,.6665965885833902
+83,1.820518061263308,1.8030180977586874,.9612628337494766
+167,1.9163676362232236,1.9009454329815436,.8047622465631954
+HAC41 historical SE .02011546352689174. Required variance reduction under normal marginal 80% power approximation at n=1092/2184/4368/6552/10920: 99.996639/99.993278/99.986556/99.979834/99.966390 percent. Tested controls fall far short. Stop gate: do not initiate P4-P10 or new simulations on basis of these controls. This does not establish impossibility for every conceivable estimator. E22-S remains numerical candidate, E23 suspended, zero Colab credits and no model changes. No prospective data.
