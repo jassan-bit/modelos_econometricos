@@ -4,7 +4,12 @@ import argparse
 import numpy as np
 import pandas as pd
 from engine import ROOT, C, loss, load_json
-from e19.run import input_data
+def input_data(prices=False):
+    if prices:
+        from e19.run import input_data as original
+        return original(True)
+    return pd.concat([pd.read_parquet(ROOT/'e19/development.parquet')] +
+                     [pd.read_parquet(p) for p in sorted((ROOT/'e19/inputs').glob('bars_*.parquet'))])
 from e18.independent import WINDOWS, _calendar
 from e21.model import predict, synthetic
 import infer
