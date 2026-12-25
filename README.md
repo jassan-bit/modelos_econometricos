@@ -2,6 +2,12 @@
 
 [**Informe en PDF**](docs/Paper5_VaR_Bitcoin.pdf) · [Informe completo](docs/resultados.md) · [Métodos y ecuaciones](docs/T03_models.md) · [Calendario](audit/T02_partitions.csv) · [Cuaderno](Paper5.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/jassan-bit/modelos_econometricos/blob/main/Paper5.ipynb)
 
+## Extensión E19 · Estacionalidad y riesgo intradía
+
+[Resultados de E19](e19/README.md) · [Suplemento PDF](e19/E19.pdf) · [Seis contrastes](e19/results/pairs.csv) · [Cuaderno](e19/E19.ipynb)
+
+En el calendario original, E19 obtuvo la pérdida más baja de los 21 procedimientos en los dos niveles. Al 95 % superó a E18, E17 y E16-EQ tras Holm. Al 99 % las mejoras no fueron significativas y se registraron 49 excedencias frente a 35,64 esperadas. En los dos periodos posteriores no se verificó superioridad. El estudio es retrospectivo.
+
 ## Extensión E18 · Un procedimiento para cada nivel de VaR
 
 [Pruebas de significación](e18/significancia/README.md) · [Resultados de E18](e18/README.md) · [Suplemento PDF](e18/E18.pdf) · [Comparación con los 19 rivales](e18/results/comparison.png) · [Cuaderno](e18/E18.ipynb)
