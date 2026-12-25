@@ -180,7 +180,7 @@ def check(out):
     _require(cuts.shape==(2,) and np.isfinite(cuts).all() and 0.<cuts[0]<cuts[1],
              "Invalid frozen volatility cutoffs")
     parts = ["historical","extension"]
-    if (out/"december_panel.parquet").is_file():
+    if (out/"december_panel.parquet").exists():
         parts.append("december")
     return {part:_sample(
         part, pd.read_parquet(out/f"{part}_panel.parquet"),
