@@ -1,0 +1,9 @@
+{
+ "n_fit": 3960,
+ "all_parameters_equal": true,
+ "scored_test": 3564,
+ "scored_validation": 2154,
+ "n_procedures": 16,
+ "test_first": "2025-01-01 00:00:00+00:00",
+ "test_last": "2026-08-24 20:00:00+00:00"
+}
