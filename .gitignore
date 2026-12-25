@@ -1,0 +1,7 @@
+.raw/
+.local/
+__pycache__/
+*.pyc
+*.so
+.env*
+.ipynb_checkpoints/

@@ -1,0 +1,12 @@
+{
+  "registered_utc":"2026-12-25","instrument":"BTCUSDT Binance spot",
+  "data_source":"https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/",
+  "start_month":"2017-08","last_closed_month":"2026-11","interval_minutes":5,"h_hours":4,
+  "split_key":"start of target bar UTC, upper endpoint excluded",
+  "validation_blocks":["2023-12-01","2024-03-01","2024-06-01","2024-09-01","2024-12-01"],
+  "test":["2024-12-01","2026-12-01"],"seed":42,"levels":[0.95,0.99],
+  "principals":[0,1,2,3,4,6,7,8,9,10],"additional":[5,11,12,13,14],
+  "components":[0,3,6,9,10],"bootstrap":{"B":4999,"block":42,"sensitivity":[18,84]},
+  "HAC_lags":41,"alpha":0.05,"POT":[0.90,0.875,0.925],"min_excess":100,
+  "economic_gain_bp":0.1,"regime_train_percentiles":[0.5,0.9]
+}
