@@ -1,0 +1,202 @@
+{
+ "historical": {
+  "origins": 3564,
+  "calendar_gap_bars": 42,
+  "e20_records": 7128,
+  "e20_crossings": 0,
+  "rankings_verified": 44,
+  "comparisons_verified": 8,
+  "unique_comparisons": 6,
+  "holm_wins": 3,
+  "all_eight_favorable": false,
+  "holm6_unique_wins": 2,
+  "levels": {
+   "0.95": {
+    "e20_rank": 2,
+    "e20_pinball_bp": 10.11953208135848,
+    "e20_exceptions": 180,
+    "rate": 0.050505050505050504,
+    "best": [
+     "E19"
+    ],
+    "favorable_rivals": [
+     "E18",
+     "E17",
+     "E16-EQ"
+    ],
+    "adverse_rivals": [],
+    "bilateral_wins": [
+     "E18",
+     "E17",
+     "E16-EQ"
+    ]
+   },
+   "0.99": {
+    "e20_rank": 2,
+    "e20_pinball_bp": 3.263400001888246,
+    "e20_exceptions": 42,
+    "rate": 0.011784511784511785,
+    "best": [
+     "E19"
+    ],
+    "favorable_rivals": [],
+    "adverse_rivals": [],
+    "bilateral_wins": []
+   }
+  },
+  "max_abs_error": {
+   "var_bp": 0.0,
+   "pinball_bp": 0.0,
+   "pinball_mean_bp": 0.0,
+   "exceptions": 0.0,
+   "rate": 0.0,
+   "rank": 0.0,
+   "mean_var_bp": 2.6716406864579767e-12,
+   "expected": 0.0,
+   "QSS": 0.0,
+   "gain_E0_pct": 0.0,
+   "error_pp": 0.0,
+   "crossings": 0.0,
+   "p_reverse": 2.220446049250313e-16,
+   "rival_bp": 4.440892098500626e-16,
+   "E20_bp": 0.0,
+   "gain_bp": 0.0,
+   "gain_pct": 8.881784197001252e-15,
+   "dm": 2.6645352591003757e-15,
+   "p_one": 2.220446049250313e-16,
+   "p_two": 4.440892098500626e-16,
+   "holm8": 3.3306690738754696e-16,
+   "holm8_two": 3.885780586188048e-16,
+   "holm8_reverse": 2.7755575615628914e-16,
+   "holm6": 2.220446049250313e-16
+  }
+ },
+ "extension": {
+  "origins": 546,
+  "calendar_gap_bars": 0,
+  "e20_records": 1092,
+  "e20_crossings": 0,
+  "rankings_verified": 44,
+  "comparisons_verified": 8,
+  "unique_comparisons": 6,
+  "holm_wins": 0,
+  "all_eight_favorable": false,
+  "holm6_unique_wins": 0,
+  "levels": {
+   "0.95": {
+    "e20_rank": 2,
+    "e20_pinball_bp": 9.964757270791127,
+    "e20_exceptions": 26,
+    "rate": 0.047619047619047616,
+    "best": [
+     "E19"
+    ],
+    "favorable_rivals": [],
+    "adverse_rivals": [],
+    "bilateral_wins": []
+   },
+   "0.99": {
+    "e20_rank": 5,
+    "e20_pinball_bp": 3.6180290892970395,
+    "e20_exceptions": 6,
+    "rate": 0.01098901098901099,
+    "best": [
+     "E17"
+    ],
+    "favorable_rivals": [],
+    "adverse_rivals": [],
+    "bilateral_wins": []
+   }
+  },
+  "max_abs_error": {
+   "var_bp": 0.0,
+   "pinball_bp": 0.0,
+   "pinball_mean_bp": 0.0,
+   "exceptions": 0.0,
+   "rate": 0.0,
+   "rank": 0.0,
+   "mean_var_bp": 1.2505552149377763e-12,
+   "expected": 0.0,
+   "QSS": 0.0,
+   "gain_E0_pct": 0.0,
+   "error_pp": 0.0,
+   "crossings": 0.0,
+   "p_reverse": 2.220446049250313e-16,
+   "rival_bp": 1.7763568394002505e-15,
+   "E20_bp": 1.7763568394002505e-15,
+   "gain_bp": 0.0,
+   "gain_pct": 1.3766765505351941e-14,
+   "dm": 6.661338147750939e-16,
+   "p_one": 2.220446049250313e-16,
+   "p_two": 4.440892098500626e-16,
+   "holm8": 2.220446049250313e-16,
+   "holm8_two": 3.3306690738754696e-16,
+   "holm8_reverse": 0.0,
+   "holm6": 3.608224830031759e-16
+  }
+ },
+ "december": {
+  "origins": 144,
+  "calendar_gap_bars": 0,
+  "e20_records": 288,
+  "e20_crossings": 0,
+  "rankings_verified": 44,
+  "comparisons_verified": 8,
+  "unique_comparisons": 6,
+  "holm_wins": 0,
+  "all_eight_favorable": false,
+  "holm6_unique_wins": 0,
+  "levels": {
+   "0.95": {
+    "e20_rank": 19,
+    "e20_pinball_bp": 26.444884347663905,
+    "e20_exceptions": 18,
+    "rate": 0.125,
+    "best": [
+     "E10"
+    ],
+    "favorable_rivals": [],
+    "adverse_rivals": [],
+    "bilateral_wins": []
+   },
+   "0.99": {
+    "e20_rank": 19,
+    "e20_pinball_bp": 7.998891973656918,
+    "e20_exceptions": 3,
+    "rate": 0.020833333333333332,
+    "best": [
+     "E11"
+    ],
+    "favorable_rivals": [],
+    "adverse_rivals": [],
+    "bilateral_wins": []
+   }
+  },
+  "max_abs_error": {
+   "var_bp": 0.0,
+   "pinball_bp": 0.0,
+   "pinball_mean_bp": 0.0,
+   "exceptions": 0.0,
+   "rate": 0.0,
+   "rank": 0.0,
+   "mean_var_bp": 3.410605131648481e-13,
+   "expected": 0.0,
+   "QSS": 0.0,
+   "gain_E0_pct": 0.0,
+   "error_pp": 0.0,
+   "crossings": 0.0,
+   "p_reverse": 1.1102230246251565e-16,
+   "rival_bp": 3.552713678800501e-15,
+   "E20_bp": 3.552713678800501e-15,
+   "gain_bp": 0.0,
+   "gain_pct": 1.5987211554602254e-14,
+   "dm": 4.440892098500626e-16,
+   "p_one": 1.1102230246251565e-16,
+   "p_two": 2.220446049250313e-16,
+   "holm8": 7.771561172376096e-16,
+   "holm8_two": 2.220446049250313e-16,
+   "holm8_reverse": 2.220446049250313e-16,
+   "holm6": 1.1102230246251565e-16
+  }
+ }
+}
