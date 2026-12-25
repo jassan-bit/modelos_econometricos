@@ -1,0 +1,9 @@
+E0 OK
+E2 OK
+E3 OK
+E4 OK
+E5 OK
+E6 OK
+E7 OK
+E13 OK
+{"models": ["E1", "E8", "E9", "E10", "E11", "E12", "E14", "E14C"], "synthetic_seed": 42, "train": 2600, "evaluation": 240, "truncations_per_model": 3, "status": "ok"}

@@ -1,0 +1,23 @@
+,different_open,different_high,different_low,different_close,volume_error
+2017-08-19 16:00:00+00:00,True,False,False,False,False
+2017-08-20 00:00:00+00:00,True,False,False,False,False
+2017-08-27 12:00:00+00:00,True,False,False,False,False
+2017-08-28 04:00:00+00:00,True,False,False,False,False
+2017-08-30 16:00:00+00:00,True,False,False,False,False
+2017-09-01 20:00:00+00:00,True,False,False,False,False
+2017-09-04 00:00:00+00:00,True,False,False,False,False
+2017-09-08 08:00:00+00:00,True,False,False,False,False
+2017-10-09 08:00:00+00:00,True,False,False,False,False
+2017-10-20 00:00:00+00:00,True,False,False,False,False
+2017-12-04 08:00:00+00:00,False,False,False,False,True
+2018-02-05 08:00:00+00:00,False,False,False,False,True
+2018-02-07 04:00:00+00:00,False,False,False,False,True
+2018-03-04 12:00:00+00:00,False,False,False,False,True
+2018-03-20 00:00:00+00:00,False,False,False,False,True
+2018-06-20 00:00:00+00:00,False,False,False,False,True
+2018-09-05 08:00:00+00:00,False,False,False,False,True
+2021-01-21 08:00:00+00:00,False,False,False,False,True
+2021-04-22 00:00:00+00:00,False,False,False,False,True
+2021-04-23 00:00:00+00:00,False,False,False,False,True
+2021-09-23 00:00:00+00:00,False,False,False,False,True
+2022-04-13 04:00:00+00:00,False,False,False,False,True
