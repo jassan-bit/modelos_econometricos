@@ -2,6 +2,12 @@
 
 [**Informe en PDF**](docs/Paper5_VaR_Bitcoin.pdf) · [Informe completo](docs/resultados.md) · [Métodos y ecuaciones](docs/T03_models.md) · [Calendario](audit/T02_partitions.csv) · [Cuaderno](Paper5.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/jassan-bit/modelos_econometricos/blob/main/Paper5.ipynb)
 
+## Extensión E17 · Pesos por régimen de volatilidad
+
+[Resultados E17](e17/README.md) · [Suplemento PDF](e17/E17.pdf) · [Contrastes frente a E16-EQ](e17/results/vs_E16_EQ.csv) · [Cuaderno](e17/E17.ipynb)
+
+E17 ocupó el primer puesto al 95 % en el calendario original y al 99 % en septiembre–noviembre de 2026. Mejoró numéricamente frente a E16-EQ en cuatro de las seis comparaciones, sin diferencias significativas tras Holm. Del 1 al 24 de diciembre, ambos modelos registraron 18 excedencias en 144 pronósticos al 95 %, una frecuencia del 12,5 %.
+
 ## Extensión E16
 
 [Resultados de E16 y E16-EQ](e16/README.md) · [Suplemento PDF](e16/E16.pdf) · [Cuaderno de reproducción](e16/E16.ipynb)
