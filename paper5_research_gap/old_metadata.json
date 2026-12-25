@@ -1,0 +1,212 @@
+[
+  {
+    "id": "R01",
+    "title": "Assessing the accuracy of exponentially weighted moving average models for Value-at-Risk and Expected Shortfall of crypto portfolios",
+    "journal": "Quantitative Finance",
+    "doi": "10.1080/14697688.2022.2159505",
+    "source": "https://www.tandfonline.com/doi/full/10.1080/14697688.2022.2159505"
+  },
+  {
+    "id": "R02",
+    "title": "Re-examining Bitcoin volatility: a CAViaR-based approach",
+    "journal": "Emerging Markets Finance and Trade",
+    "doi": "10.1080/1540496X.2021.1873127",
+    "source": "https://researchportal.port.ac.uk/en/publications/re-examining-bitcoin-volatility-a-caviar-based-approach/"
+  },
+  {
+    "id": "R03",
+    "title": "Regime changes in Bitcoin GARCH volatility dynamics",
+    "journal": "Finance Research Letters",
+    "doi": "10.1016/j.frl.2018.08.009",
+    "source": "https://www.sciencedirect.com/science/article/pii/S1544612318303970"
+  },
+  {
+    "id": "R04",
+    "title": "Forecasting value-at-risk for cryptocurrencies",
+    "journal": "International Review of Finance",
+    "doi": "10.1111/irfi.70029",
+    "source": "https://onlinelibrary.wiley.com/doi/10.1111/irfi.70029"
+  },
+  {
+    "id": "R05",
+    "title": "Bitcoin returns and risk: A general GARCH and GAS analysis",
+    "journal": "Finance Research Letters",
+    "doi": "10.1016/j.frl.2018.09.014",
+    "source": "https://www.sciencedirect.com/science/article/abs/pii/S1544612318304859"
+  },
+  {
+    "id": "R06",
+    "title": "Forecasting Value-at-Risk of Cryptocurrencies with RiskMetrics type models",
+    "journal": "Research in International Business and Finance",
+    "doi": "10.1016/j.ribaf.2020.101259",
+    "source": "https://www.sciencedirect.com/science/article/pii/S0275531920301240"
+  },
+  {
+    "id": "R07",
+    "title": "Extreme value analysis of high-frequency cryptocurrencies",
+    "journal": "High Frequency",
+    "doi": "10.1002/hf2.10032",
+    "source": "https://onlinelibrary.wiley.com/doi/full/10.1002/hf2.10032"
+  },
+  {
+    "id": "R08",
+    "title": "Forecasting tail risk for Bitcoin: A dynamic peak over threshold approach",
+    "journal": "Finance Research Letters",
+    "doi": "10.1016/j.frl.2022.103086",
+    "source": "https://www.sciencedirect.com/science/article/abs/pii/S1544612322003129"
+  },
+  {
+    "id": "R09",
+    "title": "Intraday Risk Management of Cryptocurrency Returns During 2020–2021 Upsurge: A Conditional EVT Approach",
+    "journal": "Business Perspectives and Research",
+    "doi": "10.1177/22785337221148878",
+    "source": "https://journals.sagepub.com/doi/10.1177/22785337221148878"
+  },
+  {
+    "id": "R10",
+    "title": "Joint Extreme Value-at-Risk and Expected Shortfall Dynamics with a Single Integrated Tail Shape Parameter",
+    "journal": "Journal of Business & Economic Statistics",
+    "doi": "10.1080/07350015.2026.2619541",
+    "source": "https://www.tandfonline.com/doi/full/10.1080/07350015.2026.2619541"
+  },
+  {
+    "id": "R11",
+    "title": "Jointly forecasting the value-at-risk and expected shortfall of Bitcoin with a regime-switching CAViaR model",
+    "journal": "Finance Research Letters",
+    "doi": "10.1016/j.frl.2022.102826",
+    "source": "https://www.sciencedirect.com/science/article/pii/S1544612322001258"
+  },
+  {
+    "id": "R12",
+    "title": "On the factors of Bitcoin’s value at risk",
+    "journal": "Financial Innovation",
+    "doi": "10.1186/s40854-021-00297-3",
+    "source": "https://link.springer.com/article/10.1186/s40854-021-00297-3"
+  },
+  {
+    "id": "R13",
+    "title": "Forecasting volatility and value-at-risk for cryptocurrency using GARCH-type models: the role of the probability distribution",
+    "journal": "Applied Economics Letters",
+    "doi": "10.1080/13504851.2023.2208824",
+    "source": "https://www.tandfonline.com/doi/abs/10.1080/13504851.2023.2208824"
+  },
+  {
+    "id": "R14",
+    "title": "Long Memory in the Volatility of Selected Cryptocurrencies: Bitcoin, Ethereum and Ripple",
+    "journal": "Journal of Risk and Financial Management",
+    "doi": "10.3390/jrfm13060107",
+    "source": "https://openaccess.marmara.edu.tr/entities/publication/fc5c0820-03d9-46ac-a247-78f8e27cca91"
+  },
+  {
+    "id": "R15",
+    "title": "Value at Risk long memory volatility models with heavy-tailed distributions for cryptocurrencies",
+    "journal": "Frontiers in Applied Mathematics and Statistics",
+    "doi": "10.3389/fams.2025.1567626",
+    "source": "https://www.frontiersin.org/journals/applied-mathematics-and-statistics/articles/10.3389/fams.2025.1567626/full"
+  },
+  {
+    "id": "R16",
+    "title": "Forecasting the Risk of Cryptocurrencies: Comparison and Combination of GARCH and Stochastic Volatility Models",
+    "journal": "Journal of Time Series Econometrics",
+    "doi": "10.1515/jtse-2023-0039",
+    "source": "https://www.degruyterbrill.com/document/doi/10.1515/jtse-2023-0039/html"
+  },
+  {
+    "id": "R17",
+    "title": "Tail risk in Bitcoin under the Basel framework",
+    "journal": "Finance Research Letters",
+    "doi": "10.1016/j.frl.2025.108528",
+    "source": "https://www.sciencedirect.com/science/article/pii/S1544612325017829"
+  },
+  {
+    "id": "R18",
+    "title": "Quantile prediction for Bitcoin returns using financial assets’ realized measures",
+    "journal": "Finance Research Letters",
+    "doi": "10.1016/j.frl.2023.103843",
+    "source": "https://www.sciencedirect.com/science/article/pii/S1544612323002167"
+  },
+  {
+    "id": "R19",
+    "title": "Bitcoin volatility modeling with realized measures and jump dynamics",
+    "journal": "Economic Modelling",
+    "doi": "10.1016/j.econmod.2026.107615",
+    "source": "https://www.sciencedirect.com/science/article/abs/pii/S0264999326001446"
+  },
+  {
+    "id": "R20",
+    "title": "A comparison of methods for forecasting value at risk and expected shortfall of cryptocurrencies",
+    "journal": "Journal of Forecasting",
+    "doi": "10.1002/for.2929",
+    "source": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/for.2929"
+  },
+  {
+    "id": "R21",
+    "title": "Forecasting Bitcoin risk measures: A robust approach",
+    "journal": "International Journal of Forecasting",
+    "doi": "10.1016/j.ijforecast.2019.01.003",
+    "source": "https://www.sciencedirect.com/science/article/abs/pii/S0169207019300184"
+  },
+  {
+    "id": "R22",
+    "title": "Value-at-Risk and Expected Shortfall for the major digital currencies",
+    "journal": "arXiv (preprint)",
+    "doi": "10.48550/arXiv.1708.09343",
+    "source": "https://arxiv.org/abs/1708.09343"
+  },
+  {
+    "id": "R23",
+    "title": "Modelling volatility of cryptocurrencies using Markov-Switching GARCH models",
+    "journal": "Research in International Business and Finance",
+    "doi": "10.1016/j.ribaf.2018.12.009",
+    "source": "https://bura.brunel.ac.uk/handle/2438/17274"
+  },
+  {
+    "id": "R24",
+    "title": "CAViaR: Conditional Autoregressive Value at Risk by Regression Quantiles",
+    "journal": "Journal of Business & Economic Statistics",
+    "doi": "10.1198/073500104000000370",
+    "source": "https://www.tandfonline.com/doi/abs/10.1198/073500104000000370"
+  },
+  {
+    "id": "R25",
+    "title": "Estimation of tail-related risk measures for heteroscedastic financial time series: an extreme value approach",
+    "journal": "Journal of Empirical Finance",
+    "doi": "10.1016/S0927-5398(00)00012-8",
+    "source": "https://www.scienceopen.com/document?vid=61b60fc9-e1c1-41ea-98fa-998ec7c060d8"
+  },
+  {
+    "id": "R26",
+    "title": "A parsimonious quantile regression model to forecast day-ahead value-at-risk",
+    "journal": "Finance Research Letters",
+    "doi": "10.1016/j.frl.2015.12.006",
+    "source": "https://www.sciencedirect.com/science/article/pii/S1544612315001385"
+  },
+  {
+    "id": "R27",
+    "title": "Estimating Value at Risk and Expected Shortfall Using Expectiles",
+    "journal": "Journal of Financial Econometrics",
+    "doi": "10.1093/jjfinec/nbn001",
+    "source": "https://doi.org/10.1093/jjfinec%2Fnbn001"
+  },
+  {
+    "id": "R28",
+    "title": "Quantiles as optimal point forecasts",
+    "journal": "International Journal of Forecasting",
+    "doi": "10.1016/j.ijforecast.2009.12.015",
+    "source": "https://www.sciencedirect.com/science/article/pii/S0169207010000063"
+  },
+  {
+    "id": "R29",
+    "title": "Evaluation and Combination of Conditional Quantile Forecasts",
+    "journal": "Journal of Business & Economic Statistics",
+    "doi": "10.1198/073500105000000018",
+    "source": "https://www.tandfonline.com/doi/abs/10.1198/073500105000000018"
+  },
+  {
+    "id": "R30",
+    "title": "Comparing Predictive Accuracy",
+    "journal": "Journal of Business & Economic Statistics",
+    "doi": "10.1080/07350015.1995.10524599",
+    "source": "https://www.scilit.com/publications/ae54db448263ada6442cfaa5b4c5842e"
+  }
+]

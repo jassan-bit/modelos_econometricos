@@ -1,0 +1,1882 @@
+[
+  {
+    "path": ".gitignore",
+    "sha": "604823b1672aee3f108cc41bf7643e6db8eba201",
+    "size": 71
+  },
+  {
+    "path": "Paper5.ipynb",
+    "sha": "5d42cf641bc88b401ad7756e1cac8291886c5dbb",
+    "size": 10877
+  },
+  {
+    "path": "README.md",
+    "sha": "d753cdeda6aae58479608c406c3a93969d897027",
+    "size": 13750
+  },
+  {
+    "path": "SHA256SUMS",
+    "sha": "6ed0ba458d8a893da9b29d042c7336828a63cbb1",
+    "size": 30865
+  },
+  {
+    "path": "audit/T02_partitions.csv",
+    "sha": "9dfbbd9fbcd4cfc5214a74cbf4f2dae8056437e8",
+    "size": 1393
+  },
+  {
+    "path": "audit/calendar_alignment.csv",
+    "sha": "8c73c594c70a86216ebeab7aedc4f24ac52285bf",
+    "size": 1051
+  },
+  {
+    "path": "audit/compiler.txt",
+    "sha": "cbf15e0a233af809e93b7421caf695e5afcfd50d",
+    "size": 30
+  },
+  {
+    "path": "audit/eligibility.csv.gz",
+    "sha": "284acabbbec723c0ef3962ebda6c338e1751cbf5",
+    "size": 22913
+  },
+  {
+    "path": "audit/gaps_5m.csv",
+    "sha": "76c1852246fb237fcc4a918eb1c03e7cebd6b628",
+    "size": 72
+  },
+  {
+    "path": "audit/inference_selftest.log",
+    "sha": "444dbd87ac57a84dbbbe8941d6699dc1a0feb4a4",
+    "size": 132
+  },
+  {
+    "path": "audit/invalid_5m.csv",
+    "sha": "5f072373f652c938d003da0cfa8600b9881e91e2",
+    "size": 39
+  },
+  {
+    "path": "audit/notebook.json",
+    "sha": "6b511ec6f2f6352c1ac2446a7f43def7517d3bfb",
+    "size": 1180
+  },
+  {
+    "path": "audit/notebook.log",
+    "sha": "f53830f37bd71e67600bc34cfb3c0d99f5d2b93c",
+    "size": 8844
+  },
+  {
+    "path": "audit/offgrid_4h.csv",
+    "sha": "099c31dba0c4460fcef872ce09b70b732c19b54a",
+    "size": 13
+  },
+  {
+    "path": "audit/offgrid_5m.csv",
+    "sha": "099c31dba0c4460fcef872ce09b70b732c19b54a",
+    "size": 13
+  },
+  {
+    "path": "audit/ohlcv_differences.csv",
+    "sha": "f9e72588ddb919a0ca41e052a7daa677b781b7e4",
+    "size": 74
+  },
+  {
+    "path": "audit/omitted_bars.csv",
+    "sha": "db8c268e08ca2dafd540244d5a438dec3fa0ca3d",
+    "size": 37117
+  },
+  {
+    "path": "audit/prefix.json",
+    "sha": "fb4a9b6f2c6690e1710f595f00a0abb56da39fdf",
+    "size": 316
+  },
+  {
+    "path": "audit/quality.json",
+    "sha": "7d66f78e1e4bb59e1f8054fb56bb73b6b7f525c7",
+    "size": 491
+  },
+  {
+    "path": "audit/quality_4h.csv",
+    "sha": "1162b971556e1804c3f5f14c5a15e36dc4704f8f",
+    "size": 3507
+  },
+  {
+    "path": "audit/quality_5m.csv",
+    "sha": "c8477c01623f99c0f12fca5f97fdc43d04c5c166",
+    "size": 3552
+  },
+  {
+    "path": "audit/replay.json",
+    "sha": "0fda98ade49431170e3ba82f2e12b94b08242973",
+    "size": 208
+  },
+  {
+    "path": "audit/replica.log",
+    "sha": "647bec9717ab946d43b90526d985c1c38e75a86f",
+    "size": 7453
+  },
+  {
+    "path": "audit/replica_environment.json",
+    "sha": "b87f469fe7cbd5225594c6e488157bf0d19fad82",
+    "size": 523
+  },
+  {
+    "path": "audit/replication.json",
+    "sha": "1c8f67e9d6ec578b7545838516a09ba8860ba7d9",
+    "size": 814
+  },
+  {
+    "path": "audit/runtime.json",
+    "sha": "46e331955ba43ae90050d4858c59091e27b17f85",
+    "size": 204
+  },
+  {
+    "path": "audit/sources_4h.csv",
+    "sha": "bb7b1acd14a5b6b4459d5564e9c75bd90a5b5660",
+    "size": 8934
+  },
+  {
+    "path": "audit/sources_5m.csv",
+    "sha": "7fabdad477c2c574ed070fadf0e642e97576474d",
+    "size": 8978
+  },
+  {
+    "path": "audit/synthetic.log",
+    "sha": "475289f59c5e9bf44ebda8964cfca0fc6add153e",
+    "size": 216
+  },
+  {
+    "path": "audit/verification.json",
+    "sha": "81d69be9db2f0db51e8ec4c33e7305f8a5186ca3",
+    "size": 2320
+  },
+  {
+    "path": "check_stats.py",
+    "sha": "5d1afca836f32f8f8c44a24b5250b625601aea17",
+    "size": 7949
+  },
+  {
+    "path": "compare_replica.py",
+    "sha": "038f7eb4e75973d5c12735519118eaaaac66ab4e",
+    "size": 1503
+  },
+  {
+    "path": "config/design.json",
+    "sha": "d6358097e466de7c5ecb90c670ad36cdea3a8fca",
+    "size": 1683
+  },
+  {
+    "path": "docs/Paper5_VaR_Bitcoin.pdf",
+    "sha": "0b9e552bb3fb4a02361bc54db1685b4bc3a6dfc4",
+    "size": 230655
+  },
+  {
+    "path": "docs/T03_models.md",
+    "sha": "1ad392bdd5fefc3ca41a33fb9082950e5bcf21fc",
+    "size": 8924
+  },
+  {
+    "path": "docs/estimation.md",
+    "sha": "637f782366072b8ccd9fe82283029a927ce03ef5",
+    "size": 9224
+  },
+  {
+    "path": "docs/infer.md",
+    "sha": "707fbe6e0785395f0eda3a5009708172c7207b3a",
+    "size": 12922
+  },
+  {
+    "path": "docs/plan.md",
+    "sha": "e90dd5602ae5e30b86dcbab3c7d60616f4338f9d",
+    "size": 8852
+  },
+  {
+    "path": "docs/report.py",
+    "sha": "12898f6ba5143cfff576f4ae121fefd1720e4d34",
+    "size": 10894
+  },
+  {
+    "path": "docs/resultados.md",
+    "sha": "b7f51e6e8ca27b98182c244c914b66b19f16143a",
+    "size": 16570
+  },
+  {
+    "path": "docs/tails.md",
+    "sha": "35b9004a451f1e5163e0640cbb21056afcf20875",
+    "size": 11209
+  },
+  {
+    "path": "docs/vol.md",
+    "sha": "bd8124ad40148d6bb730a5732f90cb18f6867ef6",
+    "size": 12425
+  },
+  {
+    "path": "download.py",
+    "sha": "8810575a0329021b3b609f52b2250ca12a82cf6f",
+    "size": 2563
+  },
+  {
+    "path": "e16/E16.ipynb",
+    "sha": "441bf3e363805933f52dc85d6d14008d86705c12",
+    "size": 7763
+  },
+  {
+    "path": "e16/E16.pdf",
+    "sha": "68f232a48457e5b5ec06235fcd79f84661db4e94",
+    "size": 203166
+  },
+  {
+    "path": "e16/README.md",
+    "sha": "74314277b40b19df9cf8b6728518d7c626a0771f",
+    "size": 10098
+  },
+  {
+    "path": "e16/__init__.py",
+    "sha": "8568af86232442642a26838816375516369bafc2",
+    "size": 76
+  },
+  {
+    "path": "e16/extend_data.py",
+    "sha": "a9fa29d4fe7e46fc3617e79158f3b71f6c5dcb95",
+    "size": 9208
+  },
+  {
+    "path": "e16/freeze.json",
+    "sha": "69de65afbe8e4566ec1f3f8783ede8a92a2f7f02",
+    "size": 2651
+  },
+  {
+    "path": "e16/independent.py",
+    "sha": "2ccfce6fc0365b7922bd2f0498d16e2155451fad",
+    "size": 8177
+  },
+  {
+    "path": "e16/lock.py",
+    "sha": "bee556bb7f1323bd0272c72f73b92fdb82d88a36",
+    "size": 3665
+  },
+  {
+    "path": "e16/plan.md",
+    "sha": "5dd83834d2d9dabb241110edf898ef7d169af472",
+    "size": 4550
+  },
+  {
+    "path": "e16/plot.py",
+    "sha": "1b66dd938a12db030fbce68f7f438b009bfaf4d0",
+    "size": 6572
+  },
+  {
+    "path": "e16/replay.py",
+    "sha": "31fbc4a5d2764373da33bef29d62ca52ed3cf353",
+    "size": 4133
+  },
+  {
+    "path": "e16/report.py",
+    "sha": "09b693104d8c830e718dfd16dc169c09dc1a28d6",
+    "size": 8972
+  },
+  {
+    "path": "e16/reproduction.json",
+    "sha": "83b2effb0bac9541ba3c4ceb9eab345c31e6c67b",
+    "size": 469
+  },
+  {
+    "path": "e16/results/ablation.csv",
+    "sha": "c26bbca884c23f85f0adae91876930be6602f470",
+    "size": 1656
+  },
+  {
+    "path": "e16/results/extension_E16.parquet",
+    "sha": "5b15a52780fc9e5e4d1a94d517b52e028ba3aa91",
+    "size": 49902
+  },
+  {
+    "path": "e16/results/extension_base.parquet",
+    "sha": "aa2af6d3af72fb141e92708367e2a69b82239955",
+    "size": 493109
+  },
+  {
+    "path": "e16/results/extension_coverage.csv",
+    "sha": "555c549a9f6d460d86cf6e48a4c4b48548adf7ce",
+    "size": 10605
+  },
+  {
+    "path": "e16/results/extension_equal_E16.parquet",
+    "sha": "e6ddb0b664837c597b79357e49b0f717fb27df7d",
+    "size": 49932
+  },
+  {
+    "path": "e16/results/extension_equal_coverage.csv",
+    "sha": "a62656cb72b59126581afcd347d566878fdd587c",
+    "size": 10612
+  },
+  {
+    "path": "e16/results/extension_equal_gains.pdf",
+    "sha": "2407e6eee664ef50181b4394cffd7cc13d202717",
+    "size": 29077
+  },
+  {
+    "path": "e16/results/extension_equal_gains.png",
+    "sha": "f612d490b0b7e6c80425bfaa3c2d73458f809ba6",
+    "size": 62688
+  },
+  {
+    "path": "e16/results/extension_equal_pairs.csv",
+    "sha": "aefa088e0b316f895f19183c8ec5ac1d4dff5454",
+    "size": 14184
+  },
+  {
+    "path": "e16/results/extension_equal_ranking.csv",
+    "sha": "adee9d0d194b4b2fd0253d81f22f92c6518ae853",
+    "size": 7523
+  },
+  {
+    "path": "e16/results/extension_gains.pdf",
+    "sha": "bb34964bfa681045ed57760f6fc2bd3f11aed61f",
+    "size": 28791
+  },
+  {
+    "path": "e16/results/extension_gains.png",
+    "sha": "1836bc20641d16222989c440ccee7e4fd5340330",
+    "size": 62037
+  },
+  {
+    "path": "e16/results/extension_pairs.csv",
+    "sha": "561df505757ba8dc921004773993c7977bb5bf12",
+    "size": 14094
+  },
+  {
+    "path": "e16/results/extension_quality.json",
+    "sha": "4ae6604fda76f5f45914f8ed63ee89d8a60630d3",
+    "size": 1448
+  },
+  {
+    "path": "e16/results/extension_ranking.csv",
+    "sha": "d74cb646bb37a43b8b4030f24d7662dc78d79cda",
+    "size": 7530
+  },
+  {
+    "path": "e16/results/extension_sources.csv",
+    "sha": "baf710b7d4fb6122ce9bc7c7c3df9a60987aa6f0",
+    "size": 2491
+  },
+  {
+    "path": "e16/results/historical_E16.parquet",
+    "sha": "875f5ecdd82f8f14890240402fca5e24ca654351",
+    "size": 291334
+  },
+  {
+    "path": "e16/results/historical_coverage.csv",
+    "sha": "ea6cc6cf2c07b0b3eb34fded25b6380db22fea4a",
+    "size": 10968
+  },
+  {
+    "path": "e16/results/historical_equal_E16.parquet",
+    "sha": "76c47480ad808b8ff4fde8cdcd49bebf649d095a",
+    "size": 291445
+  },
+  {
+    "path": "e16/results/historical_equal_coverage.csv",
+    "sha": "6c2a5a53ff69adfd89b391385a143b064757022a",
+    "size": 10980
+  },
+  {
+    "path": "e16/results/historical_equal_gains.pdf",
+    "sha": "353dbe4faf3a4188bb71ca8b55d97c8069f17acd",
+    "size": 30689
+  },
+  {
+    "path": "e16/results/historical_equal_gains.png",
+    "sha": "521b1010e617bab07604c7863370c2ff5976d013",
+    "size": 64234
+  },
+  {
+    "path": "e16/results/historical_equal_pairs.csv",
+    "sha": "3e60c708f8122cd4dffd2291495d26e3546cf135",
+    "size": 15126
+  },
+  {
+    "path": "e16/results/historical_equal_ranking.csv",
+    "sha": "b6487c97deddf33fbe70e2dd85d3e40c5f9457a1",
+    "size": 7644
+  },
+  {
+    "path": "e16/results/historical_equal_years.csv",
+    "sha": "278278d4107341dad4373901850bfe72b27406b9",
+    "size": 4222
+  },
+  {
+    "path": "e16/results/historical_gains.pdf",
+    "sha": "26ba0edaa74334e8ee2484bcdb03cb62d000de57",
+    "size": 30453
+  },
+  {
+    "path": "e16/results/historical_gains.png",
+    "sha": "7d2f82c4540bc89a8c631ccf60bcb3c6ee445523",
+    "size": 63884
+  },
+  {
+    "path": "e16/results/historical_pairs.csv",
+    "sha": "be1a7fec2179f67ed35ac996dd20bc910622ab6a",
+    "size": 14970
+  },
+  {
+    "path": "e16/results/historical_ranking.csv",
+    "sha": "06d782ca8a346331f485e435a13babebd75af221",
+    "size": 7655
+  },
+  {
+    "path": "e16/results/historical_years.csv",
+    "sha": "01aab3cfb9168ec7b02c6bc625ec9ff4e9eb189a",
+    "size": 4213
+  },
+  {
+    "path": "e16/results/replay.json",
+    "sha": "756e4100080fe942ee4df0fcfdd0154d0f0ff1be",
+    "size": 267
+  },
+  {
+    "path": "e16/results/verification.json",
+    "sha": "bc83469970586b5fe215895f43cb65458a747ef6",
+    "size": 4600
+  },
+  {
+    "path": "e16/run.py",
+    "sha": "4955e67e8225841e744c0945b6aa945462c6bd88",
+    "size": 8761
+  },
+  {
+    "path": "e16/variant_check.py",
+    "sha": "640c1ba8d006b8fc205316d6c25319288a9980cd",
+    "size": 1320
+  },
+  {
+    "path": "e16/variant_comparison.csv",
+    "sha": "a1c6f27014043aaf69d9e9b5764f61fad1b6b8cc",
+    "size": 862
+  },
+  {
+    "path": "e16/weights.csv",
+    "sha": "d22b60ea6d04b7c1d40725b880c42664b4e2bb61",
+    "size": 1841
+  },
+  {
+    "path": "e17/E17.ipynb",
+    "sha": "889139dd1e717f1c835cd6a5843e19a6924fda7f",
+    "size": 7795
+  },
+  {
+    "path": "e17/E17.pdf",
+    "sha": "0ea4ba3dcfd02823e6177e6ed2e7285adadb50d2",
+    "size": 138196
+  },
+  {
+    "path": "e17/README.md",
+    "sha": "7185cf12cd408d0fc5d7feab6870e57522ab24ec",
+    "size": 11494
+  },
+  {
+    "path": "e17/__init__.py",
+    "sha": "623480d8922cfcad5024c7b4534de5c7e06f02e2",
+    "size": 77
+  },
+  {
+    "path": "e17/cv_folds.csv",
+    "sha": "eab5fbce285d9aa85f801f6408e6ace4298d2dde",
+    "size": 5857
+  },
+  {
+    "path": "e17/cv_grid.csv",
+    "sha": "4297f5b59574b23c730944cc8582bb86c1e57794",
+    "size": 399
+  },
+  {
+    "path": "e17/daily.py",
+    "sha": "290e79a935e6312d3e39772928856a10735c7b84",
+    "size": 8492
+  },
+  {
+    "path": "e17/freeze.json",
+    "sha": "c12cb1766afb2d5cc6611c73009441ca678464b7",
+    "size": 2868
+  },
+  {
+    "path": "e17/independent.py",
+    "sha": "6b6c0bc2dde4031bcb5820090ba5a2c4a17c7007",
+    "size": 9045
+  },
+  {
+    "path": "e17/lock.py",
+    "sha": "91f02e7cf817fb1109e0e67c0233395cb2ab9ce5",
+    "size": 5366
+  },
+  {
+    "path": "e17/plan.md",
+    "sha": "b467ae984a4a6d98e96174231ed84ef680e7e13c",
+    "size": 5953
+  },
+  {
+    "path": "e17/plot.py",
+    "sha": "7b0865124a7e01cbe60cc4314dea059a0b2551dd",
+    "size": 9263
+  },
+  {
+    "path": "e17/raw_weights.csv",
+    "sha": "3681d093be9e662036837fb3714411ea20229de3",
+    "size": 3263
+  },
+  {
+    "path": "e17/replay.py",
+    "sha": "e2999e447776f0611b272531187cacdb9692ee52",
+    "size": 5571
+  },
+  {
+    "path": "e17/report.py",
+    "sha": "c46aea5ad42d67aecf2ed29ee02480777c23921e",
+    "size": 8831
+  },
+  {
+    "path": "e17/reproduction.json",
+    "sha": "086dad1e9f87a4a59d9f69a4de442a144741a59a",
+    "size": 469
+  },
+  {
+    "path": "e17/results/ablation.csv",
+    "sha": "319d2c389838b5b0848d48397089d7102e9ccab2",
+    "size": 2711
+  },
+  {
+    "path": "e17/results/daily_quality.json",
+    "sha": "38c0b098b43ca541fb974f8299c8060e48378e9f",
+    "size": 1316
+  },
+  {
+    "path": "e17/results/daily_sources.csv",
+    "sha": "0531b394e69d74e03aee405d4946fc6641e41992",
+    "size": 11632
+  },
+  {
+    "path": "e17/results/december_coverage.csv",
+    "sha": "ffa2d0ec2118b6a1b8de8174f42ecf188856ff6a",
+    "size": 12094
+  },
+  {
+    "path": "e17/results/december_pairs.csv",
+    "sha": "59c92f5e86ec7c379e06399ebaf75dafd73d0a16",
+    "size": 15413
+  },
+  {
+    "path": "e17/results/december_panel.parquet/part_00.parquet",
+    "sha": "ec31b1f9d251f899f6327092d9472fd6ed5ce565",
+    "size": 159686
+  },
+  {
+    "path": "e17/results/december_ranking.csv",
+    "sha": "42be34f98af19a2801491e851a2dd89618f8392a",
+    "size": 8992
+  },
+  {
+    "path": "e17/results/december_subgroups.csv",
+    "sha": "eb5e1e4ac5a7fa48bd33dbb7a690c30c8b113593",
+    "size": 9178
+  },
+  {
+    "path": "e17/results/decisions.parquet",
+    "sha": "90334d30ce10e7df465aad96d31731e88b7ac0ee",
+    "size": 400762
+  },
+  {
+    "path": "e17/results/extension_coverage.csv",
+    "sha": "86d06db7a1594fb17ae35a9beae4252a3ef9fc6b",
+    "size": 11839
+  },
+  {
+    "path": "e17/results/extension_pairs.csv",
+    "sha": "bd7c942473627b249abcffc921c793e6d8c88cf4",
+    "size": 15608
+  },
+  {
+    "path": "e17/results/extension_panel.parquet/part_00.parquet",
+    "sha": "4018bd7b30acf296084c248724d809b43f8b9e87",
+    "size": 325272
+  },
+  {
+    "path": "e17/results/extension_panel.parquet/part_01.parquet",
+    "sha": "8672df4cb658eb4300c6cdfd1df47e8cbfc05612",
+    "size": 268500
+  },
+  {
+    "path": "e17/results/extension_quality.json",
+    "sha": "4ae6604fda76f5f45914f8ed63ee89d8a60630d3",
+    "size": 1448
+  },
+  {
+    "path": "e17/results/extension_ranking.csv",
+    "sha": "e84998c0f50c13f12a9d9b784329c12a63e0dfe7",
+    "size": 9161
+  },
+  {
+    "path": "e17/results/extension_sources.csv",
+    "sha": "baf710b7d4fb6122ce9bc7c7c3df9a60987aa6f0",
+    "size": 2491
+  },
+  {
+    "path": "e17/results/extension_subgroups.csv",
+    "sha": "f1da302fb0116660e3b761cfa6f2223122c85b34",
+    "size": 9773
+  },
+  {
+    "path": "e17/results/gains.pdf",
+    "sha": "42c40af8ace13d7d715d5caa595e3df6dc8b3ee4",
+    "size": 32526
+  },
+  {
+    "path": "e17/results/gains.png",
+    "sha": "9274890b0bdd00b3eb772e04839b50d6b5b7e385",
+    "size": 73978
+  },
+  {
+    "path": "e17/results/historical_coverage.csv",
+    "sha": "f05df145b2766f8940acfc989f4c94e5fb34d700",
+    "size": 12245
+  },
+  {
+    "path": "e17/results/historical_pairs.csv",
+    "sha": "30a6b5b9bb90db6186907d139f86f8cc101708ec",
+    "size": 15999
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_00.parquet",
+    "sha": "bfeac3afa14fdd092fececa04ac7b7391a481941",
+    "size": 325657
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_01.parquet",
+    "sha": "763a779b3dad94dfed4c5cd9d27991570c4896f6",
+    "size": 326405
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_02.parquet",
+    "sha": "fad816196e22754cd9c1b956c3df2772784f10c1",
+    "size": 325467
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_03.parquet",
+    "sha": "5600a7fff145d3a6f741eb0512ac6d9e241192c5",
+    "size": 325481
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_04.parquet",
+    "sha": "dace0f5a87360f073cd2a6f537d14ead80a6613e",
+    "size": 326279
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_05.parquet",
+    "sha": "acd1e3fb7392a26d37935df0b4d0a3cca0fba43f",
+    "size": 325701
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_06.parquet",
+    "sha": "c5301c95159e845d5b058298ba1fda0e9d6772a8",
+    "size": 325884
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_07.parquet",
+    "sha": "4a889ad80f23d0a89b15edd17d8ebc52e80306d8",
+    "size": 326326
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_08.parquet",
+    "sha": "6a0851579713233f6e31a4e2265d985992ecc520",
+    "size": 325554
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_09.parquet",
+    "sha": "78f1c50fb006b9ac827e05ba7d2bc41d46e544e8",
+    "size": 325387
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_10.parquet",
+    "sha": "d7f66a24e3a9b941a57fcded72b7b810cb9c362c",
+    "size": 325739
+  },
+  {
+    "path": "e17/results/historical_panel.parquet/part_11.parquet",
+    "sha": "f1cf93643ff51c973448b37e4cbe05146fc91c27",
+    "size": 287398
+  },
+  {
+    "path": "e17/results/historical_ranking.csv",
+    "sha": "a09d3d7ecedbe62544ea2659c9093e714e1945a2",
+    "size": 9327
+  },
+  {
+    "path": "e17/results/historical_subgroups.csv",
+    "sha": "7b3049d13a4f47ff9b5056756f99336e61fd85e6",
+    "size": 16811
+  },
+  {
+    "path": "e17/results/replay.json",
+    "sha": "ef52cb1a63b5203bd1e2722c06cde9273e10c4b4",
+    "size": 808
+  },
+  {
+    "path": "e17/results/verification.json",
+    "sha": "4dd1a5ea794aea8dfc6ad2fd97b2e43cca983113",
+    "size": 3674
+  },
+  {
+    "path": "e17/results/vs_E16_EQ.csv",
+    "sha": "5f0221bfeb30347dff49af4d8e5c07e20b68fa0a",
+    "size": 3272
+  },
+  {
+    "path": "e17/results/weights.pdf",
+    "sha": "4861f59c873b1fe1c7bac60ff128cb8bbd17b8f6",
+    "size": 24200
+  },
+  {
+    "path": "e17/results/weights.png",
+    "sha": "a80ad775b268bc788b109344496e1fa1295d2d10",
+    "size": 41638
+  },
+  {
+    "path": "e17/run.py",
+    "sha": "352faf9df8d6db5b7bf22874a6d0e732de80e8a8",
+    "size": 7530
+  },
+  {
+    "path": "e17/weights.csv",
+    "sha": "643ec7f03a23da7ed5dca751f94969df162981ba",
+    "size": 740
+  },
+  {
+    "path": "e18/E18.ipynb",
+    "sha": "d9878b4a124fc4c8c9036ff0b6d31da3f008d516",
+    "size": 8667
+  },
+  {
+    "path": "e18/E18.pdf",
+    "sha": "c06000a7ca97888daf773a71b608d886010995ed",
+    "size": 121920
+  },
+  {
+    "path": "e18/README.md",
+    "sha": "43f77196873e9aaac4d3a6f63c9a043daaa5fa59",
+    "size": 10444
+  },
+  {
+    "path": "e18/__init__.py",
+    "sha": "2521ee18e1cfa8097669d53e06a5c15d236cdd0f",
+    "size": 48
+  },
+  {
+    "path": "e18/independent.py",
+    "sha": "4f950177ecd381935b83d5827c85cce519927a91",
+    "size": 13117
+  },
+  {
+    "path": "e18/plan.md",
+    "sha": "a8b737733d6545c955cf471e6907ab5da3cdc694",
+    "size": 5661
+  },
+  {
+    "path": "e18/plot.py",
+    "sha": "9e73bb45d004f5c4857cba6219abbe6cee01acd5",
+    "size": 6278
+  },
+  {
+    "path": "e18/report.py",
+    "sha": "00f9ad917974f9515d8bdf9be053bcce7bedf5b8",
+    "size": 9475
+  },
+  {
+    "path": "e18/reproduction.json",
+    "sha": "ff6b8373c466c832b7898955b47db8577270e228",
+    "size": 469
+  },
+  {
+    "path": "e18/results/comparison.pdf",
+    "sha": "80f1f09c9d63216fb03937d91f4cc36c6552f7a2",
+    "size": 32290
+  },
+  {
+    "path": "e18/results/comparison.png",
+    "sha": "dfcaed338134036768831ede851c422f84154e84",
+    "size": 102182
+  },
+  {
+    "path": "e18/results/december_coverage.csv",
+    "sha": "135f5790f090c4a1a5f34e916caf9a7770e7ad2b",
+    "size": 12717
+  },
+  {
+    "path": "e18/results/december_joint_pairs.csv",
+    "sha": "a18665caab6b7350279b903e44691fc773e96abf",
+    "size": 8186
+  },
+  {
+    "path": "e18/results/december_joint_ranking.csv",
+    "sha": "ca209667c23b9e60a515d92dbaeb54c9ebd355de",
+    "size": 2754
+  },
+  {
+    "path": "e18/results/december_pairs.csv",
+    "sha": "81650d2823c15690256557e47a97136c1377fbcd",
+    "size": 15667
+  },
+  {
+    "path": "e18/results/december_ranking.csv",
+    "sha": "02b59800e75426325988b7e8a25a395bfabcd683",
+    "size": 8735
+  },
+  {
+    "path": "e18/results/december_subgroups.csv",
+    "sha": "95a465b444ce455e28fe494884e3ece49b142bad",
+    "size": 13573
+  },
+  {
+    "path": "e18/results/extension_coverage.csv",
+    "sha": "997965cd808c7fb0f19f5aae42b873a1679edc7c",
+    "size": 12458
+  },
+  {
+    "path": "e18/results/extension_joint_pairs.csv",
+    "sha": "53591545eaac2719b67cf90a87e68ca2c14326f7",
+    "size": 8277
+  },
+  {
+    "path": "e18/results/extension_joint_ranking.csv",
+    "sha": "5228af29dd78d924912d917c4d9265552ddbe60f",
+    "size": 2750
+  },
+  {
+    "path": "e18/results/extension_pairs.csv",
+    "sha": "4cb71b72a9bd7340b43f02c4991798913e45b24f",
+    "size": 15827
+  },
+  {
+    "path": "e18/results/extension_ranking.csv",
+    "sha": "c01f6a1a5382c4f729ef877226cd5303b1fa7411",
+    "size": 8889
+  },
+  {
+    "path": "e18/results/extension_subgroups.csv",
+    "sha": "9b40102325e6eb2c2245bda3b8c8c9a79fb51a99",
+    "size": 14229
+  },
+  {
+    "path": "e18/results/forecasts.parquet",
+    "sha": "48b07808305d6a9fba95c5270dcd0afd6077aa6a",
+    "size": 397706
+  },
+  {
+    "path": "e18/results/historical_coverage.csv",
+    "sha": "766ac36f98a8bc4a40c4f813f66a603441b6e99e",
+    "size": 12879
+  },
+  {
+    "path": "e18/results/historical_joint_pairs.csv",
+    "sha": "8d340adb20b1bbbf2b0ada98917acefdf50fb035",
+    "size": 8493
+  },
+  {
+    "path": "e18/results/historical_joint_ranking.csv",
+    "sha": "52acaaf9cbe425acba69da5060f32405dfb97fad",
+    "size": 2788
+  },
+  {
+    "path": "e18/results/historical_pairs.csv",
+    "sha": "4530b7c6948141857526732db1afa58042dccc95",
+    "size": 16308
+  },
+  {
+    "path": "e18/results/historical_ranking.csv",
+    "sha": "5b4017b0399b8ec773dd2cc27e9565a8c2d886f2",
+    "size": 9028
+  },
+  {
+    "path": "e18/results/historical_subgroups.csv",
+    "sha": "160e9e90398ecde86c4e2bbac7d170b64e3972e7",
+    "size": 24160
+  },
+  {
+    "path": "e18/results/sensitivity.json",
+    "sha": "b73e2e248602566a191ddf85c9850cebc5e60912",
+    "size": 1142
+  },
+  {
+    "path": "e18/results/verification.json",
+    "sha": "4700948cc7ccb3ef488ec31e86b1be0d7b085ab9",
+    "size": 6379
+  },
+  {
+    "path": "e18/run.py",
+    "sha": "4053b56747a74ec6bccf8dcdab4ecf93d2f87ef6",
+    "size": 9652
+  },
+  {
+    "path": "e18/significance.py",
+    "sha": "f3b8e37a0a9aa834d2b1c99cb443ab87efbd58a0",
+    "size": 8357
+  },
+  {
+    "path": "e18/significancia/README.md",
+    "sha": "96b227d5c2b8b345a952dcb6bd66abffcf54ff81",
+    "size": 6712
+  },
+  {
+    "path": "e18/significancia/Significancia_E18.ipynb",
+    "sha": "b5860e2ab945363dec9a69c3294a02158b967637",
+    "size": 6982
+  },
+  {
+    "path": "e18/significancia/Significancia_E18.pdf",
+    "sha": "d2b1740c0bfbe632616159092c5f35624aaeb11b",
+    "size": 46673
+  },
+  {
+    "path": "e18/significancia/cobertura.csv",
+    "sha": "2b1a8838832045240706b747605dba8ab2f0a061",
+    "size": 2696
+  },
+  {
+    "path": "e18/significancia/contrastes.csv",
+    "sha": "6351b7039b8732597206890e9c87fe29bd32e599",
+    "size": 34010
+  },
+  {
+    "path": "e18/significancia/report.py",
+    "sha": "7ac6305e6823ef062e79d17ac9641ee3fbb96675",
+    "size": 9977
+  },
+  {
+    "path": "e18/significancia/resumen.csv",
+    "sha": "91356386ffaac7a15d8e8ec169a133ad2400e601",
+    "size": 2184
+  },
+  {
+    "path": "e18/significancia/todos_los_pares.csv",
+    "sha": "fc2600e3c4d079308a9254c317d201e7b5164655",
+    "size": 137967
+  },
+  {
+    "path": "e19/E19.ipynb",
+    "sha": "b3231d14fd2fc29460fa6f6b791440cea7939579",
+    "size": 8309
+  },
+  {
+    "path": "e19/E19.pdf",
+    "sha": "9c15a84d46960da84508a6496eac2d15c120b3f3",
+    "size": 91837
+  },
+  {
+    "path": "e19/README.md",
+    "sha": "c056c7a9cc9bbed4d77c9513c28894f2204834ef",
+    "size": 10810
+  },
+  {
+    "path": "e19/__init__.py",
+    "sha": "d8274f1f3ea751e0277d0eca3db64fb38c4c33e8",
+    "size": 80
+  },
+  {
+    "path": "e19/audit.py",
+    "sha": "c362bad659e1a1e1e58d1f010c8c355ea48a5222",
+    "size": 1149
+  },
+  {
+    "path": "e19/check_formula.py",
+    "sha": "5a89fc39d0c29e4461bfcae1c5184903f25d9832",
+    "size": 3050
+  },
+  {
+    "path": "e19/data.py",
+    "sha": "4485b310f7053c147c6ba8177ab1c82f03c02688",
+    "size": 5107
+  },
+  {
+    "path": "e19/development.parquet",
+    "sha": "2151f0c9f591872c4b6238653affe1f316ba7190",
+    "size": 425085
+  },
+  {
+    "path": "e19/diagnostics.csv",
+    "sha": "0d3f03af4e2211cace999f61d495cd9ead81a8e0",
+    "size": 7212
+  },
+  {
+    "path": "e19/folds.csv",
+    "sha": "450e3b785402a67c868f0dc99cf7528b7aa8d39a",
+    "size": 48743
+  },
+  {
+    "path": "e19/freeze.json",
+    "sha": "3afa9a8a67a17ddc5231d1ab34ee4167b6535e45",
+    "size": 23178
+  },
+  {
+    "path": "e19/grid.csv",
+    "sha": "c411260a1b9b57dfc0472fa94b45e8f003b8e84d",
+    "size": 3956
+  },
+  {
+    "path": "e19/independent.py",
+    "sha": "0567db84a6490f36598a217092765e9bdbf3141e",
+    "size": 8137
+  },
+  {
+    "path": "e19/inputs/bars_0.parquet",
+    "sha": "1943ced8fb5077e8c50fcca6474bb36b1bcd5fcd",
+    "size": 215607
+  },
+  {
+    "path": "e19/inputs/bars_1.parquet",
+    "sha": "c374b5b4bcfcf559e222c97c1797ddfbb31a64d2",
+    "size": 215593
+  },
+  {
+    "path": "e19/inputs/bars_2.parquet",
+    "sha": "2496e002125fce491ff55fd22bfdaa8ecdd795ba",
+    "size": 46560
+  },
+  {
+    "path": "e19/lock.py",
+    "sha": "1557ba0c2f69695797af1f8c657549d2bb010ad8",
+    "size": 5521
+  },
+  {
+    "path": "e19/model.py",
+    "sha": "40647e3809bb87f090185ef5703bb7cec4cda98d",
+    "size": 6004
+  },
+  {
+    "path": "e19/plan.md",
+    "sha": "42205ff54db029a9ae05ad04c7db2a9a97b1a2ae",
+    "size": 5308
+  },
+  {
+    "path": "e19/plot.py",
+    "sha": "b816976bf73d840a23b0098d8e3a9a6644fcbe7f",
+    "size": 6750
+  },
+  {
+    "path": "e19/report.py",
+    "sha": "5472cd5ce2bbba6e1a6b55271ab2a5b0e7622fdd",
+    "size": 9578
+  },
+  {
+    "path": "e19/reproduction.json",
+    "sha": "a485a23510f99915de52cd00de86c748fc3593f1",
+    "size": 519
+  },
+  {
+    "path": "e19/results/ablation.csv",
+    "sha": "0cb4ded9b6edca697757d282b794d05f228f258f",
+    "size": 2093
+  },
+  {
+    "path": "e19/results/controls.parquet",
+    "sha": "25b2d6dc7d8b33a7fd134652eb9629c2736994a1",
+    "size": 507050
+  },
+  {
+    "path": "e19/results/coverage.csv",
+    "sha": "454df294f250a7656d31b4afc3effd9b5fc4bd1b",
+    "size": 40865
+  },
+  {
+    "path": "e19/results/forecasts.parquet",
+    "sha": "9b6380d3f5cef971700d5a5d8eeb909a6c0e1381",
+    "size": 352553
+  },
+  {
+    "path": "e19/results/gains.pdf",
+    "sha": "254cc91d46c9ca9601f936a93e7e91365bdb6720",
+    "size": 28372
+  },
+  {
+    "path": "e19/results/gains.png",
+    "sha": "dc0d767cd915ccb3b05a76677c50f1c23dfd08a5",
+    "size": 69399
+  },
+  {
+    "path": "e19/results/pairs.csv",
+    "sha": "e9e8fe7d1b6cab90737f908020b298e05f5f0afe",
+    "size": 8783
+  },
+  {
+    "path": "e19/results/prefix.csv",
+    "sha": "72fc17439693de2e00b41247bcbec8529fc115d3",
+    "size": 445
+  },
+  {
+    "path": "e19/results/ranking.csv",
+    "sha": "0fad993ef091fd1b4a9375f9053856018a8a5f1d",
+    "size": 29162
+  },
+  {
+    "path": "e19/results/subgroups.csv",
+    "sha": "5ce300b7652c8235f225ebc630fc672d1ec77d9c",
+    "size": 9714
+  },
+  {
+    "path": "e19/results/verification.json",
+    "sha": "47adeb6d437af1dfab173a74933102192a9f7032",
+    "size": 3283
+  },
+  {
+    "path": "e19/run.py",
+    "sha": "b523aa327ef77ffd7528ec228f39e8af2f4426a8",
+    "size": 10738
+  },
+  {
+    "path": "e19/timings.json",
+    "sha": "df695a76efee0d3a88c09b737ba8c792072fad32",
+    "size": 515
+  },
+  {
+    "path": "e19/validation.parquet",
+    "sha": "ba0d7067010df8c5b85a4ae1c3f7c8ba4a205ba2",
+    "size": 160844
+  },
+  {
+    "path": "e20/E20.ipynb",
+    "sha": "e4c1243c19d3b597076109758b6ad6c8e63bcee6",
+    "size": 8947
+  },
+  {
+    "path": "e20/E20.pdf",
+    "sha": "53ecf3bd5a2005308cab74289c169da2f10628c6",
+    "size": 95065
+  },
+  {
+    "path": "e20/README.md",
+    "sha": "3659276551c4be43e59549294eaace362ac13040",
+    "size": 11494
+  },
+  {
+    "path": "e20/__init__.py",
+    "sha": "c430a66b4efd0e0ac0bff7cc154618c70e1584a9",
+    "size": 56
+  },
+  {
+    "path": "e20/audit.py",
+    "sha": "f2ac6f03322a1b35c3c529322b18d0d48faf514f",
+    "size": 1149
+  },
+  {
+    "path": "e20/change.csv",
+    "sha": "b16c4bbaedeedaaecccb1df3827feaa30cd74a6a",
+    "size": 8603
+  },
+  {
+    "path": "e20/check_formula.py",
+    "sha": "875dd26a2c389d70d65b7b772a414cc4d45fd2e3",
+    "size": 10196
+  },
+  {
+    "path": "e20/diagnose.py",
+    "sha": "31801ab28c552e78459c7ea0f957998651d58cb0",
+    "size": 3085
+  },
+  {
+    "path": "e20/diagnostics.csv",
+    "sha": "6af9ea898f26212616d5f9faf9ccee02403ad092",
+    "size": 8245
+  },
+  {
+    "path": "e20/folds.csv",
+    "sha": "e34b3917e428a99b6d86185b3d161f945ca6901f",
+    "size": 87743
+  },
+  {
+    "path": "e20/freeze.json",
+    "sha": "0f3a0f218181502a811e73faea5b32319c3e5237",
+    "size": 9569
+  },
+  {
+    "path": "e20/grid.csv",
+    "sha": "a4ada15e9dff20cb01a29f44f2d2b75cf1280be7",
+    "size": 7844
+  },
+  {
+    "path": "e20/independent.py",
+    "sha": "aa7e747b0e3ca1c714476acc70562d1fa6ee465d",
+    "size": 9471
+  },
+  {
+    "path": "e20/lock.py",
+    "sha": "3ea17e68951b5fa040adbce2b72497df0d5008e7",
+    "size": 6845
+  },
+  {
+    "path": "e20/model.py",
+    "sha": "2fe646d9a3302eae61ba129d219f0ef9630e467f",
+    "size": 4204
+  },
+  {
+    "path": "e20/plan.md",
+    "sha": "b0edd61162c6cdab2ca1898b508be2809c105bb4",
+    "size": 6767
+  },
+  {
+    "path": "e20/plot.py",
+    "sha": "9e1fc0c514c608f3ccf439a33d235bda97c03db9",
+    "size": 6955
+  },
+  {
+    "path": "e20/report.py",
+    "sha": "5c8dd1fdc9380732eb2923f3bd5c4aa9b260ca71",
+    "size": 9466
+  },
+  {
+    "path": "e20/reproduction.json",
+    "sha": "f47a2afd8b39d117c93d499fd76726205ce89dad",
+    "size": 519
+  },
+  {
+    "path": "e20/results/ablation.csv",
+    "sha": "93990555d4228ea206bcca2db23c174750909ded",
+    "size": 2614
+  },
+  {
+    "path": "e20/results/controls.parquet",
+    "sha": "e6599d349c1ee1d90f039cd4ad13de6ae778bea3",
+    "size": 507248
+  },
+  {
+    "path": "e20/results/coverage.csv",
+    "sha": "6eb20a9c382e0e97e8ae4a7b82583f2c8510e183",
+    "size": 42799
+  },
+  {
+    "path": "e20/results/forecasts.parquet",
+    "sha": "c0e40b270e31537cb96d10990faf105f613c6ee0",
+    "size": 352524
+  },
+  {
+    "path": "e20/results/gains.pdf",
+    "sha": "67440b5555d7997a7594e4d2a95fa5bdbfd96f24",
+    "size": 28854
+  },
+  {
+    "path": "e20/results/gains.png",
+    "sha": "bdf275b3ce86bc35d8ee8b5b635e8cc99650860c",
+    "size": 78822
+  },
+  {
+    "path": "e20/results/pairs.csv",
+    "sha": "df0adf98784c1784332f6f49e2fcf47dbb2bb13b",
+    "size": 11482
+  },
+  {
+    "path": "e20/results/prefix.csv",
+    "sha": "85ec08407e83de3f406b28d2ace250927bfba55f",
+    "size": 388
+  },
+  {
+    "path": "e20/results/ranking.csv",
+    "sha": "0125bcfc05e92e4f2ad6ef81c46a199e882626b3",
+    "size": 30822
+  },
+  {
+    "path": "e20/results/states.parquet",
+    "sha": "5b8e827227fa4a434970b2b7bcdec490045f2921",
+    "size": 360810
+  },
+  {
+    "path": "e20/results/subgroups.csv",
+    "sha": "d66100b32f58be1555ebecc67b9bd925653fa2ec",
+    "size": 12598
+  },
+  {
+    "path": "e20/results/verification.json",
+    "sha": "aadf0016daccb602b5eab41b9f93bda3a75abb1a",
+    "size": 4539
+  },
+  {
+    "path": "e20/run.py",
+    "sha": "bcdba7e2d0513da7b0c0157c75a9eadae660a5b1",
+    "size": 9997
+  },
+  {
+    "path": "e20/starts.csv",
+    "sha": "1949f6f84b07f6f30949cebb25c7a6d36ef7520a",
+    "size": 17787
+  },
+  {
+    "path": "e20/timings.json",
+    "sha": "39784093bade41b917324f86901ff99bade9e613",
+    "size": 1428
+  },
+  {
+    "path": "e20/validation.parquet",
+    "sha": "3ff0f3a5889b195d404fca90af9c679515fbf9c4",
+    "size": 240532
+  },
+  {
+    "path": "e21/E21.ipynb",
+    "sha": "3103f7adf15935030e1c7809d5f6351d16360d6d",
+    "size": 1987
+  },
+  {
+    "path": "e21/README.md",
+    "sha": "3bc204551d40c994dff06caddb997a6ab15a0a92",
+    "size": 7568
+  },
+  {
+    "path": "e21/SHA256SUMS",
+    "sha": "7b9625bde4b06674d05374d6d4323896586b9f36",
+    "size": 3098
+  },
+  {
+    "path": "e21/analyze.py",
+    "sha": "bf904473b963cf50e67e843bfa6bf9de072511c8",
+    "size": 9847
+  },
+  {
+    "path": "e21/audit.py",
+    "sha": "3ad4fd89d288633669e0cc1b678ebf309cc24999",
+    "size": 3544
+  },
+  {
+    "path": "e21/figures/F1_historical_ranking.pdf",
+    "sha": "2ca1f58c814967d50198e1a1304d937273f2693b",
+    "size": 12959
+  },
+  {
+    "path": "e21/figures/F1_historical_ranking.png",
+    "sha": "f4b46769fea14378bfa4daafc4d3acac0a0ec05a",
+    "size": 57876
+  },
+  {
+    "path": "e21/figures/F2_primary_contrasts.pdf",
+    "sha": "5cd039809344dddb4085854b4345493f365b8a2b",
+    "size": 14717
+  },
+  {
+    "path": "e21/figures/F2_primary_contrasts.png",
+    "sha": "cb2e517e274abbe4a84c1ffb587fa3853929b4b1",
+    "size": 60063
+  },
+  {
+    "path": "e21/figures/F3_power.pdf",
+    "sha": "77c535f3602e8a64c76d9eff01f26bcfb3e88be8",
+    "size": 15868
+  },
+  {
+    "path": "e21/figures/F3_power.png",
+    "sha": "88ce669ada1260bccb2cd1ab4ebde31d128a6852",
+    "size": 102839
+  },
+  {
+    "path": "e21/figures/F4_dynamic_state.pdf",
+    "sha": "e0c58b8a94cc84d37c36be58f92ab4a864cf361a",
+    "size": 88675
+  },
+  {
+    "path": "e21/figures/F4_dynamic_state.png",
+    "sha": "5faea9e00d8983f2017d4c203ee0742f55b48373",
+    "size": 225638
+  },
+  {
+    "path": "e21/model.py",
+    "sha": "afd306d01266417c7f1b1583d3270a4c72bea4d8",
+    "size": 2407
+  },
+  {
+    "path": "e21/plot.py",
+    "sha": "6a57c22b9caad59f92919bffb12fdd9d632cb3d5",
+    "size": 2946
+  },
+  {
+    "path": "e21/power.py",
+    "sha": "33c9182b676972d186e17ab69933a350d428e69b",
+    "size": 3298
+  },
+  {
+    "path": "e21/protocol/PROSPECTIVO_BORRADOR.md",
+    "sha": "dbb4c5273e7b682b564e22451ff89106a08fa5ef",
+    "size": 2193
+  },
+  {
+    "path": "e21/results/ablation.csv",
+    "sha": "098af46902655d9ce9f827d2a13889042397b453",
+    "size": 6584
+  },
+  {
+    "path": "e21/results/analyze.log",
+    "sha": "943cad426310920d111af9c25163f61f37b9fc2a",
+    "size": 4127
+  },
+  {
+    "path": "e21/results/audit.csv",
+    "sha": "780fe8820a10dd5ee1ec23cadf0e45c209de249e",
+    "size": 614
+  },
+  {
+    "path": "e21/results/coverage.csv",
+    "sha": "d5a825ed47b8e9c0ddc607022903316994ec1387",
+    "size": 5910
+  },
+  {
+    "path": "e21/results/coverage_comparisons.csv",
+    "sha": "9f0fc679125310140bfbd30fd02115a73446416a",
+    "size": 2007
+  },
+  {
+    "path": "e21/results/differentials.csv",
+    "sha": "2782d83f60a79247bf7de632b8879883a19482af",
+    "size": 508782
+  },
+  {
+    "path": "e21/results/forecasts.parquet",
+    "sha": "a71c204674e2a7029f217e11206157cc853671a9",
+    "size": 347682
+  },
+  {
+    "path": "e21/results/inference.csv",
+    "sha": "426ca477c721f95d80818d84cc3ef8cbca26c3e9",
+    "size": 18810
+  },
+  {
+    "path": "e21/results/pairs.csv",
+    "sha": "3055f223ce3b5c157ba9e417df42847276821db3",
+    "size": 2049
+  },
+  {
+    "path": "e21/results/power.csv",
+    "sha": "5d470aaab1789e3b8327d609479315de7a5a1faa",
+    "size": 10335
+  },
+  {
+    "path": "e21/results/power.log",
+    "sha": "6b78f88f67508bcdf009e1e949478bb5c013c192",
+    "size": 666
+  },
+  {
+    "path": "e21/results/ranking.csv",
+    "sha": "183124fff68d60bcb825ebcae3be5901b86b1db0",
+    "size": 16865
+  },
+  {
+    "path": "e21/results/ratios.csv",
+    "sha": "f3989d0de1d3a2f0174cdf4b7f739cdea2511c35",
+    "size": 612
+  },
+  {
+    "path": "e21/results/recalibration.json",
+    "sha": "c9ae143c2589b379dda4a9b0f63d3a0d6454ce6a",
+    "size": 63
+  },
+  {
+    "path": "e21/results/states.parquet",
+    "sha": "0fc0c0cf4be0ae290d29094b96e52079550a2e2b",
+    "size": 249815
+  },
+  {
+    "path": "e21/results/subgroups.csv",
+    "sha": "fd36818f17a357e24424db373c607c58e37a6619",
+    "size": 4391
+  },
+  {
+    "path": "e21/results/verification.json",
+    "sha": "821301a59d7ee6a6e9c5e732f06ae06de7cb70d7",
+    "size": 5138
+  },
+  {
+    "path": "e21/run.py",
+    "sha": "46de2bdc9c1f5f511ac2863f6666080b2b4359e1",
+    "size": 3713
+  },
+  {
+    "path": "engine.py",
+    "sha": "dd63dad8706ad57c2a1684b2f8e9aeecc68bb428",
+    "size": 4129
+  },
+  {
+    "path": "environment-lock.txt",
+    "sha": "1f86b0f85ab544a46c8d1c58e83601f543c47ed7",
+    "size": 535
+  },
+  {
+    "path": "evaluate.py",
+    "sha": "281bc37f7698e77d80baebf508c281556c1897eb",
+    "size": 6699
+  },
+  {
+    "path": "figures.py",
+    "sha": "518d7745c07ee478860fb7ce982b0ed98c046213",
+    "size": 10289
+  },
+  {
+    "path": "figures/F1_var.pdf",
+    "sha": "d1d7740836f8479afa835dcaf8566f2eeaa7a06d",
+    "size": 101447
+  },
+  {
+    "path": "figures/F1_var.png",
+    "sha": "e54f0a465a08b3a5bfbe0acd15ab544c37a7041a",
+    "size": 99395
+  },
+  {
+    "path": "figures/F2_cobertura.pdf",
+    "sha": "6f01f823680b618523909fd0f498f0c6c851a4ba",
+    "size": 26528
+  },
+  {
+    "path": "figures/F2_cobertura.png",
+    "sha": "a56367996d3f963cb884437dca1f7028a789db42",
+    "size": 51644
+  },
+  {
+    "path": "figures/F3_ganancias.pdf",
+    "sha": "f9b3824af556ecd8a579c24aaf3df28b1d1c6d58",
+    "size": 96422
+  },
+  {
+    "path": "figures/F3_ganancias.png",
+    "sha": "4e01167b7aedafb6e42cef9cb55027add0e774b4",
+    "size": 88805
+  },
+  {
+    "path": "figures/F4_pesos.pdf",
+    "sha": "c648022a0ade888993fc2dd237401884f0ddaaec",
+    "size": 22091
+  },
+  {
+    "path": "figures/F4_pesos.png",
+    "sha": "11f147f9677e419f077f9202eb5ef3fdbcbacec6",
+    "size": 21672
+  },
+  {
+    "path": "fits/E15.json",
+    "sha": "2b723ac3732f6a9b1292dda0c382992abd254e81",
+    "size": 3133
+  },
+  {
+    "path": "fits/V1.json",
+    "sha": "e955a1054720ee1055bf50893d05494018246100",
+    "size": 44734
+  },
+  {
+    "path": "fits/V2.json",
+    "sha": "c290d69227f0de0b145595dc6ba64d0e0a04e741",
+    "size": 44721
+  },
+  {
+    "path": "fits/V3.json",
+    "sha": "8d4fc164fd7a27f9804226eb90bc160269ee57ed",
+    "size": 44730
+  },
+  {
+    "path": "fits/V4.json",
+    "sha": "4513aa4e99f908efab3999b6b6da21429f2593f6",
+    "size": 44729
+  },
+  {
+    "path": "fits/V5.json",
+    "sha": "5adb93efec5b22f49ca33e34e43a5fa979245c84",
+    "size": 44707
+  },
+  {
+    "path": "fits/V6.json",
+    "sha": "94ac488d2ac9b57ad3f1864eee6b396e7fc0c04d",
+    "size": 44692
+  },
+  {
+    "path": "fits/freeze.json",
+    "sha": "381f56864143f77818356fda7bdf8e3a4e263a61",
+    "size": 42963
+  },
+  {
+    "path": "fits/replay.json",
+    "sha": "42ccd6294a83531b5b6e308a73ae404ed3d3db10",
+    "size": 44709
+  },
+  {
+    "path": "forecast.py",
+    "sha": "f38587e12a3101d4f28ac5c74ec000aaf00a60f7",
+    "size": 3211
+  },
+  {
+    "path": "forecasts/aux/test.parquet",
+    "sha": "cf3c081814a499a429145c950df5739ceee85e92",
+    "size": 518485
+  },
+  {
+    "path": "forecasts/aux/validation.parquet",
+    "sha": "f8bf7c0b0aa725a146e7bbb9c382579a84898c9a",
+    "size": 316610
+  },
+  {
+    "path": "forecasts/test/bars_00.parquet",
+    "sha": "189e079c57eb39373f45129893fe6ebecbeafe80",
+    "size": 328057
+  },
+  {
+    "path": "forecasts/test/bars_01.parquet",
+    "sha": "c6dd8f37dea537c45a6cedec578033e7e4b08af2",
+    "size": 328381
+  },
+  {
+    "path": "forecasts/test/bars_02.parquet",
+    "sha": "35e4aa1b27dae8561b15b331dca825fb56ebcda4",
+    "size": 327495
+  },
+  {
+    "path": "forecasts/test/bars_03.parquet",
+    "sha": "37f23a63dc3c69230dfef5772fb16af5701fffff",
+    "size": 328349
+  },
+  {
+    "path": "forecasts/test/bars_04.parquet",
+    "sha": "9ff669e884e61c329f8ca78ef2dc3dadc65fdd26",
+    "size": 327972
+  },
+  {
+    "path": "forecasts/test/bars_05.parquet",
+    "sha": "7f3ab8c3697455897593f897273ea1a8b05466bd",
+    "size": 328081
+  },
+  {
+    "path": "forecasts/test/bars_06.parquet",
+    "sha": "f6583c38c10f0bd82ca1929d1652956a7a13dd9d",
+    "size": 328438
+  },
+  {
+    "path": "forecasts/test/bars_07.parquet",
+    "sha": "6d2dce7d2e32044f60f6284cca107f587f825692",
+    "size": 327492
+  },
+  {
+    "path": "forecasts/test/bars_08.parquet",
+    "sha": "6141b1573dbaef8029e64c2943ba383881574484",
+    "size": 328023
+  },
+  {
+    "path": "forecasts/test/bars_09.parquet",
+    "sha": "b38c87fa0a6d0fc80733f4be124ecba60a0cd6d9",
+    "size": 252135
+  },
+  {
+    "path": "forecasts/validation/bars_00.parquet",
+    "sha": "65bdd5296e950e82ad780749bbff5e484e25c41a",
+    "size": 308623
+  },
+  {
+    "path": "forecasts/validation/bars_01.parquet",
+    "sha": "b3015690f531ffc9ef374bac9f14916ea17aaf17",
+    "size": 309131
+  },
+  {
+    "path": "forecasts/validation/bars_02.parquet",
+    "sha": "b2e1a043cbc73a6794dd4f4d1e0dfe899b100a40",
+    "size": 308110
+  },
+  {
+    "path": "forecasts/validation/bars_03.parquet",
+    "sha": "43322370a4ca0682d48f338730f9f77835d8ff4c",
+    "size": 308609
+  },
+  {
+    "path": "forecasts/validation/bars_04.parquet",
+    "sha": "e26419a8354ead0b538a5e7d5132e0ac88e013cb",
+    "size": 307586
+  },
+  {
+    "path": "forecasts/validation/bars_05.parquet",
+    "sha": "79a48ee277df22b747b9bca2af08fd335a6de91d",
+    "size": 278304
+  },
+  {
+    "path": "freeze.py",
+    "sha": "a3eef6ac3009c87afbe3c9ed244d334a169b8b4f",
+    "size": 4336
+  },
+  {
+    "path": "frozen/blend.json",
+    "sha": "08be55379b9fd58c301f6c5440fb665dd107a204",
+    "size": 4854
+  },
+  {
+    "path": "frozen/parameters.json",
+    "sha": "e822053a4326afd2b85ec653ecf1931b4c8b6c53",
+    "size": 3300
+  },
+  {
+    "path": "infer.py",
+    "sha": "257c6b9c3f38b3cdf8614edf75ee0c5860fe343e",
+    "size": 19214
+  },
+  {
+    "path": "literatura/README.md",
+    "sha": "010220470b2f10c68e3dc774b3e68b55cf3c063b",
+    "size": 26847
+  },
+  {
+    "path": "literatura/estudios_var_bitcoin.csv",
+    "sha": "a3e9797ccc475ac260a52d6d0dec177faf41584a",
+    "size": 7616
+  },
+  {
+    "path": "literatura/modelos_var_bitcoin.csv",
+    "sha": "90737a6125456499cf0e4ac300d9d65655f28b8b",
+    "size": 10328
+  },
+  {
+    "path": "prepare.py",
+    "sha": "0ef387cea4db4ec3797ff7cdddd98957d565c0e3",
+    "size": 6816
+  },
+  {
+    "path": "prompts/Prompt_Paper5_E21_VaR_Bitcoin.md",
+    "sha": "ec0b2bd71ec49c6a81f96cd3630145e5d6e79728",
+    "size": 15552
+  },
+  {
+    "path": "prompts/Prompt_Paper5_VaR_Bitcoin_E0_E14.md",
+    "sha": "18881e6c8d9b940d58632168f16f9986304b7266",
+    "size": 13658
+  },
+  {
+    "path": "reproduce.sh",
+    "sha": "f692f9ad3037fdee0450658395c1e014e0f1e2bb",
+    "size": 2685
+  },
+  {
+    "path": "requirements.txt",
+    "sha": "b96930a45819c960d757cac2c9fcd9af47dd33d7",
+    "size": 232
+  },
+  {
+    "path": "summary_fits.py",
+    "sha": "9c8e684ac72241e2fbf2ee6989b624ee3d61f566",
+    "size": 13710
+  },
+  {
+    "path": "tables/GK.csv",
+    "sha": "c4997d50b3742a02929092dbc730b28ab9b96a7f",
+    "size": 7014
+  },
+  {
+    "path": "tables/HAR_control.csv",
+    "sha": "ce9a5d37dd5d07dedd62074cdb65d292d5336f1a",
+    "size": 644
+  },
+  {
+    "path": "tables/MCS.csv",
+    "sha": "b233cff5164f9417b296e5a4adf7502ce6fe7836",
+    "size": 2146
+  },
+  {
+    "path": "tables/POT_diagnostics.csv",
+    "sha": "6185b1f165f5af119554d0ca34f7ad399b58e1a9",
+    "size": 16557
+  },
+  {
+    "path": "tables/POT_sensitivity.csv",
+    "sha": "605f11206594b870a430abd41264e3103a15fe74",
+    "size": 2441
+  },
+  {
+    "path": "tables/T01_descriptive.csv",
+    "sha": "c474bc1de2afb993a9275d8dbfd0d09e9434f21a",
+    "size": 5630
+  },
+  {
+    "path": "tables/T04_parameters.csv",
+    "sha": "cd398a8ee49cf8a65edb7d4638799db99c1d499e",
+    "size": 55005
+  },
+  {
+    "path": "tables/T05_rank95.csv",
+    "sha": "9c8a5e8c03c0c3e4e9d40291db7f14c90454457b",
+    "size": 3744
+  },
+  {
+    "path": "tables/T06_rank99.csv",
+    "sha": "eb7d94494886e173352d2d6be9fb75fea4eb2275",
+    "size": 3745
+  },
+  {
+    "path": "tables/T07_coverage.csv",
+    "sha": "7b0bab55bcd242fa118d09230115d17f53ce5eca",
+    "size": 10336
+  },
+  {
+    "path": "tables/T08_pairs.csv",
+    "sha": "9abe4a2caf941041427de60e96b20f2e31bccfc0",
+    "size": 20329
+  },
+  {
+    "path": "tables/T09_incremental.csv",
+    "sha": "157053dc1c23270d3ce377334095023fb74a5160",
+    "size": 5167
+  },
+  {
+    "path": "tables/T10_weights.csv",
+    "sha": "7c0eecdebdccf1a7db3c9b81dfb05a31e89cb440",
+    "size": 3179
+  },
+  {
+    "path": "tables/T11_ablation.csv",
+    "sha": "572a7b15ba24689424cae246db0b500ef7a466e9",
+    "size": 1779
+  },
+  {
+    "path": "tables/T12_challenge.csv",
+    "sha": "9297c7abcc61683ff406be3956655b88ae7b4e99",
+    "size": 13190
+  },
+  {
+    "path": "tables/T12_primary20.csv",
+    "sha": "ca40c00df63c26af5449dcbe1081f8ef3525b7d6",
+    "size": 8860
+  },
+  {
+    "path": "tables/T13_regimes.csv",
+    "sha": "a0859d0106d46a553a47ed5ce7b9d2ecbab5bc6b",
+    "size": 12541
+  },
+  {
+    "path": "tables/T14_convergence.csv",
+    "sha": "2d55f21729e7f70ad5df99ac712f6559eefd1bb0",
+    "size": 11546
+  },
+  {
+    "path": "tables/ordering.csv",
+    "sha": "0f71b49e710f8bf3588dde2d26787d73790347ad",
+    "size": 4088
+  },
+  {
+    "path": "tables/validation.csv",
+    "sha": "ee477dd5f36b7db659b957ad4e394a1f2f9c6405",
+    "size": 1673
+  },
+  {
+    "path": "tables/validation_acf.csv",
+    "sha": "3fcb0b0d7b06fe94a3dd579cb106c2f4f481d188",
+    "size": 3487
+  },
+  {
+    "path": "tails.py",
+    "sha": "389e679dda82c3de073ac3f417c3dc25f8559965",
+    "size": 17894
+  },
+  {
+    "path": "verify.py",
+    "sha": "a1f9df5282a1499c468b9dd10e2fa1787fcf716f",
+    "size": 7156
+  },
+  {
+    "path": "vol.cpp",
+    "sha": "6fddea6f364cc934476cae389104821d9ccb963e",
+    "size": 3333
+  },
+  {
+    "path": "vol.py",
+    "sha": "9aa44dd196c77ce361dc4c7488c353ad03f8fe48",
+    "size": 14748
+  }
+]
