@@ -1,0 +1,24 @@
+block 42 years 1 global size 0.0214 worst partial size 0.0658 MDE stress1 2.914905548095703
+block 42 years 2 global size 0.0228 worst partial size 0.071 MDE stress1 2.1973133087158203
+block 42 years 3 global size 0.0266 worst partial size 0.071 MDE stress1 1.7659902572631836
+block 42 years 5 global size 0.028 worst partial size 0.0674 MDE stress1 1.3403892517089844
+block 42 years 10 global size 0.0248 worst partial size 0.0612 MDE stress1 0.9035110473632812
+block 42 years 20 global size 0.0252 worst partial size 0.0554 MDE stress1 0.608372688293457
+block 42 years 30 global size 0.0284 worst partial size 0.0608 MDE stress1 0.47423839569091797
+block 84 years 1 global size 0.0178 worst partial size 0.05 MDE stress1 2.6137590408325195
+block 84 years 2 global size 0.0174 worst partial size 0.0552 MDE stress1 1.9685029983520508
+block 84 years 3 global size 0.0218 worst partial size 0.0574 MDE stress1 1.6185283660888672
+block 84 years 5 global size 0.0236 worst partial size 0.0528 MDE stress1 1.2374639511108398
+block 84 years 10 global size 0.02 worst partial size 0.054 MDE stress1 0.8401155471801758
+block 84 years 20 global size 0.029 worst partial size 0.0532 MDE stress1 0.5667448043823242
+block 84 years 30 global size 0.027 worst partial size 0.0506 MDE stress1 0.4533052444458008
+block 168 years 1 global size 0.0234 worst partial size 0.063 MDE stress1 2.3095130920410156
+block 168 years 2 global size 0.023 worst partial size 0.064 MDE stress1 1.6689538955688477
+block 168 years 3 global size 0.0188 worst partial size 0.0516 MDE stress1 1.3801336288452148
+block 168 years 5 global size 0.0204 worst partial size 0.054 MDE stress1 1.0561227798461914
+block 168 years 10 global size 0.016 worst partial size 0.0492 MDE stress1 0.735020637512207
+block 168 years 20 global size 0.0258 worst partial size 0.0518 MDE stress1 0.5133390426635742
+block 168 years 30 global size 0.0236 worst partial size 0.0542 MDE stress1 0.4146575927734375
+rival means [[10.67522998  3.52759633]
+ [10.652288    3.46921531]
+ [10.67701749  3.46374842]] sensitivity means [10.57842493  3.4631761 ] best means [10.652288    3.46374842]

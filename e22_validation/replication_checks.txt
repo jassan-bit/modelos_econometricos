@@ -1,0 +1,11 @@
+historical_effects.csv: OK
+pilot_differences.parquet: OK
+power.csv: OK
+size.csv: OK
+mde.csv: OK
+calibrated_power.csv: OK
+calibrated_size.csv: OK
+calibrated_mde.csv: OK
+calibration_manifest.csv: OK
+audit.json: OK
+prefix_audit.csv: OK

@@ -1,0 +1,16 @@
+{
+  "status": "NOT_APPROVED",
+  "start": null,
+  "stop_exclusive": null,
+  "n": null,
+  "registered_at": null,
+  "director_approval_reference": null,
+  "size_validation_reference": null,
+  "power_approval_reference": null,
+  "collector_verified_reference": null,
+  "external_timestamp_reference": null,
+  "locked_inputs_sha256": null,
+  "code_sha256": null,
+  "inference_sha256": null,
+  "collector_sha256": null
+}

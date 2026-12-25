@@ -159,3 +159,7 @@ print(tabla)
 ## Paper 5 — E22.2 (25-12-2026)
  
 [Evaluación de estabilidad y factibilidad confirmatoria](e22_2/README.md). A10 permanece congelado (sin ajuste): 4254 orígenes históricos ya consultados, ranking acumulado 1/24 al 95% y 7/24 al 99%. Seis intervalos simultáneos descriptivos incluyen cero. No superioridad ni equivalencia confirmada; simulación de potencia basada solamente en desarrollo no respalda un diseño realista de superioridad conjunta para efectos pequeños. Sensibilidad informada, no seleccionada. La revisión de textos restringidos y margen operativo debe cerrarse antes de fijar una validación independiente. Véanse [informe](e22_2/REPORT.md), [bibliografía](e22_2/BIBLIOGRAFIA.md) y [auditoría](e22_2/audit.json).
+ 
+## Paper 5 — E22-S: preparativos de validación independiente (25-12-2026)
+ 
+[Protocolo y auditoría E22-S](e22_validation/README.md). El candidato de sensibilidad de E22-A10 se conserva congelado y se registran seis comparaciones contra E19/E20/E21 (95%/99%). Seleccionado después de E22.2: las 4254 observaciones históricas son piloto, no confirmación. Potencia conjunta calibrada al efecto histórico 0,82% para 5 años (escenario bloque 42); no hay muestra independiente ni diseño confirmatorio viable para las ventajas observadas. Revisión de tamaño, prototipo desactivado y resultados completos en [informe](e22_validation/REPORT.md). No se cambió E22.1/E22.2 ni se descargaron pérdidas futuras.

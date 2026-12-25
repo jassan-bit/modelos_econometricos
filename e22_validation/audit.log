@@ -1,0 +1,19 @@
+{
+  "n_historical": 4254,
+  "n_continuous": 4380,
+  "n_prospective": 0,
+  "all_input_hashes": true,
+  "fit_calls": 0,
+  "archive_max_delta_bp": {
+    "E19": 1.7053025658242404e-13,
+    "E20": 0.0,
+    "E21": 0.0,
+    "E22-S": 0.0
+  },
+  "prefix_checks": 9,
+  "maximum_prefix_delta_bp": 0.0,
+  "activation_template_rejected": true,
+  "status": "NOT_ACTIVATED",
+  "last_outcome_end": "2026-12-25 00:00:00+00:00"
+}
+
