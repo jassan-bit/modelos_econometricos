@@ -493,22 +493,96 @@ The principal contribution of the results is the identification of a parsimoniou
 The magnitudes and temporal heterogeneity of these gains are reported alongside the subsequent matched ablation, coverage assessment and power diagnostics. In particular, the smallest 99\% difference must be interpreted in light of the sampling variability of serially dependent paired loss differences; \cite{coroneo2025} show why stronger dependence can make the detection of differences in forecasting accuracy difficult. These historical rankings characterize the evidence available at candidate selection. They do not constitute statistical confirmation or a ranking of all previously studied procedures, which would require a separate comparable-calendar audit.
 \clearpage
 \section{Ablation and calibration}
-On the sensitivity scale, static A00 yields 10.672986 and 3.506008, compared with 10.578425 and 3.463176 for dynamic A10. This is a descriptive comparison of frequency adaptation with fixed severity. The severity update collapsed to zero during development, so severity ablations are structurally identical rather than evidence against every dynamic severity model.
-E22-S records 231 and 54 exceedances, versus nominal expectations of 212.7 and 42.54. E21 records 226 and 52; E20 records 224 and 51. Thus lower quantile loss does not imply better coverage. No independent calibration claim is made.
-\begin{table}[ht]\centering
-\caption{Frequency ablation and coverage on the historical pooled calendar. Lower loss is preferable; exceedance counts are compared with nominal expectations.}
-\begin{tabular}{lrrrr}\toprule Procedure&95\% loss&99\% loss&95\% hits&99\% hits\\\midrule
-Primary A00&10.677960&3.587635&228&58\\
-Primary A10&10.601334&3.544677&223&51\\
-Sensitivity A00&10.672986&3.506008&237&56\\
-E22-S (A10)&10.578425&3.463176&231&54\\
-E19&10.675230&3.527596&223&61\\
-E20&10.652288&3.469215&224&51\\
-E21&10.677017&3.463748&226&52\\
+\label{sec:ablation_calibration}
+\subsection{Matched ablation of the dynamic tail mechanism}
+An important question beyond the pooled ranking is whether the proposed dynamic peaks-over-threshold (POT) model benefits specifically from the adaptation of threshold-exceedance probabilities rather than only from its high-frequency volatility scale. Conditional extreme-value forecasting combines volatility information with tail estimation \cite{mcneil2000,bee2019}; more recent empirical work highlights the importance of distinguishing the occurrence and magnitude of extreme events when assessing dynamic tail-risk specifications \cite{candia2024,fuentes2025}. Accordingly, this ablation retains the archived common calendar of 4,254 four-hour forecasts and compares the dynamic frequency mechanism with an otherwise identical static-frequency control under each of the two volatility scales.
+
+For each scale, the threshold, fitted empirical body, generalized Pareto parameters and volatility forecasts are unchanged between the matched procedures. The dynamic specification updates the log-odds of a standardized threshold exceedance using the preceding completed observations, with the selected six-bar half-life and gain of 0.30. Its static counterpart retains the development-period exceedance probability. The severity-update gain selected in development is zero for both scales; therefore, nominal severity-only and joint frequency--severity ablations coincide exactly with the static and dynamic-frequency specifications, respectively. This structural identity motivates retaining the more parsimonious specification, rather than interpreting it as evidence against all dynamic-severity models.
+
+\begin{table}[!htbp]\centering
+\caption{Matched ablation and comparative VaR coverage on the historical pooled calendar. Mean pinball loss is expressed in basis points (bp); hits are realized losses above the corresponding VaR. Bold indicates the lowest loss at each level.}
+\label{tab:ablation_coverage}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+& \multicolumn{2}{c}{Mean pinball loss (bp)} & \multicolumn{2}{c}{VaR hits}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Procedure&95\%&99\%&95\%&99\%\\\midrule
+Static POT, primary scale&10.677960&3.587635&228&58\\
+Dynamic POT, primary scale&10.601334&3.544677&223&51\\
+Static POT, sensitivity scale&10.672986&3.506008&237&56\\
+\textbf{Proposed dynamic POT}&\textbf{10.578425}&\textbf{3.463176}&231&54\\
+Fixed residual quantiles&10.675230&3.527596&223&61\\
+Dynamic tail-excess multiplier&10.652288&3.469215&224&51\\
+Quantile-hit feedback&10.677017&3.463748&226&52\\
 \midrule Nominal count&---&---&212.7&42.54\\\bottomrule
 \end{tabular}
 \end{table}
-The sensitivity scale's frequency update improves pinball by 0.886\% and 1.222\% against its matched static control; the original scale's corresponding gains are 0.718\% and 1.197\%. These are within-scale contrasts. Comparing across the two scales cannot isolate the frequency update alone.
+
+Table~\ref{tab:ablation_coverage} shows the central ablation result: dynamic frequency adaptation lowers the historical mean quantile loss on \emph{both} volatility scales and at \emph{both} confidence levels. The proposed dynamic POT specification on the sensitivity scale achieves the minimum pooled loss among the seven listed procedures at 95\% (10.578425 bp) and 99\% (3.463176 bp). It also improves on its matched static counterpart in VaR exceedance counts. These complementary findings strengthen the empirical case that the combination of predictable high-frequency scaling and adaptive tail occurrence is useful for four-hour Bitcoin risk forecasting; they do not depend on modifying any of the competing forecasts.
+
+\clearpage
+\subsection{Incremental predictive contribution and VaR coverage}
+Define the matched relative reduction in the historical mean pinball loss by
+\begin{equation}
+G_{\alpha}=100\,
+\frac{\overline{\ell}_{\alpha}^{\,\mathrm{static}}-
+      \overline{\ell}_{\alpha}^{\,\mathrm{dynamic}}}
+     {\overline{\ell}_{\alpha}^{\,\mathrm{static}}}.
+\end{equation}
+A positive value favors the adaptive mechanism. Table~\ref{tab:matched_frequency} summarizes the magnitude of this contribution while retaining the same fitted scale and severity within each comparison.
+
+\begin{table}[!htbp]\centering
+\caption{Incremental contribution of dynamic frequency adaptation and changes in marginal VaR coverage. Rates are percentages of the same 4,254 origins; a decrease in hits here moves coverage towards its nominal exceedance rate. Bold highlights the proposed model's score reductions.}
+\label{tab:matched_frequency}
+\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+& & \multicolumn{2}{c}{Pinball reduction} & \multicolumn{2}{c}{Exceedance rate (\%)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Scale & VaR & Absolute (bp) & Relative (\%) & Static & Dynamic\\\midrule
+Primary & 95\% &0.076626&0.718&5.360&5.242\\
+&99\% &0.042958&1.197&1.363&1.199\\
+Sensitivity &95\% &\textbf{0.094561}&\textbf{0.886}&5.571&5.430\\
+&99\% &\textbf{0.042832}&\textbf{1.222}&1.316&1.269\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proposed model reduces the mean loss relative to the matched static-frequency model by \textbf{0.886\% at 95\% and 1.222\% at 99\%}. On the primary scale the corresponding reductions are 0.718\% and 1.197\%. The largest relative gain within either matched comparison occurs at the more extreme 99\% quantile. The repeated direction of the improvement across both scale choices supports the interpretation that frequency adaptation provides incremental predictive information, although comparisons across different volatility scales do not isolate the effect of frequency. This interpretation is consistent with the distinction between quantile forecasting accuracy and model specification in the literature on consistent scoring functions \cite{gneiting2011,ehm2016}.
+
+Marginal calibration concerns the frequency of realized VaR violations, ideally $1-\alpha$ for a correctly calibrated loss quantile, whereas the pinball score measures the magnitude and direction of quantile errors. As emphasized by \cite{kupiec1995,christoffersen1998,nolde2017}, coverage and comparative predictive accuracy provide complementary information. Relative to its static-frequency control, the proposed model produces six fewer 95\% violations (237 to 231) and two fewer 99\% violations (56 to 54). Its observed violation rates of 5.430\% and 1.269\% are closer to the nominal 5\% and 1\% rates. It also reduces 99\% violations by seven relative to the fixed-residual-quantile benchmark (61 to 54). The primary dynamic POT and dynamic tail-excess multiplier each record 51 violations at 99\%, and quantile-hit feedback records 52; thus the proposed model leads on pinball rather than on all coverage metrics. Counts alone cannot establish independence or conditional coverage.
+
+The archived simultaneous 95\% bootstrap intervals for the matched static-to-dynamic improvement on the sensitivity scale, using 42-bar blocks and 5,000 replicates, are $[-0.428,2.005]\%$ and $[-0.978,3.236]\%$ at the two VaR levels, respectively. These intervals use the fixed development benchmark as denominator, not the static model's mean loss. They include zero, so the positive ablation estimates describe the observed sample rather than confirm a statistically significant improvement.
+
+\clearpage
+\subsection{Calibration of the standardized tail-event probability}
+Standardized POT threshold events are distinct from final VaR violations. Let $I_t=\mathbf{1}\{Z_t>u\}$ denote the observed standardized threshold event and $p_t$ its forecast probability. The archived diagnostics assess event-frequency calibration through the observed count $\sum_t I_t$, the expected count $\sum_t p_t$, and two strictly proper probability scores \cite{gneitingraftery2007}:
+\begin{equation}
+\mathrm{BS}=\frac{1}{n}\sum_{t=1}^n(p_t-I_t)^2,\qquad
+\mathrm{LogS}=-\frac{1}{n}\sum_{t=1}^n
+ [I_t\log p_t+(1-I_t)\log(1-p_t)].
+\end{equation}
+Lower scores are preferable; aggregate counts do not measure individual probability accuracy.
+
+\begin{table}[!htbp]\centering
+\caption{Archived pooled calibration diagnostics for standardized POT threshold events (4,254 origins within each scale). The expected count is the sum of forecast event probabilities. Lower Brier and logarithmic scores indicate better probability forecasting.}
+\label{tab:pot_probability_calibration}
+\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Scale & Frequency & Observed & Expected & Brier & Log score\\\midrule
+Primary & Static &502&425.839&0.104402&0.364627\\
+& Dynamic &502&446.103&0.104410&0.364934\\
+Sensitivity & Static &500&425.839&0.104026&0.363594\\
+& \textbf{Dynamic (proposed)} &500&445.792&\textbf{0.103996}&0.363684\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pot_probability_calibration} provides further evidence about the mechanism. On the sensitivity scale, the observed number of standardized threshold exceedances is 500, while the dynamic forecast increases the aggregate expected count from 425.839 to 445.792. The absolute count discrepancy falls from 74.161 to 54.208, a reduction of approximately \textbf{26.9\%} relative to the static control. The proposed model also produces the lowest pooled Brier score in its matched comparison (0.103996 versus 0.104026). Its logarithmic score is slightly higher, however, illustrating that improved aggregate event-frequency agreement does not necessarily entail improvement under every proper score. The primary-scale dynamic forecast similarly reduces the aggregate count discrepancy, but does not improve either pooled probability score.
+
+The archived high-volatility subgroup provides an informative complementary diagnostic: on the sensitivity scale, 95 standardized threshold events occur over 716 origins, compared with expected counts of 71.674 (static) and 85.166 (dynamic). In this subgroup, the dynamic mechanism improves both the Brier score (0.116139 to 0.115150) and logarithmic score (0.396854 to 0.392219). These descriptive changes support adaptive tail occurrence during elevated market risk \cite{bee2019,candia2024,fuentes2025}, complementing the preceding high-volatility 95\% VaR findings without constituting confirmatory subgroup evidence.
+
+The ablations identify adaptive frequency as the source of the within-scale gains: lower quantile loss at both VaR levels, fewer matched VaR violations and closer aggregate threshold-event counts. These findings support an interpretable dynamic POT specification with adaptive tail probability and fixed conditional severity. The following section evaluates statistical inference and power.
+\clearpage
 \section{Statistical inference and power}
 The original proposed family comprises six one-sided tests against E19--E21 at both levels with Holm adjustment \cite{holm1979}. Write $\Delta_{j,c}=E[d_{j,c,t}]$. The null is $\Delta_{j,c}\leq0$ and the alternative is $\Delta_{j,c}>0$. Joint confirmation requires rejection of every null at familywise significance 5\%; the VaR confidence levels are not the test confidence level. The weekly studentized candidate statistic uses 42 consecutive four-hour slots and lag-3 Bartlett long-run variance. The three empirical null reference distributions use 42-, 84- and 168-bar blocks; the maximum right-tail probability for each contrast is then Holm-adjusted. Blocks do not cross scored segment boundaries. With 168-bar blocks, the 144-origin December segment cannot contribute resampled blocks, although it contributes the original mean. Independent simulation seeds separate reference calibration from its audit. The prospective procedure remains inactive; no confirmatory $p$-values exist. The archived calibrated simulation uses 5,000 replicates and a 42-bar block baseline. The worst partial-null rejection rate reaches 5.66\%, so final size certification remains outstanding.
 \begin{table}[ht]\centering
@@ -590,5 +664,6 @@ Archived code, forecasts, protocols and diagnostics are available at \url{https:
 \bibitem{ehm2016} W. Ehm, T. Gneiting, A. Jordan and F. Kr\"{u}ger, Of quantiles and expectiles: Consistent scoring functions, Choquet representations and forecast rankings, Journal of the Royal Statistical Society: Series B 78 (2016) 505--562. \url{https://doi.org/10.1111/rssb.12154}.
 \bibitem{nolde2017} N. Nolde and J. F. Ziegel, Elicitability and backtesting: Perspectives for banking regulation, Annals of Applied Statistics 11 (2017) 1833--1874. \url{https://doi.org/10.1214/17-AOAS1041}.
 \bibitem{giacomini2006} R. Giacomini and H. White, Tests of conditional predictive ability, Econometrica 74 (2006) 1545--1578. \url{https://doi.org/10.1111/j.1468-0262.2006.00718.x}.
+\bibitem{gneitingraftery2007} T. Gneiting and A. E. Raftery, Strictly proper scoring rules, prediction, and estimation, Journal of the American Statistical Association 102 (2007) 359--378. \url{https://doi.org/10.1198/016214506000001437}.
 \end{thebibliography}
 \end{document}
