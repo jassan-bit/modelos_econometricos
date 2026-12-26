@@ -348,52 +348,150 @@ The archived audit records exact alignment of the candidate and three frozen ben
 A prospective phase was designed but not activated. It requires independent new outcomes after an approved registration date, immutable time-stamped forecasts emitted before the corresponding losses, a fixed sample size and complete calendar, externally verified provenance and an inferential procedure with satisfactory size and power. The feasibility analysis does not authorize an arbitrary extension of the already inspected sample or any further tuning. This separation determines the scope of the empirical findings.
 \clearpage
 \section{Historical predictive performance}
-\begin{table}[ht]\centering
-\caption{Mean pinball loss (basis points), 4,254 common historical origins. Bold denotes the descriptive minimum among these five models.}
-\begin{tabular}{lrr}\toprule Model&95\%&99\%\\\midrule
-E22-S&\textbf{10.578425}&\textbf{3.463176}\\
-E22-A10&10.601334&3.544677\\
-E19&10.675230&3.527596\\
-E20&10.652288&3.469215\\
-E21&10.677017&3.463748\\\bottomrule
+\subsection{Aggregate accuracy at both VaR levels}
+The central empirical finding is that the proposed dynamic peaks-over-threshold (POT) model, using the sensitivity high-frequency volatility scale, achieves the lowest pooled quantile loss at both risk levels among the five focal forecasting procedures. The comparison uses the same 4,254 four-hour forecast origins, the same realized losses in basis points and the same quantile-specific pinball score for every procedure. This common evaluation basis is essential: a difference in the average score measures the relative accuracy of the forecasts rather than a difference in the observation periods or loss definitions. The theoretical motivation for a consistent quantile scoring rule follows \cite{gneiting2011,ehm2016,nolde2017}. A smaller score represents a closer balance between the asymmetric penalties for underestimating and overestimating the conditional loss quantile. Scores are compared within each confidence level, not across levels with different penalty weights.
+
+\begin{table}[!htbp]
+\centering
+\caption{Pooled mean pinball loss in basis points on 4,254 common historical forecast origins. Bold indicates the lowest loss among the five focal procedures at each confidence level.}
+\label{tab:pooled_accuracy}
+\small
+\begin{tabular}{p{.60\linewidth}rr}\toprule
+Forecasting procedure & 95\% VaR & 99\% VaR\\\midrule
+\textbf{Proposed dynamic POT (sensitivity scale)} & \textbf{10.578425} & \textbf{3.463176}\\
+Dynamic POT (primary scale) & 10.601334 & 3.544677\\
+High-frequency scale with fixed residual quantiles & 10.675230 & 3.527596\\
+Dynamic tail-excess multiplier & 10.652288 & 3.469215\\
+Quantile-hit feedback & 10.677017 & 3.463748\\\bottomrule
 \end{tabular}
 \end{table}
-Relative gains against E19, E20 and E21 are respectively 0.906819\%, 0.693401\% and 0.923409\% at 95\%, and 1.826179\%, 0.174080\% and 0.016523\% at 99\%. These rankings are descriptive. The complete earlier benchmark requires a separate comparable-calendar audit.
-\begin{table}[ht]\centering
-\caption{Relative reduction in pooled pinball loss versus each frozen rival (\%).}
-\begin{tabular}{lrr}\toprule Rival&95\%&99\%\\\midrule
-E19&0.906819&1.826179\\
-E20&0.693401&0.174080\\
-E21&0.923409&0.016523\\
-\bottomrule\end{tabular}
+
+Table~\ref{tab:pooled_accuracy} shows that the proposed specification attains mean losses of \textbf{10.578425 bp at 95\% VaR and 3.463176 bp at 99\% VaR}. At 95\%, the second-ranked procedure is the dynamic POT model using the primary scale (10.601334 bp), and the strongest of the three frozen comparator procedures is the dynamic tail-excess multiplier (10.652288 bp). At 99\%, the quantile-hit feedback model (3.463748 bp) is the closest competitor, followed by the tail-excess multiplier (3.469215 bp). The fixed-residual-quantile procedure and the primary-scale dynamic POT procedure have larger 99\% scores. Thus the sensitivity-scale specification improves on all four alternative procedures numerically at both levels; the identity of its closest competitor nevertheless changes with the target quantile.
+
+The change from the primary to the sensitivity high-frequency scale reduces the pooled pinball score by approximately 0.216\% at 95\% and 2.299\% at 99\%. These reductions show why the sensitivity specification is the most promising retained candidate for this particular historical comparison. They concern the complete scale-and-tail specification: the alternative scale changes the standardized loss distribution on which the fixed tail is estimated. Consequently, the cross-scale contrast does not by itself identify the effect of dynamic frequency adaptation. That contribution is assessed separately using a matched static-frequency control with the same fitted scale and severity.
+
+\subsection{Magnitude and interpretation of the predictive gains}
+To quantify incremental forecasting accuracy against each frozen comparator, the relative reduction in mean pinball loss is
+\[
+G_{j,c}=100\,\frac{\overline S_{j,c}-\overline S_{\mathrm{proposed},c}}
+{\overline S_{j,c}},
+\]
+where the bar denotes the mean over the common historical origins. Positive values indicate lower average quantile loss for the proposed model, and the absolute difference is measured in basis points of score. The percentages below are reductions in a forecasting loss function, not in the predicted VaR itself or the realized financial loss.
+
+\begin{table}[!htbp]
+\centering
+\caption{Absolute and relative improvements of the proposed dynamic POT model over the three frozen comparators. Positive values favor the proposed model; bold identifies the largest relative reduction at each level.}
+\label{tab:relative_gains}
+\small
+\begin{tabular}{p{.39\linewidth}rrrr}\toprule
+&\multicolumn{2}{c}{95\% VaR}&\multicolumn{2}{c}{99\% VaR}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Comparator & bp & Gain (\%) & bp & Gain (\%)\\\midrule
+High-frequency scale with fixed residual quantiles & 0.096805 & 0.906819 & 0.064420 & \textbf{1.826179}\\
+Dynamic tail-excess multiplier & 0.073863 & 0.693401 & 0.006039 & 0.174080\\
+Quantile-hit feedback & 0.098593 & \textbf{0.923409} & 0.000572 & 0.016523\\\bottomrule
+\end{tabular}
 \end{table}
-\begin{figure}[ht]\centering
-\begin{tikzpicture}[x=2.5cm,y=.75cm,font=\small]
-\foreach \x in {0,.5,1,1.5,2}{\draw[gray!25] (\x,0)--(\x,4.5);\node[below] at (\x,0){\x};}
-\foreach \n/\a/\b/\y in {E19/.906819/1.826179/3.5,E20/.693401/.174080/2.15,E21/.923409/.016523/.8}{
-\node[left] at (0,\y+.12){\n};
+
+Table~\ref{tab:relative_gains} shows favorable numerical results in all six focal pairwise comparisons. At 95\%, score reductions range from 0.693401\% to 0.923409\%. The largest improvement at this confidence level is against quantile-hit feedback, corresponding to 0.098593 bp of average pinball loss. The gains against the fixed-residual-quantile scale and the dynamic tail-excess multiplier are 0.906819\% and 0.693401\%, respectively. The latter represents the comparison with the strongest frozen 95\% benchmark, so it is the most conservative of the three observed relative advantages at that risk level.
+
+At 99\%, the proposed model reduces the score of the fixed-residual-quantile scale by \textbf{1.826179\%}, the largest of the six observed gains, with an absolute reduction of 0.064420 bp. The reduction against the dynamic tail-excess multiplier is 0.174080\%, and the smallest but still positive gain is 0.016523\% against quantile-hit feedback. The corresponding unrounded score difference is approximately 0.000572313 bp. Reporting this small difference explicitly is necessary to distinguish a numerical minimum from a large effect. Rounding before ranking would conceal or distort such a narrow margin.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=2.65cm,y=.79cm,font=\small]
+\foreach \x in {0,.5,1,1.5,2}{
+\draw[gray!23] (\x,.2)--(\x,4.35);
+\node[below,font=\scriptsize] at (\x,.2){\x};}
+\draw[ink!70] (0,.2)--(0,4.35);
+\node[anchor=east,align=right,font=\small] at (-.04,3.62){High-frequency scale\\with fixed residual quantiles};
+\node[anchor=east,align=right,font=\small] at (-.04,2.27){Dynamic tail-excess\\multiplier};
+\node[anchor=east,align=right,font=\small] at (-.04,.92){Quantile-hit feedback};
+\foreach \a/\b/\y in {.906819/1.826179/3.5,.693401/.174080/2.15,.923409/.016523/.8}{
 \fill[sea!65!teal] (0,\y+.17) rectangle (\a,\y+.45);
 \fill[lav!65!violet] (0,\y-.18) rectangle (\b,\y+.10);
 \node[right,font=\scriptsize] at (\a,\y+.31){\pgfmathprintnumber[fixed,precision=3]{\a}};
 \node[right,font=\scriptsize] at (\b,\y-.04){\pgfmathprintnumber[fixed,precision=3]{\b}};
 }
-\fill[sea!65!teal] (.13,4.7) rectangle (.25,4.9);\node[right] at (.25,4.8){95\% VaR};
-\fill[lav!65!violet] (1,4.7) rectangle (1.12,4.9);\node[right] at (1.12,4.8){99\% VaR};
-\node[below] at (1,-.45){Relative reduction in score (\%)};
+\fill[sea!65!teal] (.02,4.65) rectangle (.15,4.85);
+\node[right] at (.15,4.75){95\% VaR};
+\fill[lav!65!violet] (1.02,4.65) rectangle (1.15,4.85);
+\node[right] at (1.15,4.75){99\% VaR};
+\node[below] at (1,-.12){Relative reduction in pinball loss (\%)};
 \end{tikzpicture}
-\caption{Descriptive effect sizes on common historical origins. Values are reductions in quantile score, not VaR levels or returns.}
+\caption{Historical relative gains for the proposed dynamic POT model. Each pair of bars uses the same comparator and the same 4,254 forecast origins. Values are rounded to three decimals for display; the full precision is reported in Table~\ref{tab:relative_gains}.}
+\label{fig:relative_gains}
 \end{figure}
-\begin{table}[ht]\centering
-\caption{Temporal stability of E22-S versus E21 on the three scored segments (pinball bp).}
+
+Figure~\ref{fig:relative_gains} visualizes the distinction between the two levels. All three 95\% bars are positive and relatively similar in magnitude, whereas the 99\% gains vary substantially by benchmark. The improvement over the fixed-residual-quantile scale is especially visible at 99\%. In contrast, the two tail-adaptive competitors already exploit information from extreme losses, and the narrower gains against them suggest that adding a different tail-dynamic mechanism offers smaller incremental opportunities relative to more specialized benchmarks. This interpretation is consistent with the broader evidence that the predictive rankings of dynamic extreme-value methods depend on the specification, risk functional and evaluation score \cite{candia2024,tomlinson2024}. It is a comparison of observed effects, not a formal decomposition of the rival mechanisms.
+
+\subsection{Temporal stability and behavior in different volatility regimes}
+Pooled means summarize the complete historical calendar, but they can conceal variation across market conditions. Table~\ref{tab:temporal_stability} therefore compares the proposed model with the quantile-hit feedback model, the nearest rival at 99\% VaR, in each of the three archived scored segments. The table preserves all periods, including those with unfavorable differences. Differences are evaluated within periods and at the same confidence level.
+
+\begin{table}[!htbp]
+\centering
+\caption{Temporal comparison against quantile-hit feedback. Mean pinball loss in basis points; bold identifies the lower score of the two procedures for each segment and VaR level.}
+\label{tab:temporal_stability}
+\small
 \begin{tabular}{lrrrrr}\toprule
-& &\multicolumn{2}{c}{95\%}&\multicolumn{2}{c}{99\%}\\
-Segment&$n$&E22-S&E21&E22-S&E21\\\midrule
-Historical&3564&10.05946&10.09479&3.21945&3.22190\\
-Extension&546&10.04336&9.93666&3.61619&3.60865\\
-December&144&25.45172&27.89440&8.91511&8.90013\\\bottomrule
+& &\multicolumn{2}{c}{95\% VaR}&\multicolumn{2}{c}{99\% VaR}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Segment & $n$ & Proposed & Feedback & Proposed & Feedback\\\midrule
+Historical & 3,564 & \textbf{10.05946} & 10.09479 & \textbf{3.21945} & 3.22190\\
+Extension & 546 & 10.04336 & \textbf{9.93666} & 3.61619 & \textbf{3.60865}\\
+December & 144 & \textbf{25.45172} & 27.89440 & 8.91511 & \textbf{8.90013}\\\bottomrule
 \end{tabular}
+
+\smallskip
+{\footnotesize Proposed: dynamic POT on the sensitivity scale. Feedback: frozen quantile-hit feedback procedure.}
 \end{table}
-The extension favors E21 at both levels, and the December 99\% score also favors E21. Consequently, a pooled minimum is not a claim of uniform temporal dominance. In the archived low, middle and high scale regimes ($n=1699,1839,716$), reductions relative to E21 are respectively $-1.270$, $0.936$, $3.138$ percent at 95\%, and $0.308$, $0.627$, $-1.424$ percent at 99\%. Regime results are exploratory and should not be used to choose a new scoring subset after observing outcomes.
+
+In the 3,564-origin historical segment, the proposed model has a lower score at both levels, with reductions of approximately 0.350\% and 0.076\%, respectively. The September--November extension favors quantile-hit feedback at both levels by small margins. December yields the largest observed segment-level improvement against this rival at 95\%: the score decreases from 27.89440 to 25.45172 bp, a relative reduction of \textbf{8.757\%}. However, the corresponding 99\% December score increases slightly. The December period accounts for only 144 of 4,254 scored origins and has much larger absolute losses than the earlier periods. When the segment differences are weighted by their observation counts, December contributes approximately 0.082686 bp to the net 0.098593-bp pooled 95\% advantage against quantile-hit feedback. At 99\%, the advantage in the historical segment is largely offset by the two subsequent segments. The pooled gain is therefore informative but does not establish that the method dominates in every period.
+
+The archived regime classification uses the square root of the mean realized variance across the preceding six four-hour bars, with thresholds fixed using the initial development period. The low-, middle- and high-volatility groups comprise 1,699, 1,839 and 716 forecast origins, respectively. Since the classification uses lagged observations, the target loss does not determine which regime is assigned to the origin. Figure~\ref{fig:regime_gains} presents the existing subgroup results against quantile-hit feedback.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.38cm,y=.83cm,font=\small]
+\foreach \x in {-2,-1,0,1,2,3,4}{
+\draw[gray!23] (\x,.25)--(\x,4.3);
+\node[below,font=\scriptsize] at (\x,.25){\x};
+}
+\draw[ink!85,thick] (0,.25)--(0,4.3);
+\node[anchor=east,align=right,font=\small] at (-2.1,3.62){Low volatility\\($n=1,699$)};
+\node[anchor=east,align=right,font=\small] at (-2.1,2.27){Middle volatility\\($n=1,839$)};
+\node[anchor=east,align=right,font=\small] at (-2.1,.92){High volatility\\($n=716$)};
+\foreach \a/\b/\y in {-1.270/.308/3.5,.936/.627/2.15,3.138/-1.424/.8}{
+\fill[sea!65!teal] (0,\y+.17) rectangle (\a,\y+.45);
+\fill[lav!65!violet] (0,\y-.18) rectangle (\b,\y+.10);
+\ifdim\a pt<0pt
+\node[left,font=\scriptsize] at (\a,\y+.31){\pgfmathprintnumber[fixed,precision=3]{\a}};
+\else
+\node[right,font=\scriptsize] at (\a,\y+.31){\pgfmathprintnumber[fixed,precision=3]{\a}};
+\fi
+\ifdim\b pt<0pt
+\node[left,font=\scriptsize] at (\b,\y-.04){\pgfmathprintnumber[fixed,precision=3]{\b}};
+\else
+\node[right,font=\scriptsize] at (\b,\y-.04){\pgfmathprintnumber[fixed,precision=3]{\b}};
+\fi
+}
+\fill[sea!65!teal] (-1.1,4.65) rectangle (-.9,4.85);
+\node[right] at (-.9,4.75){95\% VaR};
+\fill[lav!65!violet] (1.45,4.65) rectangle (1.65,4.85);
+\node[right] at (1.65,4.75){99\% VaR};
+\node[below] at (1,-.12){Relative reduction in pinball loss (\%)};
+\end{tikzpicture}
+\caption{Exploratory regime-specific gains of the proposed dynamic POT model relative to quantile-hit feedback. Positive bars favor the proposed model; negative bars favor the comparator. The three groups exhaust the common historical sample.}
+\label{fig:regime_gains}
+\end{figure}
+
+At 95\%, the proposed model performs best relative to feedback in the high-volatility group (3.138\% reduction), followed by the middle-volatility group (0.936\%); the low-volatility group instead favors feedback by 1.270\%. At 99\%, the proposed model improves on feedback in the low and middle regimes by 0.308\% and 0.627\%, respectively, while the high-volatility group favors feedback by 1.424\%. Consequently, the middle regime is the only one in which the proposed candidate shows a favorable relative loss at both levels. The comparatively large 95\% high-volatility gain is particularly relevant for analyzing the role of adaptive tail probabilities under changing market conditions. Related cryptocurrency forecasting research has emphasized the importance of performance during unstable periods \cite{buse2025}, and the distinction between unconditional and condition-specific predictive ability is formalized by \cite{giacomini2006}. The present regime results are descriptive rather than formal conditional predictive-ability tests; they cannot justify retrospectively choosing favorable regimes for a confirmatory comparison.
+
+\subsection{Summary of the historical contribution}
+The principal contribution of the results is the identification of a parsimonious dynamic POT specification with the lowest observed pooled pinball loss at both 95\% and 99\% among the five focal procedures, without modifying the archived competitors. The positive gains against all three frozen benchmarks across both confidence levels, the improvement of 1.826179\% against the fixed-residual-quantile scale at 99\%, and the 3.138\% high-volatility and 8.757\% December gains against feedback at 95\% are the strongest descriptive findings. The mechanism is economically interpretable as a combination of predictable high-frequency volatility and the adaptation of standardized threshold-exceedance probabilities, in the tradition of conditional extreme-value risk forecasting \cite{mcneil2000,bee2019,ke2022}.
+
+The magnitudes and temporal heterogeneity of these gains are reported alongside the subsequent matched ablation, coverage assessment and power diagnostics. In particular, the smallest 99\% difference must be interpreted in light of the sampling variability of serially dependent paired loss differences; \cite{coroneo2025} show why stronger dependence can make the detection of differences in forecasting accuracy difficult. These historical rankings characterize the evidence available at candidate selection. They do not constitute statistical confirmation or a ranking of all previously studied procedures, which would require a separate comparable-calendar audit.
+\clearpage
 \section{Ablation and calibration}
 On the sensitivity scale, static A00 yields 10.672986 and 3.506008, compared with 10.578425 and 3.463176 for dynamic A10. This is a descriptive comparison of frequency adaptation with fixed severity. The severity update collapsed to zero during development, so severity ablations are structurally identical rather than evidence against every dynamic severity model.
 E22-S records 231 and 54 exceedances, versus nominal expectations of 212.7 and 42.54. E21 records 226 and 52; E20 records 224 and 51. Thus lower quantile loss does not imply better coverage. No independent calibration claim is made.
@@ -489,5 +587,8 @@ Archived code, forecasts, protocols and diagnostics are available at \url{https:
 \bibitem{kupiec1995} P. H. Kupiec, Techniques for verifying the accuracy of risk measurement models, Journal of Derivatives 3 (1995) 73--84. \url{https://doi.org/10.3905/jod.1995.407942}.
 \bibitem{christoffersen1998} P. F. Christoffersen, Evaluating interval forecasts, International Economic Review 39 (1998) 841--862. \url{https://doi.org/10.2307/2527341}.
 \bibitem{kunsch1989} H. R. K\"{u}nsch, The jackknife and the bootstrap for general stationary observations, Annals of Statistics 17 (1989) 1217--1241. \url{https://doi.org/10.1214/aos/1176347265}.
+\bibitem{ehm2016} W. Ehm, T. Gneiting, A. Jordan and F. Kr\"{u}ger, Of quantiles and expectiles: Consistent scoring functions, Choquet representations and forecast rankings, Journal of the Royal Statistical Society: Series B 78 (2016) 505--562. \url{https://doi.org/10.1111/rssb.12154}.
+\bibitem{nolde2017} N. Nolde and J. F. Ziegel, Elicitability and backtesting: Perspectives for banking regulation, Annals of Applied Statistics 11 (2017) 1833--1874. \url{https://doi.org/10.1214/17-AOAS1041}.
+\bibitem{giacomini2006} R. Giacomini and H. White, Tests of conditional predictive ability, Econometrica 74 (2006) 1545--1578. \url{https://doi.org/10.1111/j.1468-0262.2006.00718.x}.
 \end{thebibliography}
 \end{document}
