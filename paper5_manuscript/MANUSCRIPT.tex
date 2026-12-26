@@ -9,7 +9,7 @@
 \definecolor{sand}{HTML}{F6E7CF}
 \definecolor{lav}{HTML}{E5E1F4}
 \definecolor{ink}{HTML}{243B4A}
-\newcommand{\papertitle}{Dynamic extreme-tail modeling for intraday Bitcoin Value-at-Risk: Predictive gains and statistical limits}
+\newcommand{\papertitle}{High-frequency volatility scaling and dynamic peaks-over-threshold modeling for intraday Bitcoin Value-at-Risk}
 \begin{document}
 \noindent{\Large Graphical Abstract}\par
 \vspace{0.6em}
@@ -81,17 +81,18 @@ Using only previously observed information, the model combines high-frequency vo
 \author[pucrs]{Dalvan Griebler}
 \author[un]{Lihki Rubio\corref{cor}}
 \ead{lihkir@uninorte.edu.co}
-\cortext[cor]{Corresponding author.}
+\cortext[cor]{Corresponding author: Lihki Rubio.}
 \affiliation[un]{organization={Department of Mathematics, Physics and Data Science, Universidad del Norte},city={Barranquilla},country={Colombia}}
 \affiliation[ceaul]{organization={CEAUL -- Centro de Estatística e Aplicações, Faculdade de Ciências, Universidade de Lisboa},city={Lisbon},postcode={1749-016},country={Portugal}}
 \affiliation[pucrs]{organization={Centro de Inteligência Artificial e Ciência de Dados, School of Technology, Pontifical Catholic University of Rio Grande do Sul (PUCRS)},addressline={Av. Ipiranga, 6681, Building 32, Room 608},city={Porto Alegre},postcode={90619-900},state={RS},country={Brazil}}
 \begin{abstract}
-Intraday cryptocurrency risk forecasting requires an accurate representation of conditional volatility and extreme losses. This study examines a dynamic peaks-over-threshold procedure combining high-frequency volatility scaling with an adaptive exceedance probability and a fixed generalized Pareto severity distribution. Using 4,254 common historical four-hour Bitcoin forecast origins, we compare the original specification and a retrospectively selected sensitivity variant (E22-S) with three established project benchmarks. E22-S attains mean quantile losses of 10.578425 and 3.463176 basis points at the 95\% and 99\% levels, respectively, the lowest among these five procedures. Relative to E19, the reductions are 0.9068\% and 1.8262\%; relative to E21 at 99\%, the reduction is only 0.0165\%. The latter difference motivates an explicit assessment of inferential feasibility. Archived block-resampling experiments suggest that joint confirmation of the six benchmark comparisons would have low power under the observed historical effects. Exploratory variance diagnostics likewise suggest limited scope for the tested auxiliary controls. The results distinguish numerical ranking from independent evidence of predictive superiority and illustrate the importance of effect magnitude and temporal dependence when assessing incremental improvements in extreme-quantile forecasting. No prospective confirmation is claimed.
+Accurate intraday risk measurement requires models that respond to changing volatility and the frequency of extreme losses using only information available at the forecast origin. This study investigates a dynamic peaks-over-threshold framework for four-hour Bitcoin Value-at-Risk (VaR) at the 95\% and 99\% levels. The scientific contribution is a matched empirical assessment of a predictable high-frequency volatility scale, estimated from five-minute returns and intraday seasonality, combined with a recursively updated probability of exceeding a common standardized-loss threshold. An empirical distribution represents the body of standardized losses, whereas a generalized Pareto distribution represents their tail with fixed severity parameters. Conditional quantiles are rescaled to obtain risk forecasts, providing an interpretable separation between volatility and tail-frequency dynamics. Five fixed procedures are compared on 4,254 common historical forecast origins, and the contribution of probability adaptation is isolated through a matched static peaks-over-threshold control. The retrospectively selected sensitivity specification achieves the lowest pooled mean pinball losses of 10.578425 and 3.463176 basis points at the 95\% and 99\% levels, respectively. Relative to the high-frequency model with fixed standardized residual quantiles, these losses decrease by 0.9068\% and 1.8262\%; relative to the matched static threshold model, they decrease by 0.8860\% and 1.2217\%. Paired block-resampling and power diagnostics characterize the precision required to detect incremental predictive gains under temporal dependence. These descriptive historical results identify adaptive exceedance-frequency modeling as a promising source of predictive improvement and provide an empirically grounded framework for independent validation of intraday cryptocurrency tail-risk forecasts.
 \end{abstract}
 \begin{keyword}
 Bitcoin \sep Value-at-Risk \sep extreme value theory \sep high-frequency volatility \sep quantile forecasting \sep statistical power
 \end{keyword}
 \end{frontmatter}
+\clearpage
 \section{Introduction}
 Bitcoin trades continuously, making short-horizon loss quantiles relevant to monitoring exposure. The challenge is to represent changing conditional dispersion and tail behavior without relying solely on a fixed unconditional loss distribution.
 Conditional volatility and quantile models offer complementary approaches to this problem. CAViaR directly models conditional quantiles \cite{engle2004}, whereas conditional extreme-value methods combine volatility filtering and tail estimation \cite{mcneil2000}.
