@@ -746,18 +746,132 @@ The strongest achieved empirical result remains the proposed model's favorable s
 Independent confirmation requires a prespecified estimand, a scientifically relevant effect size, authenticated forecasts on a complete future calendar, and satisfactory strong error control and joint power. No prospective phase has been activated. The archived calculations identify the precision required to establish statistical superiority. The following section examines variance reduction without changing forecasts.
 \clearpage
 \section{Exploratory variance diagnostics}
-The archived P3 report gives a calendar-aware Bartlett HAC(41) long-run variance of 1.721304 and historical standard error 0.020115. A normal one-sided approximation for 80\% marginal power at the historical effect requires a standard error near 0.000230. At 10,920 future origins the implied variance reduction is approximately 99.9664\%.
-The reported full-sample projection on scale, dynamic exceedance probability and dynamic-minus-static quantile reduces HAC(41) variance by 0.6666\%. This is an exploratory oracle projection, not a validated control-variate estimator. The diagnostic uses the reconstructed historical loss differential and three auxiliary predictors, standardized scale, dynamic exceedance probability and dynamic-minus-static 99\% quantile. Let $\widetilde d_t=d_t-\bar d$ and $\widetilde X_t=X_t-\bar X$. With Bartlett HAC matrix $\Omega$ computed over the common calendar, the full-sample projection uses $\gamma=\Omega_{XX}^{+}\Omega_{Xd}$ and residual long-run variance $\Omega_{dd}-\Omega_{dX}\Omega_{XX}^{+}\Omega_{Xd}$. Centering by sample means does not supply known population control means. Consequently, an oracle residual variance is not the sampling variance of an unbiased feasible control-variate estimator. At lag 41, the residual variance is 1.709830 instead of 1.721304. Under the marginal normal approximation, an 80\% target at one-sided 5\% significance and effect $\Delta$ requires $\Omega\lesssim n[\Delta/(z_{.95}+z_{.80})]^2$. This calculation omits simultaneous testing, hence is not a sufficient joint-design criterion.
-\begin{table}[ht]\centering
-\caption{P3 historical oracle projection; no valid confirmatory estimator is implied.}
-\begin{tabular}{rrrr}\toprule HAC lag&Original LRV&Residual LRV&Reduction (\%)\\\midrule
+\label{sec:variance_diagnostics}
+\subsection{Calendar-aware precision of the most restrictive contrast}
+The preceding power analysis identifies the 99\% VaR comparison against quantile-hit feedback as the principal restriction on joint statistical confirmation. Importantly, the proposed dynamic POT model already has the lower historical mean pinball score; the question here is whether the sampling variance of that paired score difference can be reduced without altering either forecast or the target estimand. Dependence-aware analysis is essential because the variability of the mean differential, not merely its marginal dispersion, determines inferential precision \cite{diebold1995,neweywest1987,coroneo2025}.
+
+The \href{https://github.com/jassan-bit/modelos_econometricos/blob/main/e22_s_power_optimization/P3_FEASIBILITY_REPORT.md}{archived historical diagnostic} uses 4,254 aligned origins, matching realized losses and reconstruction of the proposed 99\% pinball score (3.463176 bp). The mean advantage over quantile-hit feedback is $\bar d=0.0005723131$ bp of score, with marginal variance 2.158625 bp$^2$. Let $\widetilde d_t=d_t-\bar d$. To respect missing origins, the diagnostic places centered differences on the complete four-hour calendar, writing $v_k=\widetilde d_t$ at a scored slot and $v_k=0$ otherwise. With $n$ scored observations, the Bartlett long-run variance (LRV) at lag $L$ is
+\begin{equation}
+\widehat\Omega_L=\widehat\gamma_0+
+2\sum_{h=1}^{L}\left(1-\frac{h}{L+1}\right)\widehat\gamma_h,\qquad
+\widehat\gamma_h=\frac{1}{n}\sum_{k=h+1}^{K}v_kv_{k-h},
+\end{equation}
+where $K$ is the number of calendar slots. Missing slots do not become adjacent observations or imputed losses. At the reference lag $L=41$, the archived LRV is 1.721304 bp$^2$ and the mean's standard error is $\sqrt{\widehat\Omega_{41}/n}=0.0201155$ bp.
+
+For a prospective sample of $N$ origins, assuming stable LRV and a true effect $\Delta$ equal to the observed difference, a one-sided normal approximation gives marginal power $\Phi(\Delta\sqrt{N/\Omega}-z_{0.95})$. Requiring 80\% marginal power yields the following precision benchmark:
+\begin{equation}
+\mathrm{SE}_{\max}=\frac{\Delta}{z_{0.95}+z_{0.80}}\simeq0.00023017,\qquad
+\Omega_{\max}(N)=N\,\mathrm{SE}_{\max}^{\,2}.
+\end{equation}
+
+\begin{table}[!htbp]\centering
+\caption{Archived normal-approximation precision targets at the observed 99\% advantage against quantile-hit feedback. Required reductions are relative to the reference HAC(41) LRV of 1.721304 bp$^2$.}
+\label{tab:variance_targets}
+\small
+\begin{tabular}{@{}rrr@{}}\toprule
+Future origins $N$&Maximum LRV (bp$^2$)&Required LRV reduction (\%)\\\midrule
+1,092&0.0000578525&99.996639\\
+2,184&0.0001157049&99.993278\\
+4,368&0.0002314098&99.986556\\
+6,552&0.0003471147&99.979834\\
+10,920&0.0005785246&\textbf{99.966390}\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:variance_targets} shows how larger samples relax the variance constraint while retaining the same assumed mean advantage. Even at 10,920 origins, the normal marginal benchmark requires a reduction of 99.966390\% in the reference LRV. The historical standard error is approximately 87 times the target standard error. These calculations provide a transparent necessary precision benchmark within the stated approximation, not a sufficient criterion for six-test joint power or a general impossibility bound.
+
+\clearpage
+\subsection{Auxiliary predictors and exploratory long-run variance projection}
+The diagnostic uses three predictable auxiliary variables: the standardized volatility scale, dynamic POT exceedance probability and difference between the dynamic- and static-frequency 99\% quantiles. These represent volatility, tail occurrence and the forecast adjustment without changing the original forecasts or loss differential.
+
+Control-variate methods exploit auxiliary information to improve precision \cite{glynn2002}. Define $\widetilde X_t=X_t-\bar X$ for control vector $X_t$. Partition the calendar-aware Bartlett HAC matrix of $(\widetilde d_t,\widetilde X_t^\top)^\top$ as
+\begin{equation}
+\widehat\Omega=
+\begin{pmatrix}
+\widehat\Omega_{dd}&\widehat\Omega_{dX}\\
+\widehat\Omega_{Xd}&\widehat\Omega_{XX}
+\end{pmatrix}.
+\end{equation}
+The archived full-sample projection minimizes estimated residual LRV through the Moore--Penrose pseudoinverse:
+\begin{equation}
+\widehat\gamma=\widehat\Omega_{XX}^{+}\widehat\Omega_{Xd},\qquad
+\widehat\Omega_{\mathrm{res}}=
+\widehat\Omega_{dd}-\widehat\Omega_{dX}\widehat\Omega_{XX}^{+}\widehat\Omega_{Xd}.
+\end{equation}
+The relative diagnostic reduction is $100(1-\widehat\Omega_{\mathrm{res}}/\widehat\Omega_{dd})$. The same historical panel estimates and evaluates the oracle projection.
+
+\begin{table}[!htbp]\centering
+\caption{Historical oracle projection across Bartlett HAC lags. LRV is in bp$^2$; bold marks the largest diagnostic reduction. No confirmatory estimator is implied.}
+\label{tab:oracle_variance}
+\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+HAC lag (bars)&Original LRV&Oracle residual LRV&Reduction (\%)\\\midrule
 17&1.721196&1.717479&0.21597\\
-41&1.721304&1.709830&0.66660\\
-83&1.820518&1.803018&0.96126\\
+41 (reference)&1.721304&1.709830&0.66660\\
+83&1.820518&1.803018&\textbf{0.96126}\\
 167&1.916368&1.900945&0.80476\\\bottomrule
 \end{tabular}
 \end{table}
-No feasible estimator was established. An independent reproducibility audit of the complete raw archives and assumptions is still needed.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=2.75cm,y=2.5cm,font=\small]
+\foreach \y in {0,.25,.50,.75,1.00}{
+\draw[gray!24] (-.42,\y)--(3.42,\y);
+\node[anchor=east,font=\scriptsize] at (-.45,\y){\pgfmathprintnumber[fixed zerofill,precision=2]{\y}};
+}
+\draw[ink!85] (-.42,1.10)--(-.42,0)--(3.42,0);
+\foreach \x/\h/\r in {0/17/.21597,1/41/.66660,2/83/.96126,3/167/.80476}{
+\fill[sea!60!teal] (\x-.21,0) rectangle (\x+.21,\r);
+\node[above,font=\scriptsize] at (\x,\r){\pgfmathprintnumber[fixed zerofill,precision=5]{\r}};
+\node[below,font=\scriptsize] at (\x,0){\h};
+}
+\draw[teal!75!black,thick] (.79,0) rectangle (1.21,.66660);
+\draw[teal!75!black,thick] (1.79,0) rectangle (2.21,.96126);
+\node[below] at (1.5,-.12){Bartlett HAC lag (four-hour bars)};
+\node[rotate=90] at (-.96,.54){LRV reduction (\%)};
+\end{tikzpicture}
+\caption{Relative reductions from the archived oracle projection. The reference 41-bar lag and the largest observed reduction at lag 83 are outlined. The vertical axis is limited to 1.10\% to reveal the small differences.}
+\label{fig:oracle_variance}
+\end{figure}
+
+Table~\ref{tab:oracle_variance} and Figure~\ref{fig:oracle_variance} show positive diagnostic reductions at all four lags. The largest is \textbf{0.96126\%} at 83 bars; the 41-bar reference decreases from 1.721304 to 1.709830 bp$^2$ (0.66660\%). This suggests modest explanatory information in the controls. The reference projected standard error falls by about 0.334\% (0.0201155 to 0.0200483 bp), not a validated estimator improvement.
+
+\clearpage
+\subsection{Variance budget, estimand preservation and scientific implications}
+The achieved diagnostic reductions must be evaluated against the much smaller allowable variance at the historical effect. Figure~\ref{fig:variance_budget} expresses both quantities relative to the original HAC(41) LRV. At 10,920 origins, the maximum variance is only 0.033610\% of the original, whereas the oracle projection retains 99.333403\%. The residual LRV of 1.709830 bp$^2$ is approximately 2,956 times the target 0.000578525 bp$^2$. The logarithmic axis makes this gap visible without obscuring the precision targets at smaller sample sizes.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=2.80cm,y=.95cm,font=\small]
+\foreach \y/\lbl in {-3/0.001,-2/0.01,-1/0.1,0/1,1/10,2/100}{
+\draw[gray!24] (0,\y)--(4,\y);
+\node[left,font=\scriptsize] at (0,\y){\lbl};
+}
+\draw[ink!85,thick] (0,2.27)--(0,-3)--(4.10,-3);
+\foreach \x/\n in {0/{1,092},1/{2,184},2/{4,368},3/{6,552},4/{10,920}}{
+\node[below,font=\scriptsize] at (\x,-3){\n};
+}
+\draw[ink,thick,dashed] (0,1.9971)--(4,1.9971);
+\draw[very thick,teal!75!black] plot[mark=*,mark size=1.9pt] coordinates {(0,-2.47354)(1,-2.17251)(2,-1.87148)(3,-1.69538)(4,-1.47354)};
+\node[above,font=\scriptsize,anchor=south] at (2,1.9971){Oracle residual: 99.3334\%};
+\node[above right,font=\scriptsize,teal!75!black] at (0,-2.47){0.003361\%};
+\node[above left,font=\scriptsize,teal!75!black] at (4,-1.47){0.033610\%};
+\draw[<->,ink!70] (3.92,-1.40)--(3.92,1.92);
+\node[fill=white,inner sep=2pt,anchor=east,font=\scriptsize] at (3.85,.23){$\approx$ 2,956-fold variance gap};
+\node[below] at (2,-3.40){Future origins (tested design grid)};
+\node[rotate=90] at (-.65,-.48){LRV relative to original (\%, log scale)};
+\end{tikzpicture}
+\caption{Precision budget at the historical 99\% score advantage. The dashed reference is the in-sample oracle residual; the lower line shows the analytically permitted LRV for 80\% marginal power under the normal approximation. Equal vertical distances represent multiplicative changes.}
+\label{fig:variance_budget}
+\end{figure}
+
+A genuine control-variate estimator must preserve the target expected paired difference. If an auxiliary vector has known population mean $\mu_X$ and $\gamma$ is fixed, then
+\begin{equation}
+E[d_t-\gamma^\top(X_t-\mu_X)]=E[d_t].
+\end{equation}
+In contrast, substituting the mean of the same evaluation sample gives $\bar d-\gamma^\top(\bar X-\bar X)=\bar d$ exactly; a smaller residual LRV does not imply a smaller sampling variance of that identical estimator. Control-variate theory requires valid centering \cite{glynn2002}; approaches for dependent simulated observations use additional structure \cite{dellaportas2012}, and modern auxiliary-prediction inference requires methods that account for estimation uncertainty \cite{angelopoulos2023}. These frameworks motivate future methodological investigation, but their assumptions have not been established for the Bitcoin forecasting calendar.
+
+The diagnostic therefore demonstrates modest historical variance explainability without changing any original VaR prediction. It also establishes a quantitative gap between the tested controls and the precision required by the reference design. The original report records exact alignment of the pilot and sensitivity files, but not a full independent rival-archive or hash-manifest audit. No feasible mean-preserving reduced-variance estimator, independent prospective sample or certified confirmatory test was established. This identifies the main limitation of the current evidence while retaining the proposed model's numerical lead, and does not rule out every possible valid variance-reduction method.
+\clearpage
 \section{Discussion and limitations}
 The sensitivity variant improves the historical quantile score at both levels relative to the focal benchmarks, but the closest competitor at 99\% is practically difficult to distinguish under the archived power scenarios. Neither a numerical minimum nor failure to reject establishes superiority or equivalence. The single asset, fixed horizon, retrospective selection, uncertain regime stability, outstanding modern benchmarks and incomplete full-text literature access limit the scope of the evidence. The proposed margin of practical relevance has not been economically validated.
 \section{Conclusion}
@@ -803,5 +917,8 @@ Archived code, forecasts, protocols and diagnostics are available at \url{https:
 \bibitem{gneitingraftery2007} T. Gneiting and A. E. Raftery, Strictly proper scoring rules, prediction, and estimation, Journal of the American Statistical Association 102 (2007) 359--378. \url{https://doi.org/10.1198/016214506000001437}.
 \bibitem{neweywest1987} W. K. Newey and K. D. West, A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix, Econometrica 55 (1987) 703--708. \url{https://doi.org/10.2307/1913610}.
 \bibitem{morris2019} T. P. Morris, I. R. White and M. J. Crowther, Using simulation studies to evaluate statistical methods, Statistics in Medicine 38 (2019) 2074--2102. \url{https://doi.org/10.1002/sim.8086}.
+\bibitem{glynn2002} P. W. Glynn and R. Szechtman, Some new perspectives on the method of control variates, in: K. T. Fang, F. J. Hickernell, H. Niederreiter (Eds.), Monte Carlo and Quasi-Monte Carlo Methods 2000, Springer, Berlin, 2002, pp. 27--49. \url{https://doi.org/10.1007/978-3-642-56046-0_3}.
+\bibitem{dellaportas2012} P. Dellaportas and I. Kontoyiannis, Control variates for estimation based on reversible Markov chain Monte Carlo samplers, Journal of the Royal Statistical Society: Series B 74 (2012) 133--161. \url{https://doi.org/10.1111/j.1467-9868.2011.01000.x}.
+\bibitem{angelopoulos2023} A. N. Angelopoulos, S. Bates, C. Fannjiang, M. I. Jordan and T. Zrnic, Prediction-powered inference, Science 382 (2023) 669--674. \url{https://doi.org/10.1126/science.adi6000}.
 \end{thebibliography}
 \end{document}
