@@ -130,56 +130,150 @@ Oliveira et al. (2026) \cite{oliveira2026}&Nonlinear scale; daily VaR and expect
 \end{table}
 \clearpage
 \section{Methodology}
-Let $L_t=-10^4\log(P_{t+4h}/P_t)$ denote the four-hour loss in basis points and $s_t>0$ the frozen high-frequency scale. The standardized loss is $Z_t=L_t/s_t$. For threshold $u$ and exceedance probability $p_t$, the conditional excess distribution is generalized Pareto with scale $\beta$ and shape $\xi$.
-The archived E22-S specification uses $u=1.12968644699$, $p_0=0.100103199174$, $\beta=0.743243342274$, $\xi=0.113431679823$ (rounded for display). Its frequency state is
+\subsection{Forecast target and information set}
+The proposed model decomposes conditional Bitcoin losses into a predictable high-frequency scale and a standardized loss whose tail probability evolves over time. This structure builds on volatility-filtered extreme value methods \cite{mcneil2000} and realized peaks-over-threshold approaches \cite{bee2019}, but isolates the incremental effect of adaptive tail frequency. At each four-hour forecast origin $t$, let $P_t$ be the price observed at that boundary and $P_{t+4h}$ the price four hours later. The target is the negative log return in basis points (bp):
+\begin{equation}\label{eq:loss_target}
+L_t=-10^4\log\left(\frac{P_{t+4h}}{P_t}\right),\qquad Z_t=\frac{L_t}{s_t},\quad s_t>0.
+\end{equation}
+Positive $L_t$ denotes a price loss. The scale $s_t$ is measured in bp, so $Z_t$ is dimensionless. Write $\mathcal F_t$ for the information available at the origin, including all completed bars and the known UTC calendar cell of the target bar. For a confidence level $c\in\{0.95,0.99\}$, the objective is the conditional quantile $q_{c,t}=\inf\{q:\Pr(L_t\leq q\mid\mathcal F_t)\geq c\}$. The scale is computed before observing $L_t$, and the tail state is updated only after this loss becomes available. Subscripts $t-1,t-6,t-42$ denote preceding four-hour bars, and $t+1$ denotes the next forecast origin.
+
+\subsection{Predictable high-frequency volatility scale}
+Each nonoverlapping four-hour bar contains 48 five-minute log returns, expressed in basis points as $r_{t,j}$, $j=1,\ldots,48$. From the completed bar, define its aggregate return and realized variation over three windows:
 \begin{align}
-p_t&=\operatorname{logit}^{-1}(\operatorname{logit}(p_0)+a_t),\\
-a_{t+1}&=\operatorname{clip}_{[-1.5,1.5]}
-[2^{-1/6}a_t+0.30(\mathbf1\{Z_t>u\}-p_t)].
+R_t&=\sum_{j=1}^{48}r_{t,j}, & V_t&=\sum_{j=1}^{48}r_{t,j}^2,\
+V_{t,12}&=\sum_{j=37}^{48}r_{t,j}^2, & V_{t,6}&=\sum_{j=43}^{48}r_{t,j}^2.
 \end{align}
-The state is initialized at zero and updated after the loss is observed. Severity parameters remain fixed. For confidence level $c$, the forecast is
-\[
-q_{c,t}=s_t\begin{cases}
-Q_B(c/(1-p_t)),&c\leq1-p_t,\\
-u+\frac{\beta}{\xi}[(p_t/(1-c))^\xi-1],&c>1-p_t,
-\end{cases}
-\]
-where $Q_B$ is the empirical body quantile function with linear interpolation. The zero-shape limit uses $\beta\log(p_t/(1-c))$.
-\subsection{Predictable high-frequency scale}
-At four-hour origin $t$, let $r_{t,j}$, $j=1,\ldots,48$, be the five-minute log returns (in bp) in bar $t$. Define $R_t=\sum_jr_{t,j}$, $V_t=\sum_jr_{t,j}^2$, $V_{t,12}=\sum_{j=37}^{48}r_{t,j}^2$, $V_{t,6}=\sum_{j=43}^{48}r_{t,j}^2$, $N_t=\sum_j\min(r_{t,j},0)^2$ and
-\[
-B_t=\frac{\pi}{2}\frac{48}{47}\sum_{j=2}^{48}|r_{t,j}r_{t,j-1}|.
-\]
-The three log-scale observables are $z_t^{(k)}=\tfrac12\log(\max(V_{t,k},10^{-8}))$, for $k=48,12,6$, with $V_{t,48}=V_t$. A frozen seasonal profile $g_{i,k}$ is the development mean in UTC cell $i$ minus the overall development mean. The cell combines six four-hour slots with weekday, Saturday and Sunday groups (18 cells). Set $\widetilde z_t^{(k)}=z_t^{(k)}-\lambda g_{i(t),k}$ and
-\begin{align}
-X_t={}&(1,\overline{\widetilde z}_{t,1},\overline{\widetilde z}_{t,6},
-\overline{\widetilde z}_{t,42},\widetilde z_{t-1}^{(12)},
-\widetilde z_{t-1}^{(6)},\\
-&N_{t-1}/V_{t-1}-.5,\ R_{t-1}/\sqrt{V_{t-1}},
-\operatorname{clip}_{[0,1]}(1-B_{t-1}/V_{t-1}))^\top,
-\nonumber
+The latter two sums describe variation during the most recent 60 and 30 minutes of the bar. These complementary horizons provide an adaptive description of recent dispersion. To distinguish downside variation and discontinuous price movements, we also construct
+\begin{align}\label{eq:high_frequency_measures}
+N_t&=\sum_{j=1}^{48}\min(r_{t,j},0)^2,\\
+B_t&=\frac{\pi}{2}\frac{48}{47}\sum_{j=2}^{48}|r_{t,j}r_{t,j-1}|,\\
+J_t&=\operatorname{clip}_{[0,1]}\left(1-\frac{B_t}{V_t}\right).
 \end{align}
-where $\overline{\widetilde z}_{t,h}=h^{-1}\sum_{i=1}^h\widetilde z_{t-i}^{(48)}$. Ordinary least squares estimates $\theta$ for the deseasonalized log-scale target using development observations only. If $\mu$ is the development mean of $z^{(48)}$, the operational scale is
-\[
-s_t=\exp\{\mu+\kappa(X_t^\top\theta-\mu)+\lambda g_{i(t),48}\}.
-\]
-For E22-S, $\lambda=1$, $\kappa=0.8$ and $\mu=4.3025740742$. The frozen coefficient vector (rounded) is
-\[
+Here $N_t$ is the realized negative semivariance, $B_t$ is the finite-sample-adjusted bipower variation, and $J_t$ is a bounded proxy for the fraction of variation attributable to jumps. Bipower variation is motivated by the separation of continuous and jump variation in Barndorff-Nielsen and Shephard \cite{barndorff2004}; the use of signed variation is supported by Patton and Sheppard \cite{patton2015}. These quantities are predictors, not exact identification of individual jumps in finite samples. Throughout, $\operatorname{clip}_{[l,h]}(x)=\min\{h,\max\{l,x\}\}$.
+
+To accommodate the recurrent volatility patterns documented for Bitcoin \cite{hansen2024}, the three realized variation measures are first transformed to logarithmic scales:
+\begin{equation}
+z_t^{(k)}=\tfrac12\log\left(\max\{V_{t,k},10^{-8}\}\right),\quad k\in\{48,12,6\},\quad V_{t,48}=V_t.
+\end{equation}
+The factor $1/2$ converts log variance to log volatility; the numerical floor ensures a finite logarithm. The UTC cell $i(t)$ is the combination of one of six four-hour time slots and one of three day groups (weekday, Saturday or Sunday). For each of the 18 cells and each window $k$, the frozen seasonal profile is
+\begin{equation}
+g_{i,k}=\overline z_{i,k}^{\mathrm{dev}}-\overline z_k^{\mathrm{dev}},\qquad
+\widetilde z_t^{(k)}=z_t^{(k)}-\lambda g_{i(t),k}.
+\end{equation}
+The means use only development observations, and $\lambda$ controls the magnitude of the seasonal adjustment. Following the multi-horizon realized-volatility idea of Corsi \cite{corsi2009}, let
+\begin{equation}
+\overline{\widetilde z}_{t,h}=\frac{1}{h}\sum_{i=1}^{h}\widetilde z_{t-i}^{(48)},\qquad h\in\{1,6,42\}.
+\end{equation}
+These horizons summarize the preceding four hours, one day and one week, respectively. The nine-dimensional feature vector is
+\begin{equation}\label{eq:features}
 \begin{aligned}
-\theta={}&(.545509,.198098,.362076,.180050,.125138,\\
-& .049908,-.047664,-.000734,-.150677)^\top .
+X_t=\big(&1,\overline{\widetilde z}_{t,1},\overline{\widetilde z}_{t,6},
+\overline{\widetilde z}_{t,42},\widetilde z_{t-1}^{(12)},\widetilde z_{t-1}^{(6)},\\
+&N_{t-1}/V_{t-1}-0.5,\ R_{t-1}/\sqrt{V_{t-1}},\ J_{t-1}\big)^\top.
 \end{aligned}
-\]
-The 18-by-3 profile and full precision parameters are retained in \texttt{e19/freeze.json}. The design requires 42 contiguous preceding bars. The live bar enters the forecast only through its deterministic UTC cell; realized values are used strictly after its close. E22-A10 uses the original primary scale with $\lambda=1.25$ and the same elasticity. The empirical versus Student-$t$ label identifies the frozen E19 scale specification; E22 subsequently estimates its own POT body and tail.
+\end{equation}
+The last three predictors describe the centered downside share, the net return normalized by realized variation, and the bounded jump proxy. The previous-bar index in these terms and the lagged averages ensures predictability. Forty-two contiguous preceding bars are required. The current bar enters the prediction only through its known UTC cell, not its future realized variation.
 
-\subsection{Threshold selection and factorial controls}
-The 90th percentile of the development standardized losses defines $u$. There are 3,876 eligible losses and 388 exceedances. The GPD maximum likelihood fit uses 4 starting shapes and bounds $0\leq\xi<1$. The body is the ordered empirical array below or equal to the threshold, with the threshold appended if necessary. State half-lives of 6, 42 and 168 bars and update gains of 0, .04, .12 and .30 were evaluated on the development folds by binary log score for frequency and GPD log score for severity. Both selected frequency updates have six-bar half-life and gain .30; severity gain is zero. A00 disables both updates, A10 enables frequency only, A01 enables severity only and A11 enables both. Because the selected severity gain vanishes, A01 coincides with A00 and A11 with A10. This limits attribution to the selected parameter family, not all possible severity models.
+Let $\mathcal D$ be the set of eligible development origins. Ordinary least squares fits the deseasonalized log-scale target with the feature vector in Eq.~\eqref{eq:features}:
+\begin{equation}
+\widehat\theta=\arg\min_{\theta\in\mathbb R^9}\sum_{t\in\mathcal D}
+\left(\widetilde z_t^{(48)}-X_t^\top\theta\right)^2.
+\end{equation}
+The fitted predictor is then shrunk toward the development center $\mu=\overline z_{48}^{\mathrm{dev}}$ and the expected seasonal component is restored. The operational positive scale is
+\begin{equation}\label{eq:scale}
+s_t=\exp\left\{\mu+\kappa(X_t^\top\widehat\theta-\mu)+\lambda g_{i(t),48}\right\}.
+\end{equation}
+The elasticity $\kappa=0.8$ attenuates deviations of the predicted log-scale from its development center. The sensitivity specification uses $\lambda=1$ and $\mu=4.3025740742$. The nine estimated coefficients, rounded for presentation, are
+\begin{equation}
+\begin{aligned}
+\widehat\theta=(&0.545509,0.198098,0.362076,0.180050,0.125138,\\
+&0.049908,-0.047664,-0.000734,-0.150677)^\top.
+\end{aligned}
+\end{equation}
+The complete 18-by-3 seasonal profile and full-precision coefficients are archived with the frozen parameters. The scale is time-varying through observed features, although its coefficients remain fixed. It serves as a predictable normalization in bp rather than an assumption about the exact conditional standard deviation.
 
-\subsection{Frozen comparators}
-E19 uses high-frequency scale forecasts with fixed standardized residual quantiles (Student-$t$ for the primary 95\% scale and empirical quantile for the sensitivity 99\% scale), sorted when necessary. E20 fits a GPD for each level and introduces a predictable bounded log multiplier on the tail excess, updated by hit error and a severity signal. E21 uses static 95\% POT and a 99\% multiplier updated by the quantile hit error: $x_{t+1}=\operatorname{clip}_{[-.70,.70]}[2^{-1/6}x_t+.30(\mathbf1\{L_t>q_{.99,t}^{\mathrm{raw}}\}-.01)]$, with thresholds .925 and .875 respectively. E22's update differs by targeting exceedances of a common standardized threshold rather than hits at each final risk quantile. All these comparators remain fixed.
+\subsection{Threshold selection and conditional tail severity}
+The development standardized losses from Eq.~\eqref{eq:loss_target} determine a common threshold $u$, chosen as their empirical 90th percentile. There are $n=3,876$ eligible developmental losses and $m=388$ strict exceedances. Define $I_t=\mathbf1\{Z_t>u\}$ and $Y_t=Z_t-u$ whenever $I_t=1$. The initial exceedance probability is $p_0=m/n=0.100103199174$.
+
+The generalized Pareto distribution (GPD) is the standard limiting approximation for excesses over a sufficiently high threshold under extreme-value domain-of-attraction conditions \cite{balkema1974,pickands1975}. Conditional on an exceedance, the fitted severity distribution is
+\begin{equation}\label{eq:gpd}
+G_{\beta,\xi}(y)=1-\left(1+\frac{\xi y}{\beta}\right)^{-1/\xi},
+\quad y\geq0,\quad \beta>0,
+\end{equation}
+with the exponential limit $G_{\beta,0}(y)=1-\exp(-y/\beta)$ for $\xi=0$. The scale $\beta$ determines the magnitude of standardized excesses, while $\xi$ governs tail heaviness. For $\xi>0$, maximum likelihood estimates these parameters through
+\begin{equation}
+\ell(\beta,\xi)=-m\log\beta-\left(1+\frac{1}{\xi}\right)
+\sum_{t\in\mathcal D:I_t=1}\log\left(1+\frac{\xi Y_t}{\beta}\right).
+\end{equation}
+The fit uses four starting shapes and the restriction $0\leq\xi<1$, with the exponential likelihood at the zero-shape boundary. The selected frozen quantities are $u=1.12968644699$, $\beta=0.743243342274$ and $\xi=0.113431679823$ (rounded). The positive fitted shape corresponds to a heavy upper loss tail. Below the threshold, the body quantile function $Q_B$ is obtained by linear interpolation of the sorted development losses at or below $u$, appending the threshold if necessary so that $Q_B(1)=u$. These body and severity components remain unchanged during the historical replay.
+
+\subsection{Dynamic exceedance probability}
+The mathematical distinction of the proposed specification is that the common standardized-threshold probability $p_t=\Pr(Z_t>u\mid\mathcal F_t)$ varies recursively while the severity distribution in Eq.~\eqref{eq:gpd} remains fixed. The Bernoulli log likelihood for one observed threshold indicator is
+\begin{equation}
+\ell_t(a_t)=I_t\log p_t+(1-I_t)\log(1-p_t),\quad
+p_t=\operatorname{logit}^{-1}\left(\operatorname{logit}(p_0)+a_t\right).
+\end{equation}
+The derivative with respect to the log-odds state $a_t$ is $\partial\ell_t/\partial a_t=I_t-p_t$. Thus the difference between realized and predicted exceedance can be interpreted as an unscaled Bernoulli score, consistent with the observation-driven score-update principle of Creal et al.\ \cite{creal2013}. The actual bounded recursion used in this study is
+\begin{align}\label{eq:frequency_update}
+p_t&=\operatorname{logit}^{-1}\left(\operatorname{logit}(p_0)+a_t\right),\\
+a_{t+1}&=\operatorname{clip}_{[-1.5,1.5]}
+\left[2^{-1/6}a_t+0.30(I_t-p_t)\right].
+\end{align}
+Here $\operatorname{logit}(p)=\log[p/(1-p)]$ and $\operatorname{logit}^{-1}(x)=1/(1+e^{-x})$. The initial state is $a_0=0$. The persistence $\rho=2^{-1/6}\approx0.8909$ gives the state a six-bar (24-hour) half-life in the absence of new innovations. The gain 0.30 governs the response to forecast errors. An exceedance gives a positive innovation $1-p_t$, whereas a non-exceedance gives the negative innovation $-p_t$. Clipping the log-odds state prevents extreme probability estimates; the fitted baseline and bounds imply approximately $0.02422\leq p_t\leq0.33268$. Crucially, only completed-bar outcomes enter the next state, and $p_t$ represents the probability of a standardized threshold exceedance rather than an exceedance of the final VaR forecast.
+
+\subsection{Conditional distribution and derivation of VaR}
+Let $F_B$ denote the conditional body distribution corresponding to $Q_B$. Combining the body with the dynamic probability and fixed excess distribution yields
+\begin{equation}\label{eq:body_tail_cdf}
+F_t^Z(z)=\begin{cases}
+(1-p_t)F_B(z), & z\leq u,\\
+1-p_t\left(1+\xi(z-u)/\beta\right)^{-1/\xi}, & z>u.
+\end{cases}
+\end{equation}
+At $u$ the two branches meet with probability mass up to the threshold equal to $1-p_t$. For $c\leq1-p_t$, inversion of the body branch gives $Q_B(c/(1-p_t))$. For $c>1-p_t$, set $F_t^Z(z)=c$ and rearrange the tail survival function:
+\begin{align}
+1-c&=p_t\left(1+\frac{\xi(z-u)}{\beta}\right)^{-1/\xi},\\
+1+\frac{\xi(z-u)}{\beta}&=\left(\frac{p_t}{1-c}\right)^{\xi},\\
+z&=u+\frac{\beta}{\xi}\left[\left(\frac{p_t}{1-c}\right)^{\xi}-1\right].
+\end{align}
+Multiplying the standardized conditional quantiles by the positive scale in Eq.~\eqref{eq:scale} produces the operational forecast:
+\begin{equation}\label{eq:var_forecast}
+q_{c,t}=s_t\begin{cases}
+Q_B\left(c/(1-p_t)\right),&c\leq1-p_t,\\
+u+\dfrac{\beta}{\xi}\left[\left(\dfrac{p_t}{1-c}\right)^\xi-1\right],&c>1-p_t.
+\end{cases}
+\end{equation}
+For $\xi=0$, the excess quantile in the tail branch is $\beta\log(p_t/(1-c))$. The two forecasts share the same distribution, so the 99\% quantile is no smaller than the 95\% quantile. Given the fitted probability bounds, the 99\% quantile always uses the tail branch; the 95\% quantile uses the body when $p_t\leq0.05$. In the tail branch, holding the scale and severity fixed yields the analytical sensitivity
+\begin{equation}
+\frac{\partial q_{c,t}}{\partial p_t}=s_t\frac{\beta}{p_t}\left(\frac{p_t}{1-c}\right)^\xi>0.
+\end{equation}
+This relationship explains how increasing the estimated frequency of extreme standardized losses raises the conditional tail quantile even without changing GPD severity. It is an analytical property of the fitted specification, not an additional fitted component.
+
+\subsection{Development selection and matched controls}
+Development folds evaluated half-lives of 6, 42 and 168 bars and update gains of $0$, $0.04$, $0.12$ and $0.30$, using the binary log score for frequency and the GPD log score for severity. Both retained dynamic specifications use a six-bar frequency half-life and gain $0.30$, while the selected severity gain is zero. The original dynamic specification uses the primary volatility scale with $\lambda=1.25$ and the same elasticity $\kappa=0.8$. The sensitivity specification uses the alternative scale with $\lambda=1$ as described above; both subsequently estimate their own empirical body and GPD tail. The fixed residual-quantile distribution used in the scale benchmark is not imposed on the dynamic POT distribution.
+
+The factorial controls distinguish static frequency and severity, dynamic frequency only, dynamic severity only, and frequency plus severity adaptation. Since the selected severity gain is zero, the severity-only control coincides with the static model, and the combined control coincides with the dynamic-frequency model. In the matched static control, $a_t=0$ and $p_t=p_0$ throughout; the scale, threshold, body and GPD severity are identical to the dynamic-frequency counterpart. Comparing these two forecasts therefore isolates the frequency-update mechanism within the selected specification family, without claiming that all possible time-varying severity models are ineffective.
+
+\subsection{Frozen comparator procedures}
+Three established comparators are retained without changing their fitted parameters or forecasts. The high-frequency scale model with fixed standardized residual quantiles uses Student-$t$ quantiles for the primary 95\% scale and empirical quantiles for the sensitivity 99\% scale, sorted to preserve quantile ordering when necessary. The dynamic tail-excess multiplier model fits a generalized Pareto distribution separately for each level and uses a predictable bounded log multiplier on the tail excess, updated by a hit error and a severity signal. The quantile-hit feedback model uses static peaks-over-threshold forecasting at 95\% and adjusts the 99\% excess multiplier according to the original recursion
+\begin{equation}
+x_{t+1}=\operatorname{clip}_{[-0.70,0.70]}\left[2^{-1/6}x_t+
+0.30\left(\mathbf1\{L_t>q_{.99,t}^{\mathrm{raw}}\}-0.01\right)\right],
+\end{equation}
+with threshold quantile levels 0.925 and 0.875, respectively. Here $q_{.99,t}^{\mathrm{raw}}$ denotes the raw 99\% forecast entering that comparator's hit feedback. These comparator mechanisms target fixed residual quantiles, tail-excess magnitude, or final-quantile hits, whereas the proposed dynamic specification targets the exceedance frequency of a shared standardized threshold.
+
+\subsection{Quantile scoring and paired evaluation}
+The pinball score is appropriate for assessing conditional quantile forecasts because its expected value is minimized at the target quantile \cite{gneiting2011}. For loss $L_t$ and predicted quantile $q_{c,t}$, the score is
+\begin{equation}\label{eq:pinball}
+S_c(L_t,q_{c,t})=(L_t-q_{c,t})\left(c-\mathbf1\{L_t<q_{c,t}\}\right).
+\end{equation}
+Underprediction is weighted by $c$ and overprediction by $1-c$. For a continuous conditional loss distribution, differentiating the expected score with respect to the forecast gives $F_t^L(q)-c$, establishing its quantile optimum. Let $q_{j,c,t}$ be comparator $j$'s forecast and $q_{c,t}^{\mathrm{dyn}}$ the proposed sensitivity specification's forecast. The pairwise differential is
+\begin{equation}\label{eq:paired}
+d_{j,c,t}=S_c(L_t,q_{j,c,t})-S_c(L_t,q_{c,t}^{\mathrm{dyn}}).
+\end{equation}
+A positive differential favors the proposed forecast at that origin. Averaging over the same historical origins and computing relative differences in pooled loss gives the numerical comparison; block resampling and power calculations separately assess detectability under serial dependence \cite{coroneo2025}.
 \section{Data and experimental design}
 BTCUSDT spot five-minute observations are aggregated into nonoverlapping four-hour UTC bars. Development comprises 3,960 bars from January 2023 through December 2024, with documented exclusions; six expanding validation windows yield 2,154 development targets. The retrospective evaluation contains 3,564 historical, 546 extension and 144 December origins. The continuous state replay comprises 4,380 bars, including 126 unscored bars. The historical outcomes were used in candidate selection and are not an independent confirmation sample. The last complete interval ended on 25 December 2026 at 00:00 UTC. A chronological replay with fixed parameters does not establish prospective validation when the specification is selected after inspecting the replay.
-The quantile score is $S_c(L,q)=(L-q)(c-\mathbf1\{L<q\})$. Positive paired differentials $d_{j,c,t}=S_c(L_t,q_{j,c,t})-S_c(L_t,q_{S,c,t})$ favor E22-S.
+All models are evaluated on the common calendar using the pinball score and paired differential defined in Eqs.~\eqref{eq:pinball} and \eqref{eq:paired}.
 \section{Historical predictive performance}
 \begin{table}[ht]\centering
 \caption{Mean pinball loss (basis points), 4,254 common historical origins. Bold denotes the descriptive minimum among these five models.}
@@ -307,6 +401,12 @@ Archived code, forecasts, protocols and diagnostics are available at \url{https:
 \bibitem{buse2025} R. Buse, K. G\"{o}rgen and M. Schienle, Predicting value at risk for cryptocurrencies with generalized random forests, International Journal of Forecasting 41 (2025) 1199--1222. \url{https://doi.org/10.1016/j.ijforecast.2024.12.002}.
 \bibitem{rubio2026} L. Rubio, K. V. Alba, C. E. Velasquez and F. R. Ramos, Stacked ML-GARCH for Bitcoin risk forecasting: A novel ensemble approach for superior Value-at-Risk estimation, Mathematics 14 (2026) 624. \url{https://doi.org/10.3390/math14040624}.
 \bibitem{oliveira2026} L. M. Oliveira, L. G. Felix and A. K. G. Rodrigues, Nonlinear scale dynamics and distribution choice in Bitcoin VaR--ES forecasting, Brazilian Review of Finance 24 (2026) e202604. \url{https://doi.org/10.12660/rbfin.v24n1.2026.97569}.
+\bibitem{barndorff2004} O. E. Barndorff-Nielsen and N. Shephard, Power and bipower variation with stochastic volatility and jumps, Journal of Financial Econometrics 2 (2004) 1--37. \url{https://doi.org/10.1093/jjfinec/nbh001}.
+\bibitem{patton2015} A. J. Patton and K. Sheppard, Good volatility, bad volatility: Signed jumps and the persistence of volatility, Review of Economics and Statistics 97 (2015) 683--697. \url{https://doi.org/10.1162/REST_a_00503}.
+\bibitem{balkema1974} A. A. Balkema and L. de Haan, Residual life time at great age, Annals of Probability 2 (1974) 792--804. \url{https://doi.org/10.1214/aop/1176996548}.
+\bibitem{pickands1975} J. Pickands III, Statistical inference using extreme order statistics, Annals of Statistics 3 (1975) 119--131. \url{https://doi.org/10.1214/aos/1176343003}.
+\bibitem{creal2013} D. Creal, S. J. Koopman and A. Lucas, Generalized autoregressive score models with applications, Journal of Applied Econometrics 28 (2013) 777--795. \url{https://doi.org/10.1002/jae.1279}.
+\bibitem{gneiting2011} T. Gneiting, Quantiles as optimal point forecasts, International Journal of Forecasting 27 (2011) 197--207. \url{https://doi.org/10.1016/j.ijforecast.2009.12.015}.
 \bibitem{holm1979} S. Holm, A simple sequentially rejective multiple test procedure, Scandinavian Journal of Statistics 6 (1979) 65--70.
 \end{thebibliography}
 \end{document}
