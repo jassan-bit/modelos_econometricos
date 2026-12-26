@@ -104,18 +104,31 @@ The proposed framework addresses this question through an interpretable decompos
 
 The empirical contribution is a comparison of five fixed forecasting procedures over 4,254 identical historical origins. The retrospectively selected sensitivity specification achieves the lowest pooled pinball loss at both VaR levels, with 10.578425 and 3.463176 basis points, respectively. The corresponding reductions against fixed standardized residual quantiles are 0.91\% and 1.83\%, while the matched static threshold comparison yields reductions of 0.89\% and 1.22\%. Paired loss analysis, block resampling and power diagnostics complement these descriptive gains by quantifying the precision needed for independent confirmation. This framework thus connects incremental predictive gains with their empirical detectability.
 \clearpage
-\section{Related work and scope}
-Prior work on realized POT \cite{bee2019}, dynamic Bitcoin tails \cite{ke2022} and discrete-time extreme-event modeling \cite{bien2026} constrains novelty claims. The archived literature audit identifies four inaccessible full texts and an outstanding modern SPOT/RPOT benchmark. Strong dependence in forecast loss differentials complicates predictive-accuracy inference \cite{coroneo2025}. The audit found overlapping concepts in all these lines of work. The specific empirical contribution is the fixed-scale matched comparison, post-selection transparency, and explicit quantification of joint power and precision limits. Four full texts were not recoverable in the archived audit; we do not infer that unexamined methods lack the same components. A complete novelty assessment remains necessary. Table~\ref{tab:lit} records the closest precedents and access limitations.
-\begin{table}[ht]\centering\small
-\caption{Closest prior work identified in the archived literature assessment.}\label{tab:lit}
-\begin{tabularx}{\linewidth}{lXX}\toprule Study&Overlap&Scope of evidence\\\midrule
-Ke et al.&Dynamic Bitcoin POT with tail parameter dynamics&Publisher fragments; full text pending\\
-Roy&Intraday conditional EVT for cryptocurrencies&Abstract and record; full text pending\\
-Patino and Peter&Intraday intensity/POT extreme events&Working-paper abstract; full text pending\\
-Bień-Barkowska and Herrera&Discrete-time extreme-event frequency&Record and public replication structure; full text pending\\
-Bee et al.&High-frequency predictors of frequency and severity&Full text examined in archived E22.1 audit\\\bottomrule
+\section{Literature review and research gap}
+Dynamic extreme-value models address conditional tails through volatility filtering or direct exceedance dynamics. Bee et al.\ \cite{bee2019} use high-frequency predictors for daily tail risk. Candia and Herrera\ \cite{candia2024} compare time-series and marked point-process models, finding that rankings depend on the target and score. Tomlinson et al.\ \cite{tomlinson2024} model asymmetric self-exciting daily extremes; Fuentes et al.\ \cite{fuentes2025} allow multiple tail parameters to vary in bank returns. Our framework instead isolates probability adaptation on standardized losses, fixing volatility-scale coefficients and tail severity.
+
+For cryptocurrencies, Ke et al.\ \cite{ke2022} investigate dynamic Bitcoin peaks-over-threshold modeling and Roy\ \cite{roy2023} conditional intraday extreme values. In their working paper, Patino and Peter\ \cite{patino2023} study multivariate self-exciting intensity models, whereas Bie\'{n}-Barkowska and Herrera\ \cite{bien2026} extend score-driven extreme-event modeling to discrete time. Our model updates the common exceedance probability after each completed four-hour bar and uses the same state for both risk levels.
+
+Recent alternatives emphasize volatility or direct quantile forecasting. Fiszeder et al.\ \cite{fiszeder2024} use robust range-based GARCH, Buse et al.\ \cite{buse2025} apply generalized random forests to 105 cryptocurrencies, and Rubio et al.\ \cite{rubio2026} stack econometric and machine-learning variance forecasts. Oliveira et al.\ \cite{oliveira2026} study nonlinear scale and distribution choice for daily Bitcoin VaR and expected shortfall, distinguishing numerical ranking from predictive-accuracy evidence.
+
+\textbf{Scientific gap.} Our question is whether adaptive standardized exceedance frequency improves four-hour Bitcoin VaR when scale estimation, severity, information and scoring calendar are matched. The static control isolates frequency adaptation; paired scoring and power analysis address detectability under dependence \cite{coroneo2025}. Table~\ref{tab:lit} contrasts documented mechanisms rather than head-to-head results. Four previously flagged full texts remain pending, and contemporary realized and score-driven POT models require common-calendar benchmarking.
+\begin{table}[!ht]\centering\footnotesize
+\caption{Literature comparison and the distinctive features of the proposed model.}\label{tab:lit}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+Study & Main approach & Distinction of the present study\\\midrule
+Bee et al. (2019) \cite{bee2019}&Realized predictors of daily tail risk&Four-hour forecasts with a frozen scale.\\
+Ke et al. (2022); Roy (2023) \cite{ke2022,roy2023}&Dynamic Bitcoin POT; intraday conditional extremes&Matched isolation of frequency adaptation.\\
+Patino and Peter (2023); Tomlinson et al. (2024) \cite{patino2023,tomlinson2024}&Self-exciting arrival dynamics; extremal dependence&One discrete-time probability state for standardized losses.\\
+Candia and Herrera (2024); Fuentes et al. (2025) \cite{candia2024,fuentes2025}&Dynamic tail models; multiple score-driven parameters&Fixed severity and frequency-only control.\\
+Bie\'{n}-Barkowska and Herrera (2026) \cite{bien2026}&Discrete-time score-driven extremes&High-frequency scale and common standardized threshold.\\
+Fiszeder et al. (2024); Rubio et al. (2026) \cite{fiszeder2024,rubio2026}&Robust range-based volatility; stacked variance forecasts&Tests tail adaptation beyond volatility.\\
+Buse et al. (2025) \cite{buse2025}&Generalized random forests for risk quantiles&Explicit conditional body and Pareto tail.\\
+Oliveira et al. (2026) \cite{oliveira2026}&Nonlinear scale; daily VaR and expected shortfall&Four-hour tail-frequency and power analysis.\\\bottomrule
 \end{tabularx}
 \end{table}
+\clearpage
 \section{Methodology}
 Let $L_t=-10^4\log(P_{t+4h}/P_t)$ denote the four-hour loss in basis points and $s_t>0$ the frozen high-frequency scale. The standardized loss is $Z_t=L_t/s_t$. For threshold $u$ and exceedance probability $p_t$, the conditional excess distribution is generalized Pareto with scale $\beta$ and shape $\xi$.
 The archived E22-S specification uses $u=1.12968644699$, $p_0=0.100103199174$, $\beta=0.743243342274$, $\xi=0.113431679823$ (rounded for display). Its frequency state is
@@ -287,6 +300,13 @@ Archived code, forecasts, protocols and diagnostics are available at \url{https:
 \bibitem{patino2023} Patino and Peter, Intraday Value at Risk Estimation with Multivariate Intensity Models: An Application to Cryptocurrencies, SSRN working paper (2023). \url{https://doi.org/10.2139/ssrn.4344049}.
 \bibitem{bien2026} Bie\'{n}-Barkowska and Herrera, When to be discrete: The importance of time formulation in the modeling of extreme events in finance, International Journal of Forecasting 42 (2026) 61--84. \url{https://doi.org/10.1016/j.ijforecast.2025.06.001}.
 \bibitem{coroneo2025} Coroneo and Iacone, Testing for equal predictive accuracy with strong dependence, International Journal of Forecasting 41 (2025) 1073--1092. \url{https://doi.org/10.1016/j.ijforecast.2024.11.003}.
+\bibitem{candia2024} C. Candia and R. Herrera, An empirical review of dynamic extreme value models for forecasting value at risk, expected shortfall and expectile, Journal of Empirical Finance 77 (2024) 101488. \url{https://doi.org/10.1016/j.jempfin.2024.101488}.
+\bibitem{tomlinson2024} M. F. Tomlinson, D. Greenwood and M. Mucha-Kruczy\'{n}ski, 2T-POT Hawkes model for left- and right-tail conditional quantile forecasts of financial log returns: Out-of-sample comparison of conditional EVT models, International Journal of Forecasting 40 (2024) 324--347. \url{https://doi.org/10.1016/j.ijforecast.2023.03.003}.
+\bibitem{fuentes2025} F. Fuentes, R. Herrera and A. Clements, Tail risk dynamics of banks with score-driven extreme value models, Journal of Empirical Finance 81 (2025) 101593. \url{https://doi.org/10.1016/j.jempfin.2025.101593}.
+\bibitem{fiszeder2024} P. Fiszeder, M. Ma{\l}ecka and P. Moln\'{a}r, Robust estimation of the range-based GARCH model: Forecasting volatility, value at risk and expected shortfall of cryptocurrencies, Economic Modelling 141 (2024) 106887. \url{https://doi.org/10.1016/j.econmod.2024.106887}.
+\bibitem{buse2025} R. Buse, K. G\"{o}rgen and M. Schienle, Predicting value at risk for cryptocurrencies with generalized random forests, International Journal of Forecasting 41 (2025) 1199--1222. \url{https://doi.org/10.1016/j.ijforecast.2024.12.002}.
+\bibitem{rubio2026} L. Rubio, K. V. Alba, C. E. Velasquez and F. R. Ramos, Stacked ML-GARCH for Bitcoin risk forecasting: A novel ensemble approach for superior Value-at-Risk estimation, Mathematics 14 (2026) 624. \url{https://doi.org/10.3390/math14040624}.
+\bibitem{oliveira2026} L. M. Oliveira, L. G. Felix and A. K. G. Rodrigues, Nonlinear scale dynamics and distribution choice in Bitcoin VaR--ES forecasting, Brazilian Review of Finance 24 (2026) e202604. \url{https://doi.org/10.12660/rbfin.v24n1.2026.97569}.
 \bibitem{holm1979} S. Holm, A simple sequentially rejective multiple test procedure, Scandinavian Journal of Statistics 6 (1979) 65--70.
 \end{thebibliography}
 \end{document}
