@@ -43,7 +43,7 @@
 \node[scalebox] (vol) at (-3.45,-8.45) {\textbf{Predictable volatility scale}\\ $s_t>0$ (basis points)\\ Parameters fixed in development};
 \node[tail] (pot) at (3.45,-8.45) {\textbf{Conditional body--tail quantile}\\ Empirical body and fixed GPD severity\\ $Q_t^Z(c)$};
 \node[draw=gaText!75,circle,fill=white,inner sep=2pt] (times) at (0,-10.40) {$\times$};
-\node[wide] (out) at (0,-12.00) {\textcolor{gaText}{\textbf{E22-S: four-hour-ahead Value-at-Risk}}\\[3pt]
+\node[wide] (out) at (0,-12.00) {\textcolor{gaText}{\textbf{Dynamic peaks-over-threshold model: four-hour-ahead VaR}}\\[3pt]
 $q_{c,t}=s_t\,Q_t^Z(c),\qquad c\in\{0.95,0.99\}$};
 \node[wide,fill=gaTeal!40!white] (result) at (0,-14.20) {\textcolor{gaText}{\textbf{Historical evaluation: 4,254 common forecast origins}}\\[3pt]
 Pinball loss: $10.578425$ bp (95\%) and $3.463176$ bp (99\%)\\
@@ -59,7 +59,7 @@ Lowest pooled score among five focal procedures};
 \end{tikzpicture}}
 \par\vspace{0.55em}
 \begin{minipage}{96mm}\small
-All forecasts use information available before the target four-hour loss. E22-S leads numerically on the historical sample; statistical superiority has not been established.
+Forecasts use only information available before the target four-hour loss. The dynamic peaks-over-threshold model with high-frequency volatility scaling leads numerically on the historical sample; statistical superiority has not been established.
 \end{minipage}
 \endgroup
 \end{center}
