@@ -584,31 +584,167 @@ The archived high-volatility subgroup provides an informative complementary diag
 The ablations identify adaptive frequency as the source of the within-scale gains: lower quantile loss at both VaR levels, fewer matched VaR violations and closer aggregate threshold-event counts. These findings support an interpretable dynamic POT specification with adaptive tail probability and fixed conditional severity. The following section evaluates statistical inference and power.
 \clearpage
 \section{Statistical inference and power}
-The original proposed family comprises six one-sided tests against E19--E21 at both levels with Holm adjustment \cite{holm1979}. Write $\Delta_{j,c}=E[d_{j,c,t}]$. The null is $\Delta_{j,c}\leq0$ and the alternative is $\Delta_{j,c}>0$. Joint confirmation requires rejection of every null at familywise significance 5\%; the VaR confidence levels are not the test confidence level. The weekly studentized candidate statistic uses 42 consecutive four-hour slots and lag-3 Bartlett long-run variance. The three empirical null reference distributions use 42-, 84- and 168-bar blocks; the maximum right-tail probability for each contrast is then Holm-adjusted. Blocks do not cross scored segment boundaries. With 168-bar blocks, the 144-origin December segment cannot contribute resampled blocks, although it contributes the original mean. Independent simulation seeds separate reference calibration from its audit. The prospective procedure remains inactive; no confirmatory $p$-values exist. The archived calibrated simulation uses 5,000 replicates and a 42-bar block baseline. The worst partial-null rejection rate reaches 5.66\%, so final size certification remains outstanding.
-\begin{table}[ht]\centering
-\caption{Conditional planning results under historical effects; not observed future performance. MDE denotes common improvement over the strongest rival at each level for 80\% joint power.}
-\begin{tabular}{rrrr}\toprule Years&Origins&Joint power (\%)&MDE (\%)\\\midrule
-1&2184&0.24&3.039\\
-3&6552&0.80&1.868\\
-5&10920&0.82&1.393\\
-10&21840&1.96&0.935\\
-30&65520&2.58&0.492\\\bottomrule
+\label{sec:inference_power}
+\subsection{Paired hypotheses and dependence-aware inference}
+The numerical ranking establishes favorable historical predictive accuracy for the proposed dynamic POT model, but the scientific question is whether the mean score improvement persists on an independent forecast calendar. The 4,254 historical origins were consulted during candidate selection and therefore constitute a pilot rather than a confirmatory sample. Consistent quantile scoring \cite{gneiting2011,ehm2016,nolde2017} and the paired predictive-accuracy framework of Diebold and Mariano \cite{diebold1995} motivate comparing forecasts against exactly the same realized losses. For comparator $j$ and confidence level $c\in\{0.95,0.99\}$, let $\Delta_{j,c}=E[d_{j,c,t}]$, with the paired differential defined as the comparator's pinball loss minus the proposed model's loss. The planned one-sided hypotheses are
+\begin{equation}
+H_{0,j,c}:\Delta_{j,c}\leq0,\qquad H_{1,j,c}:\Delta_{j,c}>0.
+\end{equation}
+The family contains three fixed comparators (fixed residual quantiles, dynamic tail-excess multiplier and quantile-hit feedback) at both VaR levels. Joint superiority requires positive differences and rejection of all six null hypotheses using Holm's sequential adjustment at a 5\% familywise significance level \cite{holm1979}. The 95\% and 99\% VaR levels define the forecast quantiles, not two statistical testing significance levels.
+
+Serial dependence in loss differentials matters even with nonoverlapping targets; Coroneo and Iacone \cite{coroneo2025} demonstrate deterioration of predictive-accuracy tests under strong dependence. The archived candidate test forms nonoverlapping weekly means $x_w=42^{-1}\sum_{t\in w}d_t$ for $W$ complete weeks. Suppressing the contrast index, its Bartlett heteroskedasticity-and-autocorrelation-consistent (HAC) studentization \cite{neweywest1987} is
+\begin{equation}
+T=\frac{\bar x}{\sqrt{\widehat{\Omega}/W}},\qquad
+\widehat{\Omega}=\widehat{\gamma}_0+
+2\sum_{k=1}^{3}\left(1-\frac{k}{4}\right)\widehat{\gamma}_k,
+\end{equation}
+where $\widehat{\gamma}_k=W^{-1}\sum_{w=k+1}^{W}(x_w-\bar x)(x_{w-k}-\bar x)$. Calibration uses the maximum empirical right-tail probability across null reference distributions built from 42-, 84- and 168-bar blocks, then applies Holm adjustment. Joint resampling preserves cross-contrast dependence and temporal ordering within blocks \cite{kunsch1989}. Blocks never cross scored segment boundaries; the 144-origin December segment contributes to historical effects but cannot supply a complete 168-bar resampling block.
+
+\begin{table}[!htbp]\centering
+\caption{Archived familywise error-rate diagnostics across the examined block lengths and durations (5,000 independent audit draws per setting). Lower values alone do not establish valid strong control at 5\%.}
+\label{tab:size_diagnostics}
+\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Reference procedure & Global null (\%) & Worst partial null (\%)\\\midrule
+Initial normal reference &1.60--2.90&4.92--7.10\\
+Empirical block calibration &1.62--3.12&4.24--5.66\\\bottomrule
 \end{tabular}
 \end{table}
-The long horizons are illustrative stress calculations, not recommended study durations. The 5-year scenario has 49.54\% joint power for the three 95\% contrasts and 0.96\% for the three 99\% contrasts, but only 0.82\% for all six. The one-year, three-year and five-year minimum detectable common reductions are 3.039\%, 1.868\% and 1.393\%. A hypothetical 2\% common reduction would attain 83.78\% over three years; that hypothetical effect is unsupported by the observed 99\% margin. Neither resampling historical outcomes nor choosing a conveniently favorable effect size creates an independent sample.
-\begin{figure}[ht]\centering
-\begin{tikzpicture}[x=.31cm,y=.052cm,font=\small]
-\draw[->] (0,0)--(32,0) node[right]{Years};
-\draw[->] (0,0)--(0,106) node[above]{Joint power (\%)};
-\foreach \y in {0,20,40,60,80,100}{\draw[gray!25] (0,\y)--(30,\y);\node[left] at (0,\y){\y};}
-\foreach \x in {1,3,5,10,30}{\node[below] at (\x,0){\x};}
-\draw[dashed,ink] (0,80)--(30,80) node[pos=.72,above]{80\% planning target};
-\draw[very thick,teal] (1,.24)--(3,.80)--(5,.82)--(10,1.96)--(30,2.58);
-\foreach \x/\y in {1/.24,3/.80,5/.82,10/1.96,30/2.58}{\fill[teal] (\x,\y) circle[radius=2pt];}
-\node[above right] at (10,2){Historical six effects};
+
+Table~\ref{tab:size_diagnostics} shows that empirical calibration reduces the maximum observed partial-null rejection rate from 7.10\% to 5.66\%. The global-null rates remain below 5\%, but strong familywise control must also hold when some nulls are true and others false. Independent random seeds separate null calibration from audit draws. At 5.66\%, the binomial Monte Carlo standard error is approximately 0.33 percentage points \cite{morris2019}; this measures simulation uncertainty, not uncertainty about future market regimes. Thus final size certification remains outstanding, and no prospective confirmatory $p$-values have been generated.
+
+\clearpage
+\subsection{Power at the observed historical effect sizes}
+Power is the probability of rejecting the prespecified null hypotheses under a specified alternative and sampling law. For the six-comparison design, the relevant joint power is the probability that all six tests reject in the favorable direction after Holm adjustment. It is not the average marginal rejection probability. The archived planning simulations use 5,000 paired resamples per setting, a 42-bar baseline block length, 52 weeks per model year (2,184 origins), zero superiority margin, and the six historical mean differences as the alternative. These are conditional design calculations rather than future observations.
+
+\begin{table}[!htbp]\centering
+\caption{Calibrated power under the six historical effect sizes. The level-specific columns require all three comparisons at that VaR level to reject within the same six-test Holm family. The joint column requires all six.}
+\label{tab:historical_power}
+\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Horizon (years)&Origins&95\% VaR (\%)&99\% VaR (\%)&Joint (\%)\\\midrule
+1&2,184&4.54&0.50&0.24\\
+2&4,368&13.80&0.56&0.42\\
+3&6,552&21.70&0.92&0.80\\
+5&10,920&\textbf{49.54}&0.96&0.82\\
+10&21,840&\textbf{85.78}&2.00&1.96\\
+20&43,680&99.64&2.30&2.30\\
+30&65,520&100.00&2.58&2.58\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=.96cm,y=.036cm]
+\foreach \y in {0,20,40,60,80,100}{\draw[gray!24] (0,\y)--(6,\y);\node[left] at (0,\y){\y};}
+\draw[ink] (0,104)--(0,0)--(6.25,0);
+\foreach \x/\h in {0/1,1/2,2/3,3/5,4/10,5/20,6/30}{\node[below] at (\x,0){\h};}
+\draw[dashed,ink!75] (0,80)--(6,80);
+\node[left,anchor=south west] at (.05,80){80\% target};
+\draw[teal!75!black,thick] plot[mark=*,mark size=1.7pt] coordinates {(0,4.54)(1,13.80)(2,21.70)(3,49.54)(4,85.78)(5,99.64)(6,100)};
+\node[above,font=\scriptsize] at (3,115){\textbf{95\% VaR: three tests}};
+\node[above left,teal!75!black] at (3,49.54){49.54};
+\node[above left,teal!75!black] at (4,85.78){85.78};
+\node[below] at (3,-12){Tested horizon (years)};
+\node[rotate=90] at (-.83,52){Power (\%)};
+\end{scope}
+\begin{scope}[xshift=7.9cm,x=.96cm,y=1.24cm]
+\foreach \y in {0,1,2,3}{\draw[gray!24] (0,\y)--(6,\y);\node[left] at (0,\y){\y};}
+\draw[ink] (0,3.15)--(0,0)--(6.25,0);
+\foreach \x/\h in {0/1,1/2,2/3,3/5,4/10,5/20,6/30}{\node[below] at (\x,0){\h};}
+\draw[violet!75!black,thick] plot[mark=square*,mark size=1.6pt] coordinates {(0,.50)(1,.56)(2,.92)(3,.96)(4,2)(5,2.30)(6,2.58)};
+\draw[ink,densely dashed,thick] plot[mark=o,mark size=1.5pt] coordinates {(0,.24)(1,.42)(2,.80)(3,.82)(4,1.96)(5,2.30)(6,2.58)};
+\node[above,font=\scriptsize] at (3,3.36){\textbf{99\% VaR and joint power}};
+\node[below] at (3,-.34){Tested horizon (years)};
+\draw[violet!75!black,thick] (.1,2.77)--(.58,2.77); \node[right] at (.59,2.77){99\% VaR};
+\draw[ink,densely dashed,thick] (3.10,2.77)--(3.58,2.77); \node[right] at (3.59,2.77){All six};
+\node[rotate=90] at (-.68,1.55){Power (\%)};
+\end{scope}
 \end{tikzpicture}
-\caption{Conditional joint power under the archived 42-bar resampling scenario at the historical effect sizes. Points are simulated power, not realized future inference.}
-\end{figure} The historical 99\% gain against E21 is only 0.000572313 basis points of score.
+\caption{Conditional power under the archived 42-bar scenario and historical effects. The right panel uses a magnified 0--3\% vertical scale to show the small probabilities. Horizons are the tested grid, not a continuous extrapolation.}
+\label{fig:historical_power}
+\end{figure}
+
+Table~\ref{tab:historical_power} and Figure~\ref{fig:historical_power} explain the main asymmetry: at the historical effects, the three 95\% VaR contrasts attain conditional power of 49.54\% over five model years and 85.78\% over ten, exceeding the 80\% planning target only for that subset. At five years, the 99\% subset reaches just 0.96\% and all six reach 0.82\%; the quantile-hit feedback contrast at 99\% has marginal power of 2.50\%, consistent with its very small observed score difference of 0.000572313 bp (0.016523\%). The weakest comparison constrains the joint claim. The long horizons are illustrative stress calculations, not feasible study recommendations or evidence of significant forecast superiority.
+
+\clearpage
+\subsection{Sensitivity to the assumed predictive improvement}
+To assess detectability of a stronger common signal, the archived simulation constructs coherent hypothetical score reductions relative to the strongest comparator at each VaR level. Let $B_c=\min_j\bar\ell_{j,c}$ denote that comparator's mean score and $\bar\ell_{j,c}$ denote comparator $j$'s mean score. For a hypothetical improvement of $g$ percent, the simulated mean difference is
+\begin{equation}
+\Delta_{j,c}(g)=\bar\ell_{j,c}-B_c(1-g/100).
+\end{equation}
+All three contrasts at each level correspond to the same hypothetical candidate score, varying the simulated differences rather than the original forecasts. The best comparator is the dynamic tail-excess multiplier at 95\% and quantile-hit feedback at 99\%. The design also considers half the observed best-rival advantage.
+
+\begin{table}[!htbp]\centering
+\caption{Conditional six-test joint power (\%) for alternative improvements against the strongest comparator at each VaR level. Baseline dispersion, 42-bar blocks and calibrated Holm procedure. Bold marks scenarios at or above 80\% power.}
+\label{tab:alternative_power}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Assumed improvement &1 year&3 years&5 years&10 years\\\midrule
+Historical six effects &0.24&0.80&0.82&1.96\\
+Half best-rival advantage &0.04&0.20&0.14&0.72\\
+Common 0.25\% &0.12&0.24&0.40&2.14\\
+Common 0.5\% &0.46&1.58&5.46&22.42\\
+Common 1\% &4.24&26.20&50.98&\textbf{84.42}\\
+Common 2\% &45.52&\textbf{83.78}&\textbf{94.98}&\textbf{99.92}\\
+Common 3\% &79.62&\textbf{97.16}&\textbf{99.96}&\textbf{100.00}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=3.35cm,y=.033cm,font=\small]
+\foreach \y in {0,20,40,60,80,100}{\draw[gray!25] (0,\y)--(3,\y);\node[left,font=\scriptsize] at (0,\y){\y};}
+\draw[ink] (0,104)--(0,0)--(3.12,0);
+\foreach \x/\h in {0/1,1/3,2/5,3/10}{\node[below] at (\x,0){\h};}
+\draw[ink!75,dashed] (0,80)--(3,80);
+\node[above right,font=\scriptsize] at (.02,80){80\% target};
+\draw[ink!85,thick,densely dotted] plot[mark=o,mark size=1.9pt] coordinates {(0,.24)(1,.80)(2,.82)(3,1.96)};
+\draw[violet!75!black,thick] plot[mark=square*,mark size=1.8pt] coordinates {(0,4.24)(1,26.20)(2,50.98)(3,84.42)};
+\draw[teal!75!black,thick] plot[mark=*,mark size=1.9pt] coordinates {(0,45.52)(1,83.78)(2,94.98)(3,99.92)};
+\node[above right,font=\scriptsize,teal!75!black] at (1,83.78){83.78};
+\node[right,font=\scriptsize,violet!75!black] at (3,84.42){84.42};
+\draw[ink!85,thick,densely dotted] (-.02,117)--(.16,117); \node[right,font=\scriptsize] at (.17,117){Historical};
+\draw[violet!75!black,thick] (1.10,117)--(1.28,117); \node[right,font=\scriptsize] at (1.29,117){Common 1\%};
+\draw[teal!75!black,thick] (2.25,117)--(2.43,117); \node[right,font=\scriptsize] at (2.44,117){Common 2\%};
+\node[rotate=90] at (-.36,52){Joint power (\%)};
+\node[below] at (1.5,-13){Tested horizon (years)};
+\end{tikzpicture}
+\caption{Selected hypothetical alternatives and the historical profile from Table~\ref{tab:alternative_power}. The 2\% common effect crosses 80\% at three years; the observed effect vector does not.}
+\label{fig:alternative_power}
+\end{figure}
+
+Table~\ref{tab:alternative_power} and Figure~\ref{fig:alternative_power} quantify the potential benefit of a larger predictive signal. A common 2\% reduction would yield \textbf{83.78\%} joint power at three years and 94.98\% at five years; a common 1\% reduction reaches 84.42\% at ten years. A 3\% reduction reaches the target at the first tested two-year horizon (79.62\% at one year). However, the 2\% hypothetical effect is not supported by the closest historical 99\% comparison. These scenarios define design sensitivity, not improvements achieved by the proposed model or justification for assuming a convenient effect size.
+
+\clearpage
+\subsection{Minimum detectable effects and implications for confirmation}
+Inverting the power calculation provides a complementary description of inferential feasibility. For a fixed sample size and resampling scenario, the minimum detectable effect (MDE) is the smallest common relative reduction over the best comparator at each level that achieves the 80\% six-test joint-power target in the archived simulations. With $\widehat\pi(g,n)$ the simulated joint rejection proportion, the numerical inversion is
+\begin{equation}
+\mathrm{MDE}(n)=\inf\{g\geq0:\widehat\pi(g,n)\geq0.80\}.
+\end{equation}
+The archived bisection searches over the common effect using 5,000 draws per setting. Table~\ref{tab:mde_stress} also reports sensitivity to increased dispersion: multiplying centered simulated differences and their standard errors by 1.5 or 2 preserves the assumed mean shifts, thereby representing a less favorable signal-to-noise ratio. Such noise scaling is a sensitivity diagnostic, not a calibrated model of future structural change.
+
+\begin{table}[!htbp]\centering
+\caption{Archived minimum detectable common reductions (\%) for 80\% calibrated joint power at each tested horizon. The columns use 42-bar resampling blocks and baseline, 1.5-fold and twofold dispersion.}
+\label{tab:mde_stress}
+\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Horizon (years)&Origins&Baseline&$1.5\times$&$2\times$\\\midrule
+1&2,184&3.039&4.706&6.497\\
+2&4,368&2.369&3.664&5.025\\
+3&6,552&\textbf{1.868}&2.899&3.979\\
+5&10,920&\textbf{1.393}&2.178&3.020\\
+10&21,840&0.935&1.477&2.039\\
+20&43,680&0.627&1.005&1.390\\
+30&65,520&0.492&0.798&1.111\\\bottomrule
+\end{tabular}
+\end{table}
+
+Under baseline dispersion, the MDE decreases from 3.039\% at 2,184 origins to 1.868\% at 6,552 and 1.393\% at 10,920. At three years, the required gain rises to 2.899\% when dispersion is 1.5 times baseline and to 3.979\% when dispersion doubles. The detectable effect depends on paired score variation, serial dependence and simultaneous testing, not sample size alone \cite{diebold1995,coroneo2025}. The common-effect MDE is not a significance threshold for an individual contrast, nor an estimate of the model's future improvement.
+
+The strongest achieved empirical result remains the proposed model's favorable score differences against all three fixed benchmarks at both VaR levels. At 95\%, the tightest observed improvement is 0.693401\% against the dynamic tail-excess multiplier; at 99\%, the closest difference is 0.016523\% against quantile-hit feedback. The power profiles identify the inferential bottleneck: substantially stronger conditional power at 95\%, with the 99\% comparison limiting joint detection. The estimated power is subject to Monte Carlo uncertainty \cite{morris2019} and depends on the historical sampling model. Neither a small detectable effect nor a low rejection probability establishes economic importance or equivalence.
+
+Independent confirmation requires a prespecified estimand, a scientifically relevant effect size, authenticated forecasts on a complete future calendar, and satisfactory strong error control and joint power. No prospective phase has been activated. The archived calculations identify the precision required to establish statistical superiority. The following section examines variance reduction without changing forecasts.
+\clearpage
 \section{Exploratory variance diagnostics}
 The archived P3 report gives a calendar-aware Bartlett HAC(41) long-run variance of 1.721304 and historical standard error 0.020115. A normal one-sided approximation for 80\% marginal power at the historical effect requires a standard error near 0.000230. At 10,920 future origins the implied variance reduction is approximately 99.9664\%.
 The reported full-sample projection on scale, dynamic exceedance probability and dynamic-minus-static quantile reduces HAC(41) variance by 0.6666\%. This is an exploratory oracle projection, not a validated control-variate estimator. The diagnostic uses the reconstructed historical loss differential and three auxiliary predictors, standardized scale, dynamic exceedance probability and dynamic-minus-static 99\% quantile. Let $\widetilde d_t=d_t-\bar d$ and $\widetilde X_t=X_t-\bar X$. With Bartlett HAC matrix $\Omega$ computed over the common calendar, the full-sample projection uses $\gamma=\Omega_{XX}^{+}\Omega_{Xd}$ and residual long-run variance $\Omega_{dd}-\Omega_{dX}\Omega_{XX}^{+}\Omega_{Xd}$. Centering by sample means does not supply known population control means. Consequently, an oracle residual variance is not the sampling variance of an unbiased feasible control-variate estimator. At lag 41, the residual variance is 1.709830 instead of 1.721304. Under the marginal normal approximation, an 80\% target at one-sided 5\% significance and effect $\Delta$ requires $\Omega\lesssim n[\Delta/(z_{.95}+z_{.80})]^2$. This calculation omits simultaneous testing, hence is not a sufficient joint-design criterion.
@@ -665,5 +801,7 @@ Archived code, forecasts, protocols and diagnostics are available at \url{https:
 \bibitem{nolde2017} N. Nolde and J. F. Ziegel, Elicitability and backtesting: Perspectives for banking regulation, Annals of Applied Statistics 11 (2017) 1833--1874. \url{https://doi.org/10.1214/17-AOAS1041}.
 \bibitem{giacomini2006} R. Giacomini and H. White, Tests of conditional predictive ability, Econometrica 74 (2006) 1545--1578. \url{https://doi.org/10.1111/j.1468-0262.2006.00718.x}.
 \bibitem{gneitingraftery2007} T. Gneiting and A. E. Raftery, Strictly proper scoring rules, prediction, and estimation, Journal of the American Statistical Association 102 (2007) 359--378. \url{https://doi.org/10.1198/016214506000001437}.
+\bibitem{neweywest1987} W. K. Newey and K. D. West, A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix, Econometrica 55 (1987) 703--708. \url{https://doi.org/10.2307/1913610}.
+\bibitem{morris2019} T. P. Morris, I. R. White and M. J. Crowther, Using simulation studies to evaluate statistical methods, Statistics in Medicine 38 (2019) 2074--2102. \url{https://doi.org/10.1002/sim.8086}.
 \end{thebibliography}
 \end{document}
