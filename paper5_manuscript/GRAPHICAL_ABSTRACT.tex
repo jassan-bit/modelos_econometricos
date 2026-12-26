@@ -1,0 +1,70 @@
+\RequirePackage{fix-cm}
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\journal{International Journal of Forecasting}
+\definecolor{sea}{HTML}{DDECE9}
+\definecolor{sand}{HTML}{F6E7CF}
+\definecolor{lav}{HTML}{E5E1F4}
+\definecolor{ink}{HTML}{243B4A}
+\newcommand{\papertitle}{High-frequency volatility scaling and dynamic peaks-over-threshold modeling for intraday Bitcoin Value-at-Risk}
+\begin{document}
+\noindent{\Large Graphical Abstract}\par
+\vspace{0.6em}
+\noindent{\large\bfseries\raggedright \papertitle\par}
+\vspace{0.5em}
+\noindent Jassan A. Arteta, Filipe R. Ramos, Dalvan Griebler, Lihki Rubio\par
+\vspace{1.1em}
+\begin{center}
+\begingroup
+\definecolor{gaGray}{HTML}{DCE3E7}
+\definecolor{gaTeal}{HTML}{C9E1DE}
+\definecolor{gaSand}{HTML}{F0DDCC}
+\definecolor{gaTealLine}{HTML}{608D86}
+\definecolor{gaSandLine}{HTML}{A47D5D}
+\definecolor{gaText}{HTML}{23465A}
+\scalebox{0.75}{%
+\begin{tikzpicture}[
+  every node/.style={font=\small,align=center},
+  wide/.style={draw=gaText!65,fill=gaGray,rounded corners=2mm,text width=125mm,inner sep=8pt},
+  scalebox/.style={draw=gaTealLine,fill=gaTeal,rounded corners=1.8mm,text width=58mm,minimum height=19mm,inner sep=5pt},
+  tail/.style={draw=gaSandLine,fill=gaSand,rounded corners=1.8mm,text width=58mm,minimum height=19mm,inner sep=5pt},
+  flow/.style={-{Latex[length=2.2mm,width=1.5mm]},line width=.85pt,draw=gaText!80,shorten >=.6pt},
+  sf/.style={flow,draw=gaTealLine}, tf/.style={flow,draw=gaSandLine}]
+\node[wide] (data) at (0,0) {\textcolor{gaText}{\textbf{BTCUSDT spot: five-minute returns}}\\[4pt]
+\fbox{$t-42$}\,\fbox{$\cdots$}\,\fbox{$t-6$}\,\fbox{$\cdots$}\,\fbox{$t-2$}\,\fbox{$t-1$}\\[4pt]
+48 five-minute returns per four-hour bar; 42 completed bars for lagged features};
+\node[scalebox] (features) at (-3.45,-3.05) {\textbf{High-frequency features}\\ Realized variance, recent volatility, downside and jump variation};
+\node[tail] (losses) at (3.45,-3.05) {\textbf{Observed loss history}\\ $L_j=-10^4\log(P_{j+4h}/P_j)$\\ $Z_j=L_j/s_j,\quad j<t$};
+\node[scalebox] (season) at (-3.45,-5.75) {\textbf{Frozen log-scale regression}\\ HAR lags 1, 6 and 42 bars\\ 18 UTC seasonality cells};
+\node[tail] (prob) at (3.45,-5.75) {\textbf{Dynamic exceedance frequency}\\ $I_j=\mathbf{1}\{Z_j>u\}$\\ Adaptive probability $p_t$};
+\node[scalebox] (vol) at (-3.45,-8.45) {\textbf{Predictable volatility scale}\\ $s_t>0$ (basis points)\\ Parameters fixed in development};
+\node[tail] (pot) at (3.45,-8.45) {\textbf{Conditional body--tail quantile}\\ Empirical body and fixed GPD severity\\ $Q_t^Z(c)$};
+\node[draw=gaText!75,circle,fill=white,inner sep=2pt] (times) at (0,-10.40) {$\times$};
+\node[wide] (out) at (0,-12.00) {\textcolor{gaText}{\textbf{Dynamic peaks-over-threshold model: four-hour-ahead VaR}}\\[3pt]
+$q_{c,t}=s_t\,Q_t^Z(c),\qquad c\in\{0.95,0.99\}$};
+\node[wide,fill=gaTeal!40!white] (result) at (0,-14.20) {\textcolor{gaText}{\textbf{Historical evaluation: 4,254 common forecast origins}}\\[3pt]
+Pinball loss: $10.578425$ bp (95\%) and $3.463176$ bp (99\%)\\
+Lowest pooled score among five focal procedures};
+\coordinate (split) at ([yshift=-3mm]data.south);
+\draw[draw=gaText!80,line width=.85pt] (data.south)--(split);
+\draw[sf] (split) -| (features.north);
+\draw[tf] (split) -| (losses.north);
+\draw[sf] (features.south)--(season.north); \draw[sf] (season.south)--(vol.north);
+\draw[tf] (losses.south)--(prob.north); \draw[tf] (prob.south)--(pot.north);
+\draw[sf] (vol.south) |- (times.west); \draw[tf] (pot.south) |- (times.east);
+\draw[flow] (times.south)--(out.north); \draw[flow] (out.south)--(result.north);
+\end{tikzpicture}}
+\par\vspace{0.55em}
+\begin{minipage}{96mm}\small
+Using only previously observed information, the model combines high-frequency volatility scaling with dynamic tail exceedance probabilities and achieves the lowest historical pooled quantile loss at both the 95\% and 99\% VaR levels among the five evaluated procedures.
+\end{minipage}
+\endgroup
+\end{center}
+
+\end{document}
