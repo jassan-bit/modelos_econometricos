@@ -25,6 +25,7 @@
 \definecolor{gaTealLine}{HTML}{608D86}
 \definecolor{gaSandLine}{HTML}{A47D5D}
 \definecolor{gaText}{HTML}{23465A}
+\scalebox{0.85}{%
 \begin{tikzpicture}[
   every node/.style={font=\small,align=center},
   wide/.style={draw=gaText!65,fill=gaGray,rounded corners=2mm,text width=125mm,inner sep=8pt},
@@ -53,9 +54,9 @@ Lowest pooled score among five focal procedures};
 \draw[tf] (losses)--(prob); \draw[tf] (prob)--(pot);
 \draw[sf] (vol.south) |- (times.west); \draw[tf] (pot.south) |- (times.east);
 \draw[flow] (times)--(out); \draw[flow] (out)--(result);
-\end{tikzpicture}
+\end{tikzpicture}}
 \par\vspace{0.55em}
-\begin{minipage}{128mm}\small
+\begin{minipage}{109mm}\small
 All forecasts use information available before the target four-hour loss. E22-S leads numerically on the historical sample; statistical superiority has not been established.
 \end{minipage}
 \endgroup
