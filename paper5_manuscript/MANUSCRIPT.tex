@@ -271,9 +271,82 @@ Underprediction is weighted by $c$ and overprediction by $1-c$. For a continuous
 d_{j,c,t}=S_c(L_t,q_{j,c,t})-S_c(L_t,q_{c,t}^{\mathrm{dyn}}).
 \end{equation}
 A positive differential favors the proposed forecast at that origin. Averaging over the same historical origins and computing relative differences in pooled loss gives the numerical comparison; block resampling and power calculations separately assess detectability under serial dependence \cite{coroneo2025}.
+\clearpage
 \section{Data and experimental design}
-BTCUSDT spot five-minute observations are aggregated into nonoverlapping four-hour UTC bars. Development comprises 3,960 bars from January 2023 through December 2024, with documented exclusions; six expanding validation windows yield 2,154 development targets. The retrospective evaluation contains 3,564 historical, 546 extension and 144 December origins. The continuous state replay comprises 4,380 bars, including 126 unscored bars. The historical outcomes were used in candidate selection and are not an independent confirmation sample. The last complete interval ended on 25 December 2026 at 00:00 UTC. A chronological replay with fixed parameters does not establish prospective validation when the specification is selected after inspecting the replay.
-All models are evaluated on the common calendar using the pinball score and paired differential defined in Eqs.~\eqref{eq:pinball} and \eqref{eq:paired}.
+\subsection{Market data, sampling frequency and quality control}
+The empirical study concerns a long position in the BTCUSDT spot market on Binance. The input data are public five-minute candlesticks, obtained from the exchange's historical market-data archive (\url{https://github.com/binance/binance-public-data}). The data are organized by UTC opening time, and the observed closing prices determine the log returns. A four-hour target is constructed from 48 consecutive five-minute returns, beginning with the closing price immediately preceding the target interval. Six nonoverlapping four-hour origins are possible per calendar day, at 00:00, 04:00, 08:00, 12:00, 16:00 and 20:00 UTC. The loss and high-frequency features are defined in Section~3. The four-hour horizon combines intraday risk management with high-frequency measurement of realized variation; the relevance of intraday seasonality and short-horizon tail risk is supported by \cite{hansen2024,roy2023,bee2019,fiszeder2024}. This is a single-market, single-horizon investigation, rather than a cross-asset or multi-horizon forecasting exercise.
+
+The original market-data audit covers 44 monthly archives, from January 2023 through August 2026, and records 385,616 five-minute rows, no duplicate or off-grid timestamps, 16 missing five-minute slots and one invalid observation. The intake checks the SHA-256 fingerprints of the source archives, the timestamp units and their chronological order, the price and volume fields, and the duration of each candle. Reconstructed four-hour open, high, low and close prices are compared with the exchange's separately published four-hour candle files; for complete aggregates, the archived audit reports no price discrepancies. Of 8,034 four-hour calendar slots in the original intake, 8,032 meet the observed-bar validity requirements. The later extension and December observations are documented in separate archived source manifests.
+
+An eligible prediction target must have a valid four-hour return, 48 valid five-minute returns for its realized variation, the necessary preceding closing price and a positive finite realized variance. Its predictors require 42 contiguous observed predecessor bars. Missing or invalid observations are not interpolated; calendar exclusions are recorded independently of the model's forecast error. The development interval begins on 29 January 2023 and ends with the bar beginning at 20:00 UTC on 24 December 2024. The documented training exclusion from 17 March through 21 April 2023 is applied uniformly. These rules distinguish the available raw sample, the bars retained for fitting or state initialization, and the eligible scored targets. Keeping these sets separate helps avoid leakage and inconsistent benchmarking, as emphasized in the forecasting evaluation guidelines of \cite{hewamalage2023}.
+
+\subsection{Stage 1: chronological development and expanding-window validation}
+The experiment preserves the original chronological calendar rather than randomly shuffling observations. Table~\ref{tab:development_calendar} reports the actual six expanding estimation samples and their respective validation periods in 2024. Every validation origin follows its estimation cutoff. The gap between each estimation window and its subsequent validation block provides observed history for state warm-up: no validation loss is used in that fold's coefficient estimation, and the warm-up observations are not scored in the fold. Successive estimation samples expand from the same initial date. After all six blocks, the selected configuration is refitted with the complete 3,960-bar development sample, of which 3,876 standardized losses are admissible for the final scale and tail estimation. This latter count reflects the continuity restrictions on lagged predictors, not additional test observations.
+
+\begin{table}[!htbp]
+\centering
+\caption{Expanding-window development calendar. Dates are UTC, inclusive by origin day; estimation counts include the documented common exclusions. Validation targets are disjoint.}
+\label{tab:development_calendar}
+\small
+\begin{tabular}{lcrr}\toprule
+Estimation ends & Validation period (2024) & Fit bars & Targets\\\midrule
+4 Dec 2023 & Jan--Feb & 1,644 & 360\\
+2 Feb 2024 & Mar--Apr & 2,004 & 366\\
+3 Apr 2024 & May--Jun & 2,370 & 366\\
+3 Jun 2024 & Jul--Aug & 2,736 & 372\\
+4 Aug 2024 & Sep--Oct & 3,108 & 366\\
+4 Oct 2024 & 1 Nov--24 Dec & 3,474 & 324\\\midrule
+Final: 24 Dec 2024 & All six blocks & 3,960 & 2,154\\\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize The final fit includes the development validation outcomes; the total target count is not an additional test set.}
+\end{table}
+
+Expanding-origin evaluation is motivated by the distinction between estimation, forecast updating and evaluation developed by \cite{tashman2000}. Evidence from empirical comparisons of time-series evaluation methods also supports preserving temporal order when the series may exhibit nonstationarity \cite{cerqueira2020,hewamalage2023}. Here the six blocks yield 2,154 validation targets, with nominal expected counts of 107.70 and 21.54 VaR violations at 95\% and 99\%, respectively. The validation sample is used for model development; its scores are not independent evidence for the ultimately selected specification.
+
+\subsection{Stage 2: parameter estimation and controlled component selection}
+Within each estimation window, the high-frequency scale, standardized loss distribution, empirical body, threshold and generalized Pareto severity are estimated using only the admissible development observations. The 90th percentile is the principal standardized threshold; the 87.5th and 92.5th percentiles are retained as diagnostic sensitivities rather than selected from retrospective test performance. The estimation protocol requires at least 100 threshold exceedances, records convergence and boundary diagnostics; only finite converged fits can be selected. The final selected sensitivity-scale fit contains 388 strict threshold exceedances. The volatility filtering followed by extreme-value tail estimation is consistent with the approach of \cite{mcneil2000,bee2019}.
+
+The development grid tests three half-lives (6, 42 and 168 four-hour bars) and four update gains (0, 0.04, 0.12 and 0.30) for each dynamic state. The exceedance-frequency and conditional-severity states are selected using their respective development log scores. The loss-quantile assessment then compares four matched designs: static frequency and severity, dynamic frequency only, dynamic severity only, and both components dynamic. All four share the same scale and underlying fitted tail within each scale specification. This factorial structure isolates the incremental contribution of a component from changes in the volatility filter. The development search selects a six-bar half-life and a frequency gain of 0.30, with zero severity gain on both the primary and sensitivity scales. The two nominal severity alternatives therefore coincide with their corresponding static-severity controls. This equality follows from the fitted update rule; it is not a statistical equivalence test over all possible dynamic-severity models.
+
+Development also retains empirical and Student-$t$ standardized quantile references and a multiplicatively recalibrated scale benchmark. Both high-frequency scales enter the retrospective replay without additional fitting. The preserved parameter files establish that subsequent gains cannot be attributed to changes in the threshold or the frozen competing procedures.
+
+\subsection{Stage 3: frozen chronological replay and common evaluation calendar}
+The final development parameters are fixed before the retrospective reconstruction. At the beginning of 25 December 2024 UTC, the dynamic states are initialized at zero. At each origin the scale and ordered VaR quantiles are calculated from completed history; the ensuing loss is observed only at the end of the four-hour interval, when it becomes available to update the next forecast's state. The dynamic probability can evolve within a fixed-parameter model, but the coefficients, update gains, decay rates and tail parameters are not re-estimated. All 4,380 consecutive four-hour intervals through the cutoff at 00:00 UTC on 25 December 2026 are replayed, including 126 unscored intervals. These intervening bars maintain the state history without entering the evaluation means.
+
+\begin{table}[!htbp]
+\centering
+\caption{Common retrospective evaluation sample. Dates refer to inclusive UTC origin days. Expected counts under the nominal VaR probabilities are benchmarks, not observed hits.}
+\label{tab:historical_calendar}
+\small
+\begin{tabular}{lrrr}\toprule
+Origin period & Scored origins & Expected 95\% & Expected 99\%\\\midrule
+1 Jan--24 Dec 2025 & 2,148 & 107.40 & 21.48\\
+1 Jan--24 Aug 2026 & 1,416 & 70.80 & 14.16\\
+1 Sep--30 Nov 2026 & 546 & 27.30 & 5.46\\
+1--24 Dec 2026 & 144 & 7.20 & 1.44\\\midrule
+Total & 4,254 & 212.70 & 42.54\\\bottomrule
+\end{tabular}
+\end{table}
+
+The original historical comparison thus contains 3,564 origins; the September--November extension and December sample contribute another 546 and 144, respectively (Table~\ref{tab:historical_calendar}). All five focal specifications are evaluated against the identical realized loss at each common origin and both confidence levels. No origin is replicated because two quantiles are predicted, and the total number of distinct outcomes is 4,254, not 8,508. Alignment checks compare origin stamps, losses and archived forecasts. A retained state trajectory and a common calendar allow paired comparisons without the confounding effects of unequal samples.
+
+\subsection{Stage 4: selection of the sensitivity candidate and mechanism assessment}
+The primary-scale procedure with dynamic frequency was the original development candidate. The prespecified alternative scale was initially a sensitivity analysis. After the historical replay revealed its favorable pooled quantile scores, the dynamic-frequency procedure on this alternative scale was retained as a separate, post-selection candidate. Its selection after consulting the historical outcomes is explicitly distinguished from the earlier development selection. None of its parameters or forecasts was changed, and the original primary-scale procedure and three frozen benchmarks are preserved. The historical sample is therefore a pilot for estimating effect sizes and planning precision, not an independent confirmation set. The risk of drawing overly optimistic conclusions from data reuse in a specification search is well established \cite{white2000,hewamalage2023}.
+
+The primary scientific comparison concerns the proposed dynamic peaks-over-threshold model against the frozen high-frequency scale with standardized residual quantiles, the dynamic tail-excess multiplier and the quantile-hit-feedback procedure defined in Section~3. Additional within-scale comparisons with the static-frequency control evaluate the contribution of the frequency update while holding the other components fixed. Temporal segments and the low, intermediate and high volatility regimes are exploratory stability diagnostics, not a basis for deleting adverse outcomes or selecting a candidate. The pooled result includes all scored origins.
+
+\subsection{Stage 5: accuracy, calibration and inferential feasibility}
+For every candidate and benchmark, the common loss and VaR forecast produce the pinball score and paired loss differential defined in Eqs.~\eqref{eq:pinball} and \eqref{eq:paired}. Mean pinball loss evaluates quantile accuracy, while relative score reductions express numerical gains against each benchmark at the same confidence level. The use of paired loss differences follows the predictive-accuracy framework of \cite{diebold1995}, with dependence-aware uncertainty considerations discussed by \cite{coroneo2025}. Calibration is considered separately: the hit indicator $\mathbf{1}\{L_t>q_{c,t}\}$ should have conditional probability $1-c$ if the conditional quantile is correctly calibrated (for a continuous loss distribution). The observed hit count is compared with $n(1-c)$. The literature distinguishes unconditional coverage from serial dependence or conditional coverage of violations \cite{kupiec1995,christoffersen1998,engle2004}; smaller pinball loss alone is not evidence of improved calibration. The expected 1.44 violations in the December segment at 99\% illustrate the limitations of inference from rare events in short samples.
+
+The historical pilot provides six paired differences per origin, one for each of three opponents at each of the two VaR levels. For dependence-aware confirmatory planning, these six differences are resampled jointly in contiguous 42-, 84- and 168-bar blocks within uninterrupted scored periods, preserving both cross-contrast dependence and within-block temporal ordering. Block resampling is motivated by the treatment of dependent observations in \cite{kunsch1989}; nonstationarity may still undermine extrapolation to future regimes. The archived feasibility audit assesses the one-sided six-hypothesis family with Holm correction at a 5\% familywise significance level, and uses independently seeded Monte Carlo calibration and audit simulations of 5,000 repetitions per setting. The candidate weekly studentized test, its size diagnostics, power scenarios and the 80\% joint-power target are detailed in the statistical inference section. The two VaR coverage levels and the statistical testing level are different quantities.
+
+\subsection{Stage 6: reproducibility and separation of prospective evidence}
+The archived audit records exact alignment of the candidate and three frozen benchmark forecasts over 4,254 common outcomes, no parameter-fitting calls during replay and zero prospective outcomes. Source hashes, parameter files, forecast panels, experiment plans and audit reports are preserved in the project repository. The stability-stage audit reports 18 successful prefix perturbation checks, and the subsequent candidate audit reports nine further checks with zero maximum forecast deviation: changing unavailable target information does not change the tested preceding forecasts. Archived benchmark reconstruction differs by at most $1.71\times10^{-13}$ basis points, reflecting numerical precision. These checks support the integrity of the historical replay but do not substitute for an independent raw-data reproduction.
+
+A prospective phase was designed but not activated. It requires independent new outcomes after an approved registration date, immutable time-stamped forecasts emitted before the corresponding losses, a fixed sample size and complete calendar, externally verified provenance and an inferential procedure with satisfactory size and power. The feasibility analysis does not authorize an arbitrary extension of the already inspected sample or any further tuning. This separation determines the scope of the empirical findings.
+\clearpage
 \section{Historical predictive performance}
 \begin{table}[ht]\centering
 \caption{Mean pinball loss (basis points), 4,254 common historical origins. Bold denotes the descriptive minimum among these five models.}
@@ -408,5 +481,13 @@ Archived code, forecasts, protocols and diagnostics are available at \url{https:
 \bibitem{creal2013} D. Creal, S. J. Koopman and A. Lucas, Generalized autoregressive score models with applications, Journal of Applied Econometrics 28 (2013) 777--795. \url{https://doi.org/10.1002/jae.1279}.
 \bibitem{gneiting2011} T. Gneiting, Quantiles as optimal point forecasts, International Journal of Forecasting 27 (2011) 197--207. \url{https://doi.org/10.1016/j.ijforecast.2009.12.015}.
 \bibitem{holm1979} S. Holm, A simple sequentially rejective multiple test procedure, Scandinavian Journal of Statistics 6 (1979) 65--70.
+\bibitem{tashman2000} L. J. Tashman, Out-of-sample tests of forecasting accuracy: An analysis and review, International Journal of Forecasting 16 (2000) 437--450. \url{https://doi.org/10.1016/S0169-2070(00)00065-0}.
+\bibitem{cerqueira2020} V. Cerqueira, L. Torgo and I. Mozeti\v{c}, Evaluating time series forecasting models: An empirical study on performance estimation methods, Machine Learning 109 (2020) 1997--2028. \url{https://doi.org/10.1007/s10994-020-05910-7}.
+\bibitem{hewamalage2023} H. Hewamalage, K. Ackermann and C. Bergmeir, Forecast evaluation for data scientists: Common pitfalls and best practices, Data Mining and Knowledge Discovery 37 (2023) 788--832. \url{https://doi.org/10.1007/s10618-022-00894-5}.
+\bibitem{white2000} H. White, A reality check for data snooping, Econometrica 68 (2000) 1097--1126. \url{https://doi.org/10.1111/1468-0262.00152}.
+\bibitem{diebold1995} F. X. Diebold and R. S. Mariano, Comparing predictive accuracy, Journal of Business \& Economic Statistics 13 (1995) 253--263. \url{https://doi.org/10.1080/07350015.1995.10524599}.
+\bibitem{kupiec1995} P. H. Kupiec, Techniques for verifying the accuracy of risk measurement models, Journal of Derivatives 3 (1995) 73--84. \url{https://doi.org/10.3905/jod.1995.407942}.
+\bibitem{christoffersen1998} P. F. Christoffersen, Evaluating interval forecasts, International Economic Review 39 (1998) 841--862. \url{https://doi.org/10.2307/2527341}.
+\bibitem{kunsch1989} H. R. K\"{u}nsch, The jackknife and the bootstrap for general stationary observations, Annals of Statistics 17 (1989) 1217--1241. \url{https://doi.org/10.1214/aos/1176347265}.
 \end{thebibliography}
 \end{document}
