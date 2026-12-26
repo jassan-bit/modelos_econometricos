@@ -1,0 +1,5 @@
+High-frequency volatility scaling supports dynamic four-hour Bitcoin VaR.
+The model ranks first on 4,254 common historical origins among five focal methods.
+At 95% and 99% VaR, mean pinball losses are 10.5784 and 3.4632 bp.
+Loss falls by 0.91% and 1.83% versus fixed standardized residual quantiles.
+Adaptive exceedance frequency lowers loss by 0.89% and 1.22% versus static POT.
